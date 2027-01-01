@@ -1,0 +1,45 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 1
+Cluck & Crust
+Startup Pitch, Roadmap and Monetization
+A chicken QSR brand plus an AI operating system
+for small restaurant chains.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 2
+Problem
+- Customers cannot decide, kitchens guess prep, owners see problems late.
+- Small QSR brands copy big-chain menus but not big-chain data systems.
+- Discounts, wastage and churn silently eat margin.
+Solution
+- 41-page web app: ordering, tracking, reservations, loyalty, admin, kitchen.
+- AI Startup Lab: 50 features across customer, kitchen, delivery, growth and BI.
+- Two deploy modes: Streamlit demo and normal backend production.
+Unique wedge
+- Taste profile plus combo builder for Indian family ordering.
+- Demand forecast converted directly into prep and staff plan.
+- CEO daily brief and GST anomaly checker for owner-accountant control.
+- Franchise readiness score before selling franchise dreams.
+Revenue model
+- Own outlet sales and repeat orders.
+- Franchise fee plus AI operating system monthly fee.
+- SaaS for small QSR brands per outlet per month.
+- Supplier and locality data products later, with consent.
+90-day roadmap
+- Days 1-30: MVP AI engines, 100 tracked orders, repeat-rate baseline.
+- Days 31-60: inventory, sentiment, coupon optimizer, waste reduction proof.
+- Days 61-90: winback, locality scorer, franchise pipeline and investor KPI story.
+KPI proof
+- Conversion up, basket value up, repeat rate up.
+- Wastage down, ETA breach down, coupon ROI above 2x.
+- Every AI suggestion carries a reason and an owner guardrail.
+Ask
+- Pilot outlet partner, franchise enquiries and QSR SaaS pilot customers.
+- Use this pack as product demo, investor leave-behind and build tracker.
+Feature priority count
+Priority Count Meaning
+MVP 23 Live demo engine, sell first
+Phase 2 19 Build after order data grows
+Scale 8 Multi-outlet and franchise stage

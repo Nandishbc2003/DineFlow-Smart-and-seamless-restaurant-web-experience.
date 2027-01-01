@@ -1,0 +1,2038 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 1
+Database Design & Schema
+16 SQLite tables, relationships and data rules
+Field Detail
+Audience Developer, owner, auditor
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 11 of 20 in the Cluck & Crust documentation pack
+Detailed sections 28 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 Account and catalogue tables 7 sections
+Chapter 2 Order and payment tables 7 sections
+Chapter 3 Content and operations tables 7 sections
+Chapter 4 Queries, backup and migration 7 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 users 2 categories
+3 products 4 coupons
+5 orders 6 payments
+7 reservations 8 reviews
+9 wishlist 10 loyalty_ledger
+11 blog_posts 12 messages
+13 outlets 14 notifications
+15 audit_log 16 settings
+17 Daily revenue query 18 Top products query
+19 Low-stock query 20 Customer value query
+21 Reservation load query 22 Payment reconciliation query
+23 Coupon performance query 24 Loyalty liability query
+25 Backup command 26 Restore procedure
+27 Index review 28 Migration discipline
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 3
+Executive summary
+All business data lives in one SQLite file with 16 tables. The file is created and seeded automatically on first run,
+uses WAL mode for concurrent reads, and can be backed up by copying one file or using the sqlite3 backup
+command.
+No database key, username or password exists because SQLite is embedded. The only deployment decision is
+the file path, which must sit on a persistent disk when hosted.
+What the reader will master
+• Explain users clearly to a customer, colleague or auditor.
+• Explain categories clearly to a customer, colleague or auditor.
+• Explain products clearly to a customer, colleague or auditor.
+• Explain coupons clearly to a customer, colleague or auditor.
+• Explain orders clearly to a customer, colleague or auditor.
+• Explain payments clearly to a customer, colleague or auditor.
+• Explain reservations clearly to a customer, colleague or auditor.
+• Explain reviews clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Tables: 16
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Mode: WAL (write-ahead logging)
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Seed: Automatic on first run
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Backup: Copy file or sqlite3 .backup
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 4
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Upgrade: PostgreSQL when multi-outlet
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Schema tables
+Table Purpose
+users Accounts: name, email, password hash, role, points.
+categories 17 menu categories with slug and sort order.
+products 48 items: price, MRP, spice, veg, stock, availability.
+coupons Code, type, value, minimum order, usage count.
+orders Order code, customer, items JSON, totals, status, payment.
+payments Provider order/payment IDs, method, amount, status.
+reservations Outlet, date, time, guests, status, booking code.
+reviews Rating, title, body, approval status, product link.
+wishlist User to product saved items.
+loyalty_ledger Every points earn/redeem entry with reason.
+blog_posts Title, slug, excerpt, body, published flag.
+messages Contact, careers, franchise, newsletter inbox.
+outlets 4 Bengaluru outlets: address, phone, hours, seats.
+notifications Admin alerts: orders, low stock, messages.
+audit_log Actor, action, details, timestamp for key actions.
+settings Announcement, delivery fee, free threshold, GST.
+Interpretation in detail
+Orders store item snapshots as JSON so historical bills never change when menu prices change.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Loyalty is a ledger, not just a balance, so every point can be explained.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Settings in the database let the owner change fees without redeploying.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 5
+Chapter 1: Account and catalogue tables
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 users Accounts: name, email, password hash, role, points. Columns: id, name, email, phone,
+password_hash, role, addr
+2 categories 17 menu categories with slug and sort order. Columns: id, name, slug, description, sort_order.
+3 products 48 items: price, MRP, spice, veg, stock, availability. Columns: id, category_id, name, slug,
+description, pric
+4 coupons Code, type, value, minimum order, usage count. Columns: code, type, value, min_order, active,
+used_count.
+5 orders Order code, customer, items JSON, totals, status, payment. Columns: id, code, user_id,
+customer fields, items
+6 payments Provider order/payment IDs, method, amount, status. Columns: id, order_code, provider,
+provider_order_id, prov
+7 reservations Outlet, date, time, guests, status, booking code. Columns: id, code, user_id, outlet_id, name,
+phone, date, ti
+1. users
+users deserves careful attention. Accounts: name, email, password hash, role, points. Columns: id, name, email,
+phone, password_hash, role, address, points, created_at. The explanation below follows a fixed pattern: what it is,
+why it matters, how it works step by step, a practical example, records to check, common mistakes and a final
+checklist.
+From the owner point of view, the value is data integrity, reporting and recovery. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute users exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Run a SELECT on users, explain each column, and trace which API writes it. Treat this as a drill, not
+only reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin
+side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting users.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 6
+Aspect What to confirm
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For users, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Accounts: name, email, password hash, role, points. Columns: id, name,
+email, phone, password_hash, role, address, points, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain users to a new joiner in two minutes without using jargon.
+• Show the record that proves users happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge users by whether it exists. Judge it by whether a new team member can perform it correctly on a
+busy Friday using only this document and the live system.
+2. categories
+Many projects fail not on big ideas but on small elements handled casually. categories is one of those elements.
+17 menu categories with slug and sort order. Columns: id, name, slug, description, sort_order. This section makes
+the correct handling explicit so any team member can repeat it.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 7
+Good handling here protects data integrity, reporting and recovery. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts categories and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Run a SELECT on categories, explain each column, and trace which API writes it. Treat this as a drill,
+not only reading. Perform it once in the live app or workplace, observe the result on the customer side and the
+admin side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers
+are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting categories.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For categories, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? 17 menu categories with slug and sort order. Columns: id, name, slug,
+description, sort_order.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 8
+Question Answer to record
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain categories to a new joiner in two minutes without using jargon.
+• Show the record that proves categories happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge categories by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+3. products
+Think of products as a promise the system makes. 48 items: price, MRP, spice, veg, stock, availability. Columns:
+id, category_id, name, slug, description, price, mrp, image, spice, is_veg, is_bestseller, stock, available. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: data integrity, reporting and recovery. If this element is weak, the failure rarely stays local. It shows
+up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for products once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Run a SELECT on products, explain each column, and trace which API writes it. Treat this as a drill, not
+only reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin
+side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting products.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 9
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For products, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? 48 items: price, MRP, spice, veg, stock, availability. Columns: id,
+category_id, name, slug, description, price, mrp, image, spice, is_veg,
+is_bestseller, stock, available.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain products to a new joiner in two minutes without using jargon.
+• Show the record that proves products happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge products by whether it exists. Judge it by whether a new team member can perform it correctly on
+a busy Friday using only this document and the live system.
+4. coupons
+In this section we study coupons in detail. Code, type, value, minimum order, usage count. Columns: code, type,
+value, min_order, active, used_count. A reader who understands only the name will miss the real point: in a
+working restaurant system, every element affects money, time, trust or safety, and usually all four at once.
+The business value is data integrity, reporting and recovery. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for coupons without skipping the verification step in the middle.
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 10
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Run a SELECT on coupons, explain each column, and trace which API writes it. Treat this as a drill, not
+only reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin
+side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting coupons.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For coupons, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Code, type, value, minimum order, usage count. Columns: code, type, value,
+min_order, active, used_count.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain coupons to a new joiner in two minutes without using jargon.
+• Show the record that proves coupons happened correctly yesterday.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 11
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge coupons by whether it exists. Judge it by whether a new team member can perform it correctly on
+a busy Friday using only this document and the live system.
+5. orders
+orders deserves careful attention. Order code, customer, items JSON, totals, status, payment. Columns: id, code,
+user_id, customer fields, items JSON, totals, coupon, points, status, payment_status, method, timestamps. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is data integrity, reporting and recovery. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute orders exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Run a SELECT on orders, explain each column, and trace which API writes it. Treat this as a drill, not
+only reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin
+side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting orders.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 12
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For orders, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Order code, customer, items JSON, totals, status, payment. Columns: id,
+code, user_id, customer fields, items JSON, totals, coupon, points, status,
+payment_status, method, timestamps.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain orders to a new joiner in two minutes without using jargon.
+• Show the record that proves orders happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge orders by whether it exists. Judge it by whether a new team member can perform it correctly on a
+busy Friday using only this document and the live system.
+6. payments
+Many projects fail not on big ideas but on small elements handled casually. payments is one of those elements.
+Provider order/payment IDs, method, amount, status. Columns: id, order_code, provider, provider_order_id,
+provider_payment_id, method, amount, status, created_at. This section makes the correct handling explicit so any
+team member can repeat it.
+Good handling here protects data integrity, reporting and recovery. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts payments and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Run a SELECT on payments, explain each column, and trace which API writes it. Treat this as a drill,
+not only reading. Perform it once in the live app or workplace, observe the result on the customer side and the
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 13
+admin side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers
+are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting payments.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For payments, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Provider order/payment IDs, method, amount, status. Columns: id,
+order_code, provider, provider_order_id, provider_payment_id, method,
+amount, status, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain payments to a new joiner in two minutes without using jargon.
+• Show the record that proves payments happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 14
+Do not judge payments by whether it exists. Judge it by whether a new team member can perform it correctly on
+a busy Friday using only this document and the live system.
+7. reservations
+Think of reservations as a promise the system makes. Outlet, date, time, guests, status, booking code. Columns:
+id, code, user_id, outlet_id, name, phone, date, time, guests, status, created_at. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: data integrity, reporting and recovery. If this element is weak, the failure rarely stays local. It shows
+up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for reservations once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Run a SELECT on reservations, explain each column, and trace which API writes it. Treat this as a drill,
+not only reading. Perform it once in the live app or workplace, observe the result on the customer side and the
+admin side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers
+are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting reservations.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For reservations, the alternative usually promises more power at the cost
+of more moving parts, more money or more skill required. The present approach was chosen because it is
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 15
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Outlet, date, time, guests, status, booking code. Columns: id, code, user_id,
+outlet_id, name, phone, date, time, guests, status, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain reservations to a new joiner in two minutes without using jargon.
+• Show the record that proves reservations happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge reservations by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 16
+Chapter 2: Order and payment tables
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+8 reviews Rating, title, body, approval status, product link. Columns: id, user_id, product_id, name,
+rating, title, bod
+9 wishlist User to product saved items. Columns: user_id, product_id, created_at.
+10 loyalty_ledger Every points earn/redeem entry with reason. Columns: id, user_id, points, reason,
+order_code, created_at.
+11 blog_posts Title, slug, excerpt, body, published flag. Columns: id, title, slug, excerpt, body, image,
+published, created
+12 messages Contact, careers, franchise, newsletter inbox. Columns: id, type, name, email, phone, subject,
+body, status, c
+13 outlets 4 Bengaluru outlets: address, phone, hours, seats. Columns: id, name, area, address, phone,
+hours, seats, map
+14 notifications Admin alerts: orders, low stock, messages. Columns: id, type, title, body, is_read, created_at.
+8. reviews
+In this section we study reviews in detail. Rating, title, body, approval status, product link. Columns: id, user_id,
+product_id, name, rating, title, body, status, created_at. A reader who understands only the name will miss the
+real point: in a working restaurant system, every element affects money, time, trust or safety, and usually all four
+at once.
+The business value is data integrity, reporting and recovery. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for reviews without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Run a SELECT on reviews, explain each column, and trace which API writes it. Treat this as a drill, not
+only reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin
+side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting reviews.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 17
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For reviews, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Rating, title, body, approval status, product link. Columns: id, user_id,
+product_id, name, rating, title, body, status, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain reviews to a new joiner in two minutes without using jargon.
+• Show the record that proves reviews happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge reviews by whether it exists. Judge it by whether a new team member can perform it correctly on a
+busy Friday using only this document and the live system.
+9. wishlist
+wishlist deserves careful attention. User to product saved items. Columns: user_id, product_id, created_at. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is data integrity, reporting and recovery. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 18
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute wishlist exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Run a SELECT on wishlist, explain each column, and trace which API writes it. Treat this as a drill, not
+only reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin
+side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting wishlist.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For wishlist, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? User to product saved items. Columns: user_id, product_id, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 19
+Audit and interview questions
+• Explain wishlist to a new joiner in two minutes without using jargon.
+• Show the record that proves wishlist happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge wishlist by whether it exists. Judge it by whether a new team member can perform it correctly on a
+busy Friday using only this document and the live system.
+10. loyalty_ledger
+Many projects fail not on big ideas but on small elements handled casually. loyalty_ledger is one of those
+elements. Every points earn/redeem entry with reason. Columns: id, user_id, points, reason, order_code,
+created_at. This section makes the correct handling explicit so any team member can repeat it.
+Good handling here protects data integrity, reporting and recovery. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts loyalty_ledger and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Run a SELECT on loyalty_ledger, explain each column, and trace which API writes it. Treat this as a
+drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer side and
+the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found by
+customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting loyalty_ledger.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 20
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For loyalty_ledger, the alternative usually promises more power at the
+cost of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Every points earn/redeem entry with reason. Columns: id, user_id, points,
+reason, order_code, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain loyalty_ledger to a new joiner in two minutes without using jargon.
+• Show the record that proves loyalty_ledger happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge loyalty_ledger by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+11. blog_posts
+Think of blog_posts as a promise the system makes. Title, slug, excerpt, body, published flag. Columns: id, title,
+slug, excerpt, body, image, published, created_at. When the promise is kept consistently, customers relax, staff
+work faster and the owner can trust the numbers at day close.
+Why it matters: data integrity, reporting and recovery. If this element is weak, the failure rarely stays local. It shows
+up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for blog_posts once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 21
+Example: Run a SELECT on blog_posts, explain each column, and trace which API writes it. Treat this as a drill,
+not only reading. Perform it once in the live app or workplace, observe the result on the customer side and the
+admin side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers
+are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting blog_posts.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For blog_posts, the alternative usually promises more power at the cost
+of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Title, slug, excerpt, body, published flag. Columns: id, title, slug, excerpt,
+body, image, published, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain blog_posts to a new joiner in two minutes without using jargon.
+• Show the record that proves blog_posts happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 22
+Manager note
+Do not judge blog_posts by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+12. messages
+In this section we study messages in detail. Contact, careers, franchise, newsletter inbox. Columns: id, type,
+name, email, phone, subject, body, status, created_at. A reader who understands only the name will miss the real
+point: in a working restaurant system, every element affects money, time, trust or safety, and usually all four at
+once.
+The business value is data integrity, reporting and recovery. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for messages without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Run a SELECT on messages, explain each column, and trace which API writes it. Treat this as a drill,
+not only reading. Perform it once in the live app or workplace, observe the result on the customer side and the
+admin side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers
+are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting messages.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 23
+Every serious choice has an alternative. For messages, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Contact, careers, franchise, newsletter inbox. Columns: id, type, name,
+email, phone, subject, body, status, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain messages to a new joiner in two minutes without using jargon.
+• Show the record that proves messages happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge messages by whether it exists. Judge it by whether a new team member can perform it correctly on
+a busy Friday using only this document and the live system.
+13. outlets
+outlets deserves careful attention. 4 Bengaluru outlets: address, phone, hours, seats. Columns: id, name, area,
+address, phone, hours, seats, map link. The explanation below follows a fixed pattern: what it is, why it matters,
+how it works step by step, a practical example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is data integrity, reporting and recovery. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute outlets exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Run a SELECT on outlets, explain each column, and trace which API writes it. Treat this as a drill, not
+only reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin
+side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 24
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting outlets.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For outlets, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? 4 Bengaluru outlets: address, phone, hours, seats. Columns: id, name, area,
+address, phone, hours, seats, map link.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain outlets to a new joiner in two minutes without using jargon.
+• Show the record that proves outlets happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge outlets by whether it exists. Judge it by whether a new team member can perform it correctly on a
+busy Friday using only this document and the live system.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 25
+14. notifications
+Many projects fail not on big ideas but on small elements handled casually. notifications is one of those elements.
+Admin alerts: orders, low stock, messages. Columns: id, type, title, body, is_read, created_at. This section makes
+the correct handling explicit so any team member can repeat it.
+Good handling here protects data integrity, reporting and recovery. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts notifications and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Run a SELECT on notifications, explain each column, and trace which API writes it. Treat this as a drill,
+not only reading. Perform it once in the live app or workplace, observe the result on the customer side and the
+admin side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers
+are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting notifications.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For notifications, the alternative usually promises more power at the cost
+of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 26
+Question Answer to record
+What problem does it solve today? Admin alerts: orders, low stock, messages. Columns: id, type, title, body,
+is_read, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain notifications to a new joiner in two minutes without using jargon.
+• Show the record that proves notifications happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge notifications by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 27
+Chapter 3: Content and operations tables
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+15 audit_log Actor, action, details, timestamp for key actions. Columns: id, actor, action, details,
+created_at.
+16 settings Announcement, delivery fee, free threshold, GST. Columns: key, value.
+17 Daily revenue query Sum delivered order totals by date for owner reporting.
+18 Top products query Rank items sold using order snapshots and product data.
+19 Low-stock query Products at or below threshold needing purchase.
+20 Customer value query Orders, spend and points per customer.
+21 Reservation load query Guests per outlet, date and slot.
+15. audit_log
+Think of audit_log as a promise the system makes. Actor, action, details, timestamp for key actions. Columns: id,
+actor, action, details, created_at. When the promise is kept consistently, customers relax, staff work faster and the
+owner can trust the numbers at day close.
+Why it matters: data integrity, reporting and recovery. If this element is weak, the failure rarely stays local. It shows
+up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for audit_log once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Run a SELECT on audit_log, explain each column, and trace which API writes it. Treat this as a drill, not
+only reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin
+side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting audit_log.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 28
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For audit_log, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Actor, action, details, timestamp for key actions. Columns: id, actor, action,
+details, created_at.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain audit_log to a new joiner in two minutes without using jargon.
+• Show the record that proves audit_log happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge audit_log by whether it exists. Judge it by whether a new team member can perform it correctly on
+a busy Friday using only this document and the live system.
+16. settings
+In this section we study settings in detail. Announcement, delivery fee, free threshold, GST. Columns: key, value.
+A reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is data integrity, reporting and recovery. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for settings without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 29
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Run a SELECT on settings, explain each column, and trace which API writes it. Treat this as a drill, not
+only reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin
+side, and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting settings.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For settings, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Announcement, delivery fee, free threshold, GST. Columns: key, value.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain settings to a new joiner in two minutes without using jargon.
+• Show the record that proves settings happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 30
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge settings by whether it exists. Judge it by whether a new team member can perform it correctly on a
+busy Friday using only this document and the live system.
+17. Daily revenue query
+Daily revenue query deserves careful attention. Sum delivered order totals by date for owner reporting. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is data integrity, reporting and recovery. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Daily revenue query exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: GROUP BY date(created_at). Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Daily revenue query.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 31
+18. Top products query
+Many projects fail not on big ideas but on small elements handled casually. Top products query is one of those
+elements. Rank items sold using order snapshots and product data. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects data integrity, reporting and recovery. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Top products query and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Compare with dashboard. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Top products query.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+19. Low-stock query
+Think of Low-stock query as a promise the system makes. Products at or below threshold needing purchase.
+When the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at
+day close.
+Why it matters: data integrity, reporting and recovery. If this element is weak, the failure rarely stays local. It shows
+up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 32
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Low-stock query once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: stock <= 10. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Low-stock query.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+20. Customer value query
+In this section we study Customer value query in detail. Orders, spend and points per customer. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is data integrity, reporting and recovery. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Customer value query without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 33
+Example: Repeat buyer list. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Customer value query.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+21. Reservation load query
+Reservation load query deserves careful attention. Guests per outlet, date and slot. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is data integrity, reporting and recovery. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Reservation load query exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Peak slot planning. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Reservation load query.
+Process Standard sequence for this database table or practice followed without skipped verification.
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 34
+Aspect What to confirm
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 35
+Chapter 4: Queries, backup and migration
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+22 Payment reconciliation query Paid totals by method and day.
+23 Coupon performance query Usage count and discount value per code.
+24 Loyalty liability query Outstanding points are a future discount promise.
+25 Backup command Consistent copy even while app runs.
+26 Restore procedure Replace DB file while app stopped, then verify.
+27 Index review Lookup columns such as email, code, slug stay fast.
+28 Migration discipline Numbered schema changes with backup first.
+22. Payment reconciliation query
+Many projects fail not on big ideas but on small elements handled casually. Payment reconciliation query is one of
+those elements. Paid totals by method and day. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects data integrity, reporting and recovery. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Payment reconciliation query and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Match provider report. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Payment reconciliation query.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 36
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+23. Coupon performance query
+Think of Coupon performance query as a promise the system makes. Usage count and discount value per code.
+When the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at
+day close.
+Why it matters: data integrity, reporting and recovery. If this element is weak, the failure rarely stays local. It shows
+up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Coupon performance query once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Stop weak offers. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Coupon performance query.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 37
+24. Loyalty liability query
+In this section we study Loyalty liability query in detail. Outstanding points are a future discount promise. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+The business value is data integrity, reporting and recovery. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Loyalty liability query without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Sum user points. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Loyalty liability query.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+25. Backup command
+Backup command deserves careful attention. Consistent copy even while app runs. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is data integrity, reporting and recovery. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 38
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Backup command exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: sqlite3 db .backup file. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Backup command.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+26. Restore procedure
+Many projects fail not on big ideas but on small elements handled casually. Restore procedure is one of those
+elements. Replace DB file while app stopped, then verify. This section makes the correct handling explicit so any
+team member can repeat it.
+Good handling here protects data integrity, reporting and recovery. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Restore procedure and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 39
+Example: Monthly drill. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Restore procedure.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+27. Index review
+Think of Index review as a promise the system makes. Lookup columns such as email, code, slug stay fast. When
+the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day
+close.
+Why it matters: data integrity, reporting and recovery. If this element is weak, the failure rarely stays local. It shows
+up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Index review once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: EXPLAIN QUERY PLAN. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Index review.
+Process Standard sequence for this database table or practice followed without skipped verification.
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 40
+Aspect What to confirm
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+28. Migration discipline
+In this section we study Migration discipline in detail. Numbered schema changes with backup first. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is data integrity, reporting and recovery. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Migration discipline without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Never edit live blindly. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Migration discipline.
+Process Standard sequence for this database table or practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 41
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 42
+Appendix A: Master checklist explained
+Checklist item 1: List tables with sqlite3 .tables
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Query revenue by day from orders
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Check low-stock products query
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Take a backup and restore it in a test folder
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Confirm DATABASE_PATH points at persistent disk
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 43
+Risk Impact Action
+Single file Disk failure risk Scheduled backups off-server
+JSON items Harder analytics Normalise order_items at scale
+No migrations tool Schema changes manual Add migration scripts
+Single file: Disk failure risk
+Mitigation: Scheduled backups off-server. Assign one owner and one review date. A risk without an owner is only
+a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+JSON items: Harder analytics
+Mitigation: Normalise order_items at scale. Assign one owner and one review date. A risk without an owner is only
+a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+No migrations tool: Schema changes manual
+Mitigation: Add migration scripts. Assign one owner and one review date. A risk without an owner is only a worry;
+a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is users and why should I care?
+Accounts: name, email, password hash, role, points. Columns: id, name, email, phone, password_hash, role,
+address, points, created_at. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q15. How do I verify users is working correctly?
+Use this drill: Run a SELECT on users, explain each column, and trace which API writes it. Then confirm the result
+on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q2. What exactly is categories and why should I care?
+17 menu categories with slug and sort order. Columns: id, name, slug, description, sort_order. Care because
+small misunderstandings here become customer complaints, money differences or rework later. The detailed
+section earlier in this document gives the full sequence.
+Q16. How do I verify categories is working correctly?
+
+[PDF page 44 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 44
+Use this drill: Run a SELECT on categories, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q3. What exactly is products and why should I care?
+48 items: price, MRP, spice, veg, stock, availability. Columns: id, category_id, name, slug, description, price, mrp,
+image, spice, is_veg, is_bestseller, stock, available. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q17. How do I verify products is working correctly?
+Use this drill: Run a SELECT on products, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q4. What exactly is coupons and why should I care?
+Code, type, value, minimum order, usage count. Columns: code, type, value, min_order, active, used_count. Care
+because small misunderstandings here become customer complaints, money differences or rework later. The
+detailed section earlier in this document gives the full sequence.
+Q18. How do I verify coupons is working correctly?
+Use this drill: Run a SELECT on coupons, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q5. What exactly is orders and why should I care?
+Order code, customer, items JSON, totals, status, payment. Columns: id, code, user_id, customer fields, items
+JSON, totals, coupon, points, status, payment_status, method, timestamps. Care because small
+misunderstandings here become customer complaints, money differences or rework later. The detailed section
+earlier in this document gives the full sequence.
+Q19. How do I verify orders is working correctly?
+Use this drill: Run a SELECT on orders, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q6. What exactly is payments and why should I care?
+Provider order/payment IDs, method, amount, status. Columns: id, order_code, provider, provider_order_id,
+provider_payment_id, method, amount, status, created_at. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q20. How do I verify payments is working correctly?
+Use this drill: Run a SELECT on payments, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q7. What exactly is reservations and why should I care?
+Outlet, date, time, guests, status, booking code. Columns: id, code, user_id, outlet_id, name, phone, date, time,
+guests, status, created_at. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q21. How do I verify reservations is working correctly?
+
+[PDF page 45 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 45
+Use this drill: Run a SELECT on reservations, explain each column, and trace which API writes it. Then confirm
+the result on both the customer side and the admin or record side. Agreement between two independent views is
+the practical definition of correct.
+Q8. What exactly is reviews and why should I care?
+Rating, title, body, approval status, product link. Columns: id, user_id, product_id, name, rating, title, body, status,
+created_at. Care because small misunderstandings here become customer complaints, money differences or
+rework later. The detailed section earlier in this document gives the full sequence.
+Q22. How do I verify reviews is working correctly?
+Use this drill: Run a SELECT on reviews, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q9. What exactly is wishlist and why should I care?
+User to product saved items. Columns: user_id, product_id, created_at. Care because small misunderstandings
+here become customer complaints, money differences or rework later. The detailed section earlier in this
+document gives the full sequence.
+Q23. How do I verify wishlist is working correctly?
+Use this drill: Run a SELECT on wishlist, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q10. What exactly is loyalty_ledger and why should I care?
+Every points earn/redeem entry with reason. Columns: id, user_id, points, reason, order_code, created_at. Care
+because small misunderstandings here become customer complaints, money differences or rework later. The
+detailed section earlier in this document gives the full sequence.
+Q24. How do I verify loyalty_ledger is working correctly?
+Use this drill: Run a SELECT on loyalty_ledger, explain each column, and trace which API writes it. Then confirm
+the result on both the customer side and the admin or record side. Agreement between two independent views is
+the practical definition of correct.
+Q11. What exactly is blog_posts and why should I care?
+Title, slug, excerpt, body, published flag. Columns: id, title, slug, excerpt, body, image, published, created_at.
+Care because small misunderstandings here become customer complaints, money differences or rework later.
+The detailed section earlier in this document gives the full sequence.
+Q25. How do I verify blog_posts is working correctly?
+Use this drill: Run a SELECT on blog_posts, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q12. What exactly is messages and why should I care?
+Contact, careers, franchise, newsletter inbox. Columns: id, type, name, email, phone, subject, body, status,
+created_at. Care because small misunderstandings here become customer complaints, money differences or
+rework later. The detailed section earlier in this document gives the full sequence.
+Q26. How do I verify messages is working correctly?
+Use this drill: Run a SELECT on messages, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+
+[PDF page 46 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 46
+Q13. What exactly is outlets and why should I care?
+4 Bengaluru outlets: address, phone, hours, seats. Columns: id, name, area, address, phone, hours, seats, map
+link. Care because small misunderstandings here become customer complaints, money differences or rework
+later. The detailed section earlier in this document gives the full sequence.
+Q27. How do I verify outlets is working correctly?
+Use this drill: Run a SELECT on outlets, explain each column, and trace which API writes it. Then confirm the
+result on both the customer side and the admin or record side. Agreement between two independent views is the
+practical definition of correct.
+Q14. What exactly is notifications and why should I care?
+Admin alerts: orders, low stock, messages. Columns: id, type, title, body, is_read, created_at. Care because small
+misunderstandings here become customer complaints, money differences or rework later. The detailed section
+earlier in this document gives the full sequence.
+Q28. How do I verify notifications is working correctly?
+Use this drill: Run a SELECT on notifications, explain each column, and trace which API writes it. Then confirm
+the result on both the customer side and the admin or record side. Agreement between two independent views is
+the practical definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+
+[PDF page 47 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 47
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: users Screenshot, record, register entry or supervisor sign
+2 Perform and explain: categories Screenshot, record, register entry or supervisor sign
+3 Perform and explain: products Screenshot, record, register entry or supervisor sign
+4 Perform and explain: coupons Screenshot, record, register entry or supervisor sign
+5 Perform and explain: orders Screenshot, record, register entry or supervisor sign
+6 Perform and explain: payments Screenshot, record, register entry or supervisor sign
+7 Perform and explain: reservations Screenshot, record, register entry or supervisor sign
+8 Perform and explain: reviews Screenshot, record, register entry or supervisor sign
+
+[PDF page 48 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 48
+No. Exercise Evidence of completion
+9 Perform and explain: wishlist Screenshot, record, register entry or supervisor sign
+10 Perform and explain: loyalty_ledger Screenshot, record, register entry or supervisor sign
+11 Perform and explain: blog_posts Screenshot, record, register entry or supervisor sign
+12 Perform and explain: messages Screenshot, record, register entry or supervisor sign
+13 Perform and explain: outlets Screenshot, record, register entry or supervisor sign
+14 Perform and explain: notifications Screenshot, record, register entry or supervisor sign
+15 Perform and explain: audit_log Screenshot, record, register entry or supervisor sign
+16 Perform and explain: settings Screenshot, record, register entry or supervisor sign
+Exercise 1: users
+Task: Run a SELECT on users, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+Exercise 2: categories
+Task: Run a SELECT on categories, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+Exercise 3: products
+Task: Run a SELECT on products, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+Exercise 4: coupons
+Task: Run a SELECT on coupons, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+Exercise 5: orders
+Task: Run a SELECT on orders, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+Exercise 6: payments
+Task: Run a SELECT on payments, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+Exercise 7: reservations
+Task: Run a SELECT on reservations, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+Exercise 8: reviews
+Task: Run a SELECT on reviews, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+
+[PDF page 49 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 11 of 20
+Database Design & Schema | Crispy Outside. Juicy Inside. Page 49
+Exercise 9: wishlist
+Task: Run a SELECT on wishlist, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+Exercise 10: loyalty_ledger
+Task: Run a SELECT on loyalty_ledger, explain each column, and trace which API writes it. Write three lines after
+completion: what you expected, what actually happened, and what you would do faster next time. This reflection
+converts activity into learning and gives the trainer exact points to correct.
+Appendix F: Conclusion and sign-off
+A single-file database is the right size for one restaurant and keeps ownership, backup and migration simple.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 03 Backend Code Analysis, 15 Deployment Guide, 20 Maintenance & Roadmap
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

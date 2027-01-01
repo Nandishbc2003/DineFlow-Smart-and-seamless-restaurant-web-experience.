@@ -1,0 +1,1720 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 1
+Real-Time System Analysis
+Server-Sent Events for orders, kitchen and tracking
+Field Detail
+Audience Developer, owner
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 13 of 20 in the Cluck & Crust documentation pack
+Detailed sections 32 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 SSE foundations 8 sections
+Chapter 2 Order and payment events 8 sections
+Chapter 3 Content and inventory events 8 sections
+Chapter 4 Failure scenarios and debugging 8 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 SSE concept 2 EventSource client
+3 Subscriber hub 4 Event history
+5 connected event 6 order.created
+7 order.status 8 payment.paid
+9 reservation.created 10 reservation.status
+11 review.created 12 message.created
+13 inventory.low 14 inventory.updated
+15 menu.updated 16 settings.updated
+17 Reconnect behaviour 18 Refetch on event
+19 Proxy buffering 20 Heartbeat
+21 Thread per connection 22 Ordering guarantee
+23 Duplicate handling 24 Debugging playbook
+25 Kitchen rush scenario 26 Network drop scenario
+27 Proxy delay scenario 28 Duplicate event scenario
+29 Missed toast scenario 30 Settings change scenario
+31 Stock-out scenario 32 Reservation surge scenario
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 3
+Executive summary
+Real-time updates use Server-Sent Events: the browser opens GET /api/events once and the server pushes
+named events as business actions happen. The browser reconnects automatically if the connection drops.
+SSE was chosen over WebSockets because updates flow one way, server to browser. That matches order
+tracking and kitchen boards exactly, needs no extra library, and works through standard HTTP infrastructure with
+buffering disabled.
+What the reader will master
+• Explain SSE concept clearly to a customer, colleague or auditor.
+• Explain EventSource client clearly to a customer, colleague or auditor.
+• Explain Subscriber hub clearly to a customer, colleague or auditor.
+• Explain Event history clearly to a customer, colleague or auditor.
+• Explain connected event clearly to a customer, colleague or auditor.
+• Explain order.created clearly to a customer, colleague or auditor.
+• Explain order.status clearly to a customer, colleague or auditor.
+• Explain payment.paid clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Transport: Server-Sent Events (SSE)
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Endpoint: GET /api/events
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+History: GET /api/events/history
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Reconnect: Automatic in browser
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 4
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Events: 11 named event types
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Event catalogue
+Event Fired when Screens that react
+connected A screen subscribes Live indicator
+order.created Customer places an order Admin, kitchen, backend console
+order.status Kitchen advances a stage Customer tracking, admin
+payment.paid Payment verified or COD delivered Admin payments, tracking
+reservation.created Table booked Admin notifications
+reservation.status Seated/completed/cancelled Admin reservations
+review.created Customer submits review Admin moderation
+message.created Contact/careers/franchise form Admin inbox
+inventory.low Stock reaches 10 or below Admin notifications
+inventory.updated Stock or availability changed Menu, admin inventory
+menu.updated Product created/edited/deleted Menu pages
+settings.updated Fees/announcement changed Announcement bar, checkout
+Interpretation in detail
+Each event carries only IDs and small facts; screens refetch authoritative data from APIs.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Event history lets the Backend Console show what just happened without a database query.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Behind Nginx, proxy_buffering off is required or events arrive late.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 5
+Chapter 1: SSE foundations
+This chapter explains 8 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 SSE concept One-way server push over standard HTTP.
+2 EventSource client Browser API with automatic reconnect.
+3 Subscriber hub Queue per connected screen.
+4 Event history Recent events retained for debugging.
+5 connected event Confirms subscription is live.
+6 order.created New order alerts kitchen/admin.
+7 order.status Stage change updates tracking.
+8 payment.paid Payment completion visibility.
+1. SSE concept
+SSE concept deserves careful attention. One-way server push over standard HTTP. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is live operational truth without refreshing. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute SSE concept exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -N /api/events Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting SSE concept.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 6
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+2. EventSource client
+Many projects fail not on big ideas but on small elements handled casually. EventSource client is one of those
+elements. Browser API with automatic reconnect. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects live operational truth without refreshing. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts EventSource client and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Read api.js. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting EventSource client.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 7
+• [ ] Handover note written if anything is pending.
+3. Subscriber hub
+Think of Subscriber hub as a promise the system makes. Queue per connected screen. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: live operational truth without refreshing. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Subscriber hub once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Read realtime.py. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Subscriber hub.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+4. Event history
+In this section we study Event history in detail. Recent events retained for debugging. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 8
+The business value is live operational truth without refreshing. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Event history without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: GET /api/events/history Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Event history.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+5. connected event
+connected event deserves careful attention. Confirms subscription is live. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is live operational truth without refreshing. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute connected event exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 9
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Open backend console. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting connected event.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+6. order.created
+Many projects fail not on big ideas but on small elements handled casually. order.created is one of those
+elements. New order alerts kitchen/admin. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects live operational truth without refreshing. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts order.created and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Place order in second tab. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 10
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting order.created.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+7. order.status
+Think of order.status as a promise the system makes. Stage change updates tracking. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: live operational truth without refreshing. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for order.status once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Advance stage. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting order.status.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 11
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+8. payment.paid
+In this section we study payment.paid in detail. Payment completion visibility. A reader who understands only the
+name will miss the real point: in a working restaurant system, every element affects money, time, trust or safety,
+and usually all four at once.
+The business value is live operational truth without refreshing. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for payment.paid without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Verify sandbox payment. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting payment.paid.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 12
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 13
+Chapter 2: Order and payment events
+This chapter explains 8 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+9 reservation.created Booking alert for host/admin.
+10 reservation.status Seated/completed/no-show sync.
+11 review.created Moderation queue alert.
+12 message.created Inbox alert for enquiries.
+13 inventory.low Low-stock warning at threshold.
+14 inventory.updated Menu availability refresh.
+15 menu.updated Product changes propagate.
+16 settings.updated Announcement and fees refresh.
+9. reservation.created
+reservation.created deserves careful attention. Booking alert for host/admin. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is live operational truth without refreshing. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute reservation.created exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Book a table. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting reservation.created.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 14
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+10. reservation.status
+Many projects fail not on big ideas but on small elements handled casually. reservation.status is one of those
+elements. Seated/completed/no-show sync. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects live operational truth without refreshing. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts reservation.status and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Update booking. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting reservation.status.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 15
+• [ ] Handover note written if anything is pending.
+11. review.created
+Think of review.created as a promise the system makes. Moderation queue alert. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: live operational truth without refreshing. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for review.created once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Submit review. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting review.created.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+12. message.created
+In this section we study message.created in detail. Inbox alert for enquiries. A reader who understands only the
+name will miss the real point: in a working restaurant system, every element affects money, time, trust or safety,
+and usually all four at once.
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 16
+The business value is live operational truth without refreshing. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for message.created without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Submit contact form. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting message.created.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+13. inventory.low
+inventory.low deserves careful attention. Low-stock warning at threshold. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is live operational truth without refreshing. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute inventory.low exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 17
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Set stock to 10. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting inventory.low.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+14. inventory.updated
+Many projects fail not on big ideas but on small elements handled casually. inventory.updated is one of those
+elements. Menu availability refresh. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects live operational truth without refreshing. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts inventory.updated and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Toggle sold-out. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 18
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting inventory.updated.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+15. menu.updated
+Think of menu.updated as a promise the system makes. Product changes propagate. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: live operational truth without refreshing. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for menu.updated once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Edit a price. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting menu.updated.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 19
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+16. settings.updated
+In this section we study settings.updated in detail. Announcement and fees refresh. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is live operational truth without refreshing. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for settings.updated without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Change announcement. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting settings.updated.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 20
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 21
+Chapter 3: Content and inventory events
+This chapter explains 8 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+17 Reconnect behaviour Browser retries after network drop.
+18 Refetch on event Events carry IDs, screens fetch truth.
+19 Proxy buffering Nginx must not buffer event stream.
+20 Heartbeat Keep-alive comments prevent timeouts.
+21 Thread per connection Current scaling model and limits.
+22 Ordering guarantee Events processed in arrival order.
+23 Duplicate handling Refetch makes duplicates harmless.
+24 Debugging playbook History, console, curl and logs.
+17. Reconnect behaviour
+Reconnect behaviour deserves careful attention. Browser retries after network drop. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is live operational truth without refreshing. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Reconnect behaviour exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Toggle Wi-Fi briefly. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Reconnect behaviour.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 22
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+18. Refetch on event
+Many projects fail not on big ideas but on small elements handled casually. Refetch on event is one of those
+elements. Events carry IDs, screens fetch truth. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects live operational truth without refreshing. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Refetch on event and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Inspect network tab. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Refetch on event.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 23
+• [ ] Handover note written if anything is pending.
+19. Proxy buffering
+Think of Proxy buffering as a promise the system makes. Nginx must not buffer event stream. When the promise
+is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: live operational truth without refreshing. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Proxy buffering once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: proxy_buffering off; Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Proxy buffering.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+20. Heartbeat
+In this section we study Heartbeat in detail. Keep-alive comments prevent timeouts. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 24
+The business value is live operational truth without refreshing. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Heartbeat without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Watch raw stream. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Heartbeat.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+21. Thread per connection
+Thread per connection deserves careful attention. Current scaling model and limits. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is live operational truth without refreshing. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Thread per connection exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 25
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Count open screens. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Thread per connection.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+22. Ordering guarantee
+Many projects fail not on big ideas but on small elements handled casually. Ordering guarantee is one of those
+elements. Events processed in arrival order. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects live operational truth without refreshing. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Ordering guarantee and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Rapid stage advances. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 26
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Ordering guarantee.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+23. Duplicate handling
+Think of Duplicate handling as a promise the system makes. Refetch makes duplicates harmless. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: live operational truth without refreshing. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Duplicate handling once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Reconnect storm test. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Duplicate handling.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 27
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+24. Debugging playbook
+In this section we study Debugging playbook in detail. History, console, curl and logs. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is live operational truth without refreshing. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Debugging playbook without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Trace missing toast. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Debugging playbook.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 28
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 29
+Chapter 4: Failure scenarios and debugging
+This chapter explains 8 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+25 Kitchen rush scenario Many orders arrive; board, alerts and tracking must stay ordered.
+26 Network drop scenario Screen disconnects and reconnects without stale stages.
+27 Proxy delay scenario Events buffered by Nginx appear late.
+28 Duplicate event scenario Refetch design makes duplicates harmless.
+29 Missed toast scenario History and dashboard remain source of truth.
+30 Settings change scenario Announcement updates on open screens.
+31 Stock-out scenario Menu availability refresh after toggle.
+32 Reservation surge scenario Host sees bookings as they arrive.
+25. Kitchen rush scenario
+Kitchen rush scenario deserves careful attention. Many orders arrive; board, alerts and tracking must stay
+ordered. The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a
+practical example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is live operational truth without refreshing. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Kitchen rush scenario exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Simulate 10 orders. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Kitchen rush scenario.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 30
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+26. Network drop scenario
+Many projects fail not on big ideas but on small elements handled casually. Network drop scenario is one of those
+elements. Screen disconnects and reconnects without stale stages. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects live operational truth without refreshing. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Network drop scenario and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Toggle Wi-Fi. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Network drop scenario.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 31
+• [ ] Handover note written if anything is pending.
+27. Proxy delay scenario
+Think of Proxy delay scenario as a promise the system makes. Events buffered by Nginx appear late. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: live operational truth without refreshing. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Proxy delay scenario once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Check buffering off. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Proxy delay scenario.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+28. Duplicate event scenario
+In this section we study Duplicate event scenario in detail. Refetch design makes duplicates harmless. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 32
+The business value is live operational truth without refreshing. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Duplicate event scenario without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Reconnect repeatedly. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Duplicate event scenario.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+29. Missed toast scenario
+Missed toast scenario deserves careful attention. History and dashboard remain source of truth. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is live operational truth without refreshing. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Missed toast scenario exactly as documented; improvisation is reserved for genuine emergencies.
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 33
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Open event history. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Missed toast scenario.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+30. Settings change scenario
+Many projects fail not on big ideas but on small elements handled casually. Settings change scenario is one of
+those elements. Announcement updates on open screens. This section makes the correct handling explicit so any
+team member can repeat it.
+Good handling here protects live operational truth without refreshing. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Settings change scenario and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Change announcement. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 34
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Settings change scenario.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+31. Stock-out scenario
+Think of Stock-out scenario as a promise the system makes. Menu availability refresh after toggle. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: live operational truth without refreshing. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Stock-out scenario once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Sold-out test. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Stock-out scenario.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 35
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+32. Reservation surge scenario
+In this section we study Reservation surge scenario in detail. Host sees bookings as they arrive. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is live operational truth without refreshing. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Reservation surge scenario without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Book from phone. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Reservation surge scenario.
+Process Standard sequence for this real-time mechanism followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 36
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 37
+Appendix A: Master checklist explained
+Checklist item 1: Open Admin and Tracking in two tabs
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Place an order and watch both update
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Advance stages and watch the stage bar move
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Disconnect network briefly and confirm reconnect
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Check event history in Backend Console
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 38
+Risk Impact Action
+Proxy buffering Delayed events Disable buffering for /api/events
+Many subscribers Thread per connection Move to async server at scale
+Missed events Stale screen Refetch on reconnect
+Proxy buffering: Delayed events
+Mitigation: Disable buffering for /api/events. Assign one owner and one review date. A risk without an owner is
+only a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Many subscribers: Thread per connection
+Mitigation: Move to async server at scale. Assign one owner and one review date. A risk without an owner is only
+a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Missed events: Stale screen
+Mitigation: Refetch on reconnect. Assign one owner and one review date. A risk without an owner is only a worry;
+a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is SSE concept and why should I care?
+One-way server push over standard HTTP. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q15. How do I verify SSE concept is working correctly?
+Use this drill: curl -N /api/events Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q2. What exactly is EventSource client and why should I care?
+Browser API with automatic reconnect. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q16. How do I verify EventSource client is working correctly?
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 39
+Use this drill: Read api.js. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q3. What exactly is Subscriber hub and why should I care?
+Queue per connected screen. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q17. How do I verify Subscriber hub is working correctly?
+Use this drill: Read realtime.py. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q4. What exactly is Event history and why should I care?
+Recent events retained for debugging. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q18. How do I verify Event history is working correctly?
+Use this drill: GET /api/events/history Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q5. What exactly is connected event and why should I care?
+Confirms subscription is live. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q19. How do I verify connected event is working correctly?
+Use this drill: Open backend console. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q6. What exactly is order.created and why should I care?
+New order alerts kitchen/admin. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q20. How do I verify order.created is working correctly?
+Use this drill: Place order in second tab. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q7. What exactly is order.status and why should I care?
+Stage change updates tracking. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q21. How do I verify order.status is working correctly?
+Use this drill: Advance stage. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q8. What exactly is payment.paid and why should I care?
+Payment completion visibility. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q22. How do I verify payment.paid is working correctly?
+Use this drill: Verify sandbox payment. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q9. What exactly is reservation.created and why should I care?
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 40
+Booking alert for host/admin. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q23. How do I verify reservation.created is working correctly?
+Use this drill: Book a table. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q10. What exactly is reservation.status and why should I care?
+Seated/completed/no-show sync. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q24. How do I verify reservation.status is working correctly?
+Use this drill: Update booking. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q11. What exactly is review.created and why should I care?
+Moderation queue alert. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q25. How do I verify review.created is working correctly?
+Use this drill: Submit review. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q12. What exactly is message.created and why should I care?
+Inbox alert for enquiries. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q26. How do I verify message.created is working correctly?
+Use this drill: Submit contact form. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q13. What exactly is inventory.low and why should I care?
+Low-stock warning at threshold. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q27. How do I verify inventory.low is working correctly?
+Use this drill: Set stock to 10. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q14. What exactly is inventory.updated and why should I care?
+Menu availability refresh. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q28. How do I verify inventory.updated is working correctly?
+Use this drill: Toggle sold-out. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 41
+Term Meaning
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 42
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: SSE concept Screenshot, record, register entry or supervisor sign
+2 Perform and explain: EventSource client Screenshot, record, register entry or supervisor sign
+3 Perform and explain: Subscriber hub Screenshot, record, register entry or supervisor sign
+4 Perform and explain: Event history Screenshot, record, register entry or supervisor sign
+5 Perform and explain: connected event Screenshot, record, register entry or supervisor sign
+6 Perform and explain: order.created Screenshot, record, register entry or supervisor sign
+7 Perform and explain: order.status Screenshot, record, register entry or supervisor sign
+8 Perform and explain: payment.paid Screenshot, record, register entry or supervisor sign
+9 Perform and explain: reservation.created Screenshot, record, register entry or supervisor sign
+10 Perform and explain: reservation.status Screenshot, record, register entry or supervisor sign
+11 Perform and explain: review.created Screenshot, record, register entry or supervisor sign
+12 Perform and explain: message.created Screenshot, record, register entry or supervisor sign
+13 Perform and explain: inventory.low Screenshot, record, register entry or supervisor sign
+14 Perform and explain: inventory.updated Screenshot, record, register entry or supervisor sign
+15 Perform and explain: menu.updated Screenshot, record, register entry or supervisor sign
+16 Perform and explain: settings.updated Screenshot, record, register entry or supervisor sign
+Exercise 1: SSE concept
+Task: curl -N /api/events Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 2: EventSource client
+Task: Read api.js. Write three lines after completion: what you expected, what actually happened, and what you
+would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 3: Subscriber hub
+Task: Read realtime.py. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 4: Event history
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 13 of 20
+Real-Time System Analysis | Crispy Outside. Juicy Inside. Page 43
+Task: GET /api/events/history Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 5: connected event
+Task: Open backend console. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 6: order.created
+Task: Place order in second tab. Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 7: order.status
+Task: Advance stage. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 8: payment.paid
+Task: Verify sandbox payment. Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 9: reservation.created
+Task: Book a table. Write three lines after completion: what you expected, what actually happened, and what you
+would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 10: reservation.status
+Task: Update booking. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Appendix F: Conclusion and sign-off
+SSE gives the restaurant live operations with the simplest possible moving parts.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 10 API Documentation, 15 Deployment Guide, 16 Admin & Kitchen Manual
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

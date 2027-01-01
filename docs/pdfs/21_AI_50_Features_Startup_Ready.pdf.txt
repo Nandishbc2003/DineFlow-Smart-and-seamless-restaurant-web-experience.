@@ -1,0 +1,777 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 1
+Cluck & Crust
+50 Advanced AI Restaurant Features
+Unique startup ready: customer AI, kitchen AI, delivery AI,
+marketing AI and founder intelligence in one operating system.
+Live page: #/ai-lab | APIs: /api/ai/* | Streamlit + normal backend
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 2
+How to read this document
+Every feature has a user, problem, AI logic, inputs, outputs, screen, API, data need, priority, revenue impact and
+test. MVP features have live demo engines in this build. Phase 2 and Scale features have demo logic plus a clear
+production roadmap.
+Category Features Startup value
+Customer Experience 10 Decision speed, basket value, repeat orders
+Kitchen Operations 10 Prep accuracy, less waste, faster queue
+Delivery & Logistics 8 ETA trust, lower delivery cost
+Marketing & Growth 10 Churn saving, coupon ROI, local growth
+Business Intelligence 12 Founder control, cash, franchise readiness
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 3
+Customer Experience
+AI01 AI Taste Profile (MVP) Impact: Higher repeat orders
+User: Customer
+Problem: Menu feels same for everyone
+AI logic: Build spice, veg, budget and category affinity from
+orders and wishlist
+API: /api/ai/recommend
+Screen: AI Startup Lab + Menu + Checkout
+Status: Live demo engine
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/recommend and verify explainable
+score, reason and action
+AI02 Smart Dish Recommendation (MVP) Impact: Higher conversion
+User: Customer
+Problem: Customer cannot decide quickly
+AI logic: Score dishes by taste fit, rating, bestseller, budget and
+stock
+API: /api/ai/recommend
+Screen: AI Startup Lab + Menu + Checkout
+Status: Live demo engine
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/recommend and verify explainable
+score, reason and action
+AI03 AI Combo Builder (MVP) Impact: Higher basket value
+User: Family customer
+Problem: Family order maths is confusing
+AI logic: Greedy basket builder across main, side, drink and
+dessert within budget
+API: /api/ai/combo
+Screen: AI Startup Lab + Menu + Checkout
+Status: Live demo engine
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/combo and verify explainable score,
+reason and action
+AI04 Voice Ordering Assistant (Phase 2) Impact: Faster ordering
+User: Busy customer
+Problem: Typing a full order is slow
+AI logic: Intent parser converts spoken-style text into cart
+suggestions
+API: /api/ai/chat
+Screen: AI Startup Lab + Menu + Checkout
+Status: Demo logic + roadmap
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/chat and verify explainable score,
+reason and action
+AI05 AI Chat Concierge (MVP) Impact: Lower support load
+User: Customer
+Problem: Support questions block ordering
+AI logic: Intent routing for offers, tracking, reservation, veg, spicy
+and family help
+API: /api/ai/chat
+Screen: AI Startup Lab + Menu + Checkout
+Status: Live demo engine
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/chat and verify explainable score,
+reason and action
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 4
+AI06 Personalized Offer Engine (MVP) Impact: Better coupon ROI
+User: Customer
+Problem: Same coupon for all wastes margin
+AI logic: Offer depth based on churn risk, basket size and loyalty
+tier
+API: /api/ai/churn
+Screen: AI Startup Lab + Menu + Checkout
+Status: Live demo engine
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/churn and verify explainable score,
+reason and action
+AI07 Smart Search Synonyms (MVP) Impact: More menu discovery
+User: Customer
+Problem: Search fails for local words
+AI logic: Synonym map for peri, bucket, kids, veg, shake and
+spicy intent
+API: /api/ai/chat
+Screen: AI Startup Lab + Menu + Checkout
+Status: Live demo engine
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/chat and verify explainable score,
+reason and action
+AI08 Allergen and Veg Guard (MVP) Impact: Trust and safety
+User: Health-conscious customer
+Problem: Veg and spice mistakes reduce trust
+AI logic: Hard filters plus warning labels before checkout
+API: /api/ai/recommend
+Screen: AI Startup Lab + Menu + Checkout
+Status: Live demo engine
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/recommend and verify explainable
+score, reason and action
+AI09 Nutrition and Calorie Coach (Phase 2) Impact: New customer segment
+User: Fitness customer
+Problem: No guidance for lighter meals
+AI logic: Estimate calorie band and suggest grilled, salad and
+cooler swaps
+API: /api/ai/recommend
+Screen: AI Startup Lab + Menu + Checkout
+Status: Demo logic + roadmap
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/recommend and verify explainable
+score, reason and action
+AI10 Reorder Prediction (Phase 2) Impact: Repeat revenue
+User: Repeat customer
+Problem: Customer forgets usual order
+AI logic: Predict next order day from recency and frequency
+API: /api/ai/churn
+Screen: AI Startup Lab + Menu + Checkout
+Status: Demo logic + roadmap
+Inputs: Taste, budget, spice, veg preference, order history, cart,
+location
+Outputs: Ranked dishes, combo, offer, ETA, next best action
+Data: Products, orders, reviews, wishlist, loyalty
+Test: Call /api/ai/churn and verify explainable score,
+reason and action
+Kitchen Operations
+AI11 Demand Forecast by Hour (MVP) Impact: Less wastage
+User: Kitchen lead
+Problem: Prep is guesswork
+AI logic: Base orders adjusted by weekend, payday, weather and
+outlet
+API: /api/ai/forecast
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Live demo engine
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 5
+AI12 Smart Prep Planner (MVP) Impact: Faster kitchen
+User: Kitchen lead
+Problem: Fryer rush causes delay
+AI logic: Convert forecast into pieces, burgers, wings and fries
+prep batches
+API: /api/ai/forecast
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Live demo engine
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+AI13 Fryer Load Balancer (Phase 2) Impact: Lower ETA breach
+User: Kitchen lead
+Problem: One station overloads
+AI logic: Queue scoring by prep time, order age and promised
+ETA
+API: /api/ai/forecast
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Demo logic + roadmap
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+AI14 Stockout Predictor (MVP) Impact: Protected sales
+User: Owner
+Problem: Popular item goes out of stock
+AI logic: Days of cover from stock and daily sales with lead-time
+risk
+API: /api/ai/inventory
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Live demo engine
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/inventory and verify explainable
+score, reason and action
+AI15 Wastage Reducer (MVP) Impact: Margin protection
+User: Owner
+Problem: End-of-day waste eats profit
+AI logic: Flag slow stock and suggest combo push before expiry
+band
+API: /api/ai/inventory
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Live demo engine
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/inventory and verify explainable
+score, reason and action
+AI16 Recipe Cost Optimizer (Phase 2) Impact: Better gross margin
+User: Owner
+Problem: Food cost drifts silently
+AI logic: Compare price, portion and add-on attach rate to protect
+margin
+API: /api/ai/pricing
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Demo logic + roadmap
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/pricing and verify explainable score,
+reason and action
+AI17 Quality Photo Check (Scale) Impact: Consistent quality
+User: Kitchen lead
+Problem: Crust colour varies by batch
+AI logic: Photo checklist score for colour, portion and packing
+completeness
+API: /api/ai/sentiment
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Demo logic + roadmap
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/sentiment and verify explainable
+score, reason and action
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 6
+AI18 Kitchen Queue Prioritizer (MVP) Impact: On-time orders
+User: Kitchen lead
+Problem: Old orders get buried
+AI logic: Priority score from age, fulfilment type and item
+complexity
+API: /api/ai/forecast
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Live demo engine
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+AI19 Staff Roster AI (Phase 2) Impact: Lower labour waste
+User: Manager
+Problem: Staffing mismatch at peak
+AI logic: Forecast orders per hour converted into counter, fryer
+and packing staff
+API: /api/ai/forecast
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Demo logic + roadmap
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+AI20 Equipment Maintenance Predictor (Scale) Impact: Less downtime
+User: Owner
+Problem: Fryer failure stops sales
+AI logic: Usage cycles and delay signals create maintenance risk
+score
+API: /api/ai/inventory
+Screen: AI Startup Lab + Admin + Kitchen Board
+Status: Demo logic + roadmap
+Inputs: Orders by hour, stock, prep time, outlet, weather, day type
+Outputs: Prep plan, reorder qty, queue order, wastage risk
+Data: Orders, inventory, products, reservations
+Test: Call /api/ai/inventory and verify explainable
+score, reason and action
+Delivery & Logistics
+AI21 Rider Assignment AI (Phase 2) Impact: Faster delivery
+User: Dispatcher
+Problem: Wrong rider gets far order
+AI logic: Score rider by zone fit, current load and promised time
+API: /api/ai/forecast
+Screen: AI Startup Lab + Tracking + Admin
+Status: Demo logic + roadmap
+Inputs: Order zone, rider load, distance, traffic band, promised
+time
+Outputs: Rider choice, batch plan, delay risk, route priority
+Data: Orders, outlets, tracking status, customer
+address zone
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+AI22 Route Batching Optimizer (Phase 2) Impact: Lower delivery cost
+User: Dispatcher
+Problem: Single-order trips waste fuel
+AI logic: Batch same-zone orders inside a time window
+API: /api/ai/forecast
+Screen: AI Startup Lab + Tracking + Admin
+Status: Demo logic + roadmap
+Inputs: Order zone, rider load, distance, traffic band, promised
+time
+Outputs: Rider choice, batch plan, delay risk, route priority
+Data: Orders, outlets, tracking status, customer
+address zone
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 7
+AI23 Delivery Delay Predictor (MVP) Impact: Trust and ratings
+User: Customer
+Problem: ETA surprises cause complaints
+AI logic: Delay risk from kitchen queue, distance band and
+weather
+API: /api/ai/forecast
+Screen: AI Startup Lab + Tracking + Admin
+Status: Live demo engine
+Inputs: Order zone, rider load, distance, traffic band, promised
+time
+Outputs: Rider choice, batch plan, delay risk, route priority
+Data: Orders, outlets, tracking status, customer
+address zone
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+AI24 Zone Heatmap (Phase 2) Impact: Smarter local ads
+User: Owner
+Problem: Marketing spend is blind
+AI logic: Order density by locality and time band
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Tracking + Admin
+Status: Demo logic + roadmap
+Inputs: Order zone, rider load, distance, traffic band, promised
+time
+Outputs: Rider choice, batch plan, delay risk, route priority
+Data: Orders, outlets, tracking status, customer
+address zone
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+AI25 Address Cleaner (MVP) Impact: Fewer failed deliveries
+User: Customer
+Problem: Incomplete address delays rider
+AI logic: Detect missing landmark, pincode and phone quality
+API: /api/ai/chat
+Screen: AI Startup Lab + Tracking + Admin
+Status: Live demo engine
+Inputs: Order zone, rider load, distance, traffic band, promised
+time
+Outputs: Rider choice, batch plan, delay risk, route priority
+Data: Orders, outlets, tracking status, customer
+address zone
+Test: Call /api/ai/chat and verify explainable score,
+reason and action
+AI26 Fake Order Risk Check (Phase 2) Impact: Lower loss
+User: Owner
+Problem: COD abuse and prank orders
+AI logic: Risk score from phone pattern, order value and cancel
+history
+API: /api/ai/churn
+Screen: AI Startup Lab + Tracking + Admin
+Status: Demo logic + roadmap
+Inputs: Order zone, rider load, distance, traffic band, promised
+time
+Outputs: Rider choice, batch plan, delay risk, route priority
+Data: Orders, outlets, tracking status, customer
+address zone
+Test: Call /api/ai/churn and verify explainable score,
+reason and action
+AI27 Carbon Smart Delivery (Scale) Impact: Brand differentiation
+User: Brand
+Problem: Delivery emissions are invisible
+AI logic: Prefer batching and pickup nudge for nearby orders
+API: /api/ai/combo
+Screen: AI Startup Lab + Tracking + Admin
+Status: Demo logic + roadmap
+Inputs: Order zone, rider load, distance, traffic band, promised
+time
+Outputs: Rider choice, batch plan, delay risk, route priority
+Data: Orders, outlets, tracking status, customer
+address zone
+Test: Call /api/ai/combo and verify explainable score,
+reason and action
+AI28 Pickup Time Predictor (MVP) Impact: Better pickup experience
+User: Pickup customer
+Problem: Customer arrives before food is ready
+AI logic: Prep queue model gives realistic pickup minute
+API: /api/ai/forecast
+Screen: AI Startup Lab + Tracking + Admin
+Status: Live demo engine
+Inputs: Order zone, rider load, distance, traffic band, promised
+time
+Outputs: Rider choice, batch plan, delay risk, route priority
+Data: Orders, outlets, tracking status, customer
+address zone
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 8
+Marketing & Growth
+AI29 Churn Predictor (MVP) Impact: Saved repeat revenue
+User: Owner
+Problem: Customers silently stop ordering
+AI logic: Recency, frequency, spend and complaint score
+API: /api/ai/churn
+Screen: AI Startup Lab + Offers + Admin
+Status: Live demo engine
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/churn and verify explainable score,
+reason and action
+AI30 Winback Campaign Generator (MVP) Impact: Reactivation
+User: Marketer
+Problem: Winback message is generic
+AI logic: Generate offer and copy by churn reason and favourite
+category
+API: /api/ai/churn
+Screen: AI Startup Lab + Offers + Admin
+Status: Live demo engine
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/churn and verify explainable score,
+reason and action
+AI31 Coupon Optimizer (MVP) Impact: Coupon ROI
+User: Owner
+Problem: Discount depth is guesswork
+AI logic: Simulate conversion lift versus margin loss
+API: /api/ai/pricing
+Screen: AI Startup Lab + Offers + Admin
+Status: Live demo engine
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/pricing and verify explainable score,
+reason and action
+AI32 Dynamic Price Guardrail (Phase 2) Impact: Peak revenue safely
+User: Owner
+Problem: Peak pricing can anger customers
+AI logic: Cap price movement by demand, stock and fairness rule
+API: /api/ai/pricing
+Screen: AI Startup Lab + Offers + Admin
+Status: Demo logic + roadmap
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/pricing and verify explainable score,
+reason and action
+AI33 Review Sentiment Miner (MVP) Impact: Faster fixes
+User: Owner
+Problem: Reviews hide root cause
+AI logic: Aspect sentiment for taste, delivery, price and hygiene
+API: /api/ai/sentiment
+Screen: AI Startup Lab + Offers + Admin
+Status: Live demo engine
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/sentiment and verify explainable
+score, reason and action
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 9
+AI34 Social Content Generator (Phase 2) Impact: More organic reach
+User: Marketer
+Problem: Daily posting takes time
+AI logic: Generate caption hooks from bestseller, weather and
+offer
+API: /api/ai/chat
+Screen: AI Startup Lab + Offers + Admin
+Status: Demo logic + roadmap
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/chat and verify explainable score,
+reason and action
+AI35 Referral Predictor (Phase 2) Impact: Lower acquisition cost
+User: Marketer
+Problem: Referral ask timing is random
+AI logic: Ask after high rating, repeat order or family feast
+API: /api/ai/churn
+Screen: AI Startup Lab + Offers + Admin
+Status: Demo logic + roadmap
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/churn and verify explainable score,
+reason and action
+AI36 A/B Test Advisor (Scale) Impact: Faster learning
+User: Founder
+Problem: Experiments lack decision rule
+AI logic: Suggest sample size, metric and stop rule for offer tests
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Offers + Admin
+Status: Demo logic + roadmap
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+AI37 Locality Expansion Scorer (Scale) Impact: Better expansion
+User: Founder
+Problem: New outlet location is risky
+AI logic: Score population, offices, colleges, rent band and
+competitor density
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Offers + Admin
+Status: Demo logic + roadmap
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+AI38 Festival Campaign Planner (Phase 2) Impact: Seasonal revenue
+User: Marketer
+Problem: Festival demand is missed
+AI logic: Calendar-aware combo, stock and staffing plan
+API: /api/ai/forecast
+Screen: AI Startup Lab + Offers + Admin
+Status: Demo logic + roadmap
+Inputs: Customer recency, frequency, spend, reviews, coupon
+use, locality
+Outputs: Churn score, winback offer, campaign copy, price
+guardrail
+Data: Users, orders, coupons, reviews, loyalty ledger
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+Business Intelligence
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 10
+AI39 Revenue Forecast (MVP) Impact: Cash visibility
+User: Founder
+Problem: Cash planning is reactive
+AI logic: Forecast revenue from base orders, day type and
+average order value
+API: /api/ai/forecast
+Screen: AI Startup Lab + Admin Dashboard
+Status: Live demo engine
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/forecast and verify explainable
+score, reason and action
+AI40 Menu Engineering Matrix (MVP) Impact: Menu profit
+User: Owner
+Problem: Menu has stars and dead items
+AI logic: Classify items by popularity and margin band
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Admin Dashboard
+Status: Live demo engine
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+AI41 Competitor Price Watch (Phase 2) Impact: Pricing confidence
+User: Founder
+Problem: Price position is unclear
+AI logic: Track rival price bands and suggest safe response
+API: /api/ai/pricing
+Screen: AI Startup Lab + Admin Dashboard
+Status: Demo logic + roadmap
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/pricing and verify explainable score,
+reason and action
+AI42 Supplier Price Predictor (Scale) Impact: Cost control
+User: Owner
+Problem: Chicken and oil price shocks
+AI logic: Trend score for purchase timing and buffer stock
+API: /api/ai/inventory
+Screen: AI Startup Lab + Admin Dashboard
+Status: Demo logic + roadmap
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/inventory and verify explainable
+score, reason and action
+AI43 Cashflow Forecast (Phase 2) Impact: No cash surprise
+User: Founder
+Problem: Salary, rent and supplier dates clash
+AI logic: Project inflows and outflows by week
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Admin Dashboard
+Status: Demo logic + roadmap
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+AI44 GST Anomaly Checker (MVP) Impact: Compliance safety
+User: Accountant
+Problem: GST mismatch risk
+AI logic: Compare taxable sales, GST collected and payment
+mode totals
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Admin Dashboard
+Status: Live demo engine
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 11
+AI45 Accounting Auto-Categorize (Phase 2) Impact: Accounting speed
+User: Accountant
+Problem: Manual expense entry is slow
+AI logic: Classify expenses into food cost, rent, salary, delivery
+and marketing
+API: /api/ai/chat
+Screen: AI Startup Lab + Admin Dashboard
+Status: Demo logic + roadmap
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/chat and verify explainable score,
+reason and action
+AI46 Investor KPI Narrator (Phase 2) Impact: Fundraising readiness
+User: Founder
+Problem: Investor update takes hours
+AI logic: Convert KPI movement into plain-English story and risks
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Admin Dashboard
+Status: Demo logic + roadmap
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+AI47 Franchise Readiness Score (Scale) Impact: Franchise revenue
+User: Founder
+Problem: Franchise sale before system maturity
+AI logic: Score SOP, margin, repeat rate, training and supply
+chain
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Admin Dashboard
+Status: Demo logic + roadmap
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+AI48 Site Selection AI (Scale) Impact: Expansion success
+User: Founder
+Problem: Wrong location kills outlet
+AI logic: Weighted score for demand, rent, visibility and delivery
+radius
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Admin Dashboard
+Status: Demo logic + roadmap
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+AI49 Customer LTV Predictor (Phase 2) Impact: Smarter ad spend
+User: Founder
+Problem: Acquisition budget is unclear
+AI logic: Predict lifetime value from frequency, spend and churn
+risk
+API: /api/ai/churn
+Screen: AI Startup Lab + Admin Dashboard
+Status: Demo logic + roadmap
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/churn and verify explainable score,
+reason and action
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 12
+AI50 AI CEO Daily Brief (MVP) Impact: Owner control
+User: Founder
+Problem: Owner checks 10 screens daily
+AI logic: One brief: sales, risk, stock, reviews, churn and 3
+actions
+API: /api/ai/ceo-brief
+Screen: AI Startup Lab + Admin Dashboard
+Status: Live demo engine
+Inputs: Revenue, cost band, menu mix, stock, outlet KPI,
+cashflow dates
+Outputs: Forecast, margin action, CEO brief, expansion score
+Data: Orders, payments, inventory, customers,
+settings
+Test: Call /api/ai/ceo-brief and verify explainable
+score, reason and action
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+Cluck & Crust AI Startup Ready Page 13
+Production AI upgrade path
+- Stage 1 now: explainable scoring, works offline, no API key, full audit of reasons.
+- Stage 2: train models on real orders for demand, churn, ETA and recommendation.
+- Stage 3: LLM concierge with menu grounding, guardrails and human handoff.
+- Stage 4: computer vision quality check and voice ordering in English, Kannada and Hindi.
+- Rule: AI suggests, owner approves price, discount and campaign changes above guardrails.

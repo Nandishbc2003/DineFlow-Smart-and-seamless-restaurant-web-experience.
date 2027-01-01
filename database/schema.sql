@@ -1,0 +1,6 @@
+-- Reference schema. The app creates these tables automatically on first run
+-- (backend/app/database.py). SQLite file: database/cluck_crust.db
+-- Tables: users, categories, products, coupons, orders, payments, reservations,
+-- reviews, wishlist, loyalty_ledger, blog_posts, messages, outlets,
+-- notifications, audit_log, settings.
+-- Inspect with:  sqlite3 database/cluck_crust.db ".tables"

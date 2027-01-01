@@ -1,0 +1,1766 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 1
+Payments & Razorpay Guide
+Sandbox today, live UPI and cards tomorrow
+Field Detail
+Audience Owner, developer
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 14 of 20 in the Cluck & Crust documentation pack
+Detailed sections 28 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 Payment methods and sandbox 7 sections
+Chapter 2 Razorpay keys and checkout 7 sections
+Chapter 3 Verification and webhooks 7 sections
+Chapter 4 Refunds, reconciliation and go-live 7 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 COD flow 2 UPI flow
+3 Card flow 4 Netbanking flow
+5 Sandbox mode 6 Razorpay account
+7 Test keys 8 Live keys
+9 Key secret handling 10 Order creation
+11 Checkout wiring 12 Signature verification
+13 Webhook receiver 14 Webhook secret
+15 Payment failure 16 Duplicate payment guard
+17 Refund initiation 18 Partial refund
+19 Reconciliation 20 GST on invoice
+21 Coupon plus payment 22 Points plus payment
+23 Order cancel refund 24 Chargeback handling
+25 Payment ledger review 26 Failure analytics
+27 Security compliance 28 Go-live checklist
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 3
+Executive summary
+Payments support COD plus sandbox UPI, card and netbanking. The backend already creates Razorpay orders
+and verifies HMAC signatures; the remaining step is wiring Razorpay Checkout.js in the frontend so customers
+see the real payment popup.
+Sequence matters: deploy first, wire Checkout, add test keys, test, then switch to live keys. Adding the live secret
+before Checkout wiring will break sandbox verification, because the server will correctly reject fake signatures.
+What the reader will master
+• Explain COD flow clearly to a customer, colleague or auditor.
+• Explain UPI flow clearly to a customer, colleague or auditor.
+• Explain Card flow clearly to a customer, colleague or auditor.
+• Explain Netbanking flow clearly to a customer, colleague or auditor.
+• Explain Sandbox mode clearly to a customer, colleague or auditor.
+• Explain Razorpay account clearly to a customer, colleague or auditor.
+• Explain Test keys clearly to a customer, colleague or auditor.
+• Explain Live keys clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Methods: COD, UPI, card, netbanking
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Sandbox: Default, no money moves
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Verification: HMAC SHA256 on server
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Webhook: POST /api/webhooks/razorpay
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 4
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Keys: Environment variables only
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Payment flow and key handling
+Step Action Where
+1 Customer chooses UPI/card at checkout Frontend checkout
+2 Order created with payment pending POST /api/orders
+3 Payment order created with amount POST /api/payments/create
+4 Checkout popup collects payment Razorpay Checkout.js (to wire)
+5 Payment ID + signature sent to server POST /api/payments/verify
+6 Server verifies HMAC, marks paid routes/orders.py
+7 Webhook confirms capture/failure POST /api/webhooks/razorpay
+8 COD marked paid on delivery Kitchen stage advance
+Key RAZORPAY_KEY_ID rzp_test_ or rzp_live_ Host environment variables
+Secret RAZORPAY_KEY_SECRET, never in frontend Host environment variables
+Interpretation in detail
+Test keys start with rzp_test_; live keys start with rzp_live_ after KYC activation.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+The webhook secret is created by you in Razorpay settings and mirrored in env vars.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Refunds are issued in Razorpay first, then reconciled in the payments ledger.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 5
+Chapter 1: Payment methods and sandbox
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 COD flow Cash collected at delivery, marked paid then.
+2 UPI flow Customer approves in UPI app via Razorpay.
+3 Card flow Card entry inside Razorpay Checkout.
+4 Netbanking flow Bank redirect and return handling.
+5 Sandbox mode Fake payments with same code path.
+6 Razorpay account KYC, activation and business details.
+7 Test keys rzp_test_ keys for safe trials.
+1. COD flow
+COD flow deserves careful attention. Cash collected at delivery, marked paid then. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is safe collection and clean reconciliation. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute COD flow exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Complete COD order. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting COD flow.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 6
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+2. UPI flow
+Many projects fail not on big ideas but on small elements handled casually. UPI flow is one of those elements.
+Customer approves in UPI app via Razorpay. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects safe collection and clean reconciliation. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts UPI flow and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Test mode UPI. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting UPI flow.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 7
+3. Card flow
+Think of Card flow as a promise the system makes. Card entry inside Razorpay Checkout. When the promise is
+kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: safe collection and clean reconciliation. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Card flow once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Test card payment. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Card flow.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+4. Netbanking flow
+In this section we study Netbanking flow in detail. Bank redirect and return handling. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is safe collection and clean reconciliation. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 8
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Netbanking flow without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Test bank flow. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Netbanking flow.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+5. Sandbox mode
+Sandbox mode deserves careful attention. Fake payments with same code path. The explanation below follows a
+fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is safe collection and clean reconciliation. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Sandbox mode exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 9
+Example: Verify sandbox signature. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Sandbox mode.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+6. Razorpay account
+Many projects fail not on big ideas but on small elements handled casually. Razorpay account is one of those
+elements. KYC, activation and business details. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects safe collection and clean reconciliation. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Razorpay account and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Complete before live keys. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Razorpay account.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 10
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+7. Test keys
+Think of Test keys as a promise the system makes. rzp_test_ keys for safe trials. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: safe collection and clean reconciliation. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Test keys once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Add to staging env. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Test keys.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 11
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 12
+Chapter 2: Razorpay keys and checkout
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+8 Live keys rzp_live_ keys after activation.
+9 Key secret handling Server-only secret, never frontend.
+10 Order creation Amount in paise, receipt as order code.
+11 Checkout wiring Checkout.js popup with provider order ID.
+12 Signature verification HMAC of order_id|payment_id.
+13 Webhook receiver Server-to-server payment confirmation.
+14 Webhook secret Shared secret mirrored in env vars.
+8. Live keys
+In this section we study Live keys in detail. rzp_live_ keys after activation. A reader who understands only the
+name will miss the real point: in a working restaurant system, every element affects money, time, trust or safety,
+and usually all four at once.
+The business value is safe collection and clean reconciliation. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Live keys without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Switch after test success. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Live keys.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 13
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+9. Key secret handling
+Key secret handling deserves careful attention. Server-only secret, never frontend. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is safe collection and clean reconciliation. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Key secret handling exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Search frontend for secret. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Key secret handling.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 14
+10. Order creation
+Many projects fail not on big ideas but on small elements handled casually. Order creation is one of those
+elements. Amount in paise, receipt as order code. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects safe collection and clean reconciliation. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Order creation and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: POST /api/payments/create Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Order creation.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+11. Checkout wiring
+Think of Checkout wiring as a promise the system makes. Checkout.js popup with provider order ID. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: safe collection and clean reconciliation. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 15
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Checkout wiring once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Next development step. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Checkout wiring.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+12. Signature verification
+In this section we study Signature verification in detail. HMAC of order_id|payment_id. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is safe collection and clean reconciliation. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Signature verification without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 16
+Example: Wrong signature test. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Signature verification.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+13. Webhook receiver
+Webhook receiver deserves careful attention. Server-to-server payment confirmation. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is safe collection and clean reconciliation. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Webhook receiver exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Configure webhook URL. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Webhook receiver.
+Process Standard sequence for this payment practice followed without skipped verification.
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 17
+Aspect What to confirm
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+14. Webhook secret
+Many projects fail not on big ideas but on small elements handled casually. Webhook secret is one of those
+elements. Shared secret mirrored in env vars. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects safe collection and clean reconciliation. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Webhook secret and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Rotate periodically. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Webhook secret.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 18
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 19
+Chapter 3: Verification and webhooks
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+15 Payment failure Customer retry without duplicate order.
+16 Duplicate payment guard Same payment ID processed once.
+17 Refund initiation Provider refund first, then ledger note.
+18 Partial refund Missing item or quality issue handling.
+19 Reconciliation Ledger vs provider vs bank matching.
+20 GST on invoice Tax breakup consistent with quote.
+21 Coupon plus payment Discount applied before payment amount.
+15. Payment failure
+Think of Payment failure as a promise the system makes. Customer retry without duplicate order. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: safe collection and clean reconciliation. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Payment failure once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Fail a test payment. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Payment failure.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 20
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+16. Duplicate payment guard
+In this section we study Duplicate payment guard in detail. Same payment ID processed once. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is safe collection and clean reconciliation. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Duplicate payment guard without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Replay verify call. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Duplicate payment guard.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 21
+17. Refund initiation
+Refund initiation deserves careful attention. Provider refund first, then ledger note. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is safe collection and clean reconciliation. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Refund initiation exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Refund Rs.1 test. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Refund initiation.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+18. Partial refund
+Many projects fail not on big ideas but on small elements handled casually. Partial refund is one of those
+elements. Missing item or quality issue handling. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects safe collection and clean reconciliation. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 22
+How it works, step by step
+1. Identify the trigger: what event starts Partial refund and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Manager approval. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Partial refund.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+19. Reconciliation
+Think of Reconciliation as a promise the system makes. Ledger vs provider vs bank matching. When the promise
+is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: safe collection and clean reconciliation. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Reconciliation once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 23
+Example: Nightly SOP. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Reconciliation.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+20. GST on invoice
+In this section we study GST on invoice in detail. Tax breakup consistent with quote. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is safe collection and clean reconciliation. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for GST on invoice without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Check bill totals. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting GST on invoice.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 24
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+21. Coupon plus payment
+Coupon plus payment deserves careful attention. Discount applied before payment amount. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is safe collection and clean reconciliation. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Coupon plus payment exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Quote then pay. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Coupon plus payment.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 25
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 26
+Chapter 4: Refunds, reconciliation and go-live
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+22 Points plus payment Redemption reduces payable amount.
+23 Order cancel refund Paid cancelled order refund path.
+24 Chargeback handling Evidence: order, delivery, communication.
+25 Payment ledger review Method, amount, status per order.
+26 Failure analytics Track failure reasons by method.
+27 Security compliance Card data never touches our server.
+28 Go-live checklist Test, live keys, webhook, refund drill.
+22. Points plus payment
+Many projects fail not on big ideas but on small elements handled casually. Points plus payment is one of those
+elements. Redemption reduces payable amount. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects safe collection and clean reconciliation. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Points plus payment and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Redeem at checkout. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Points plus payment.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 27
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+23. Order cancel refund
+Think of Order cancel refund as a promise the system makes. Paid cancelled order refund path. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: safe collection and clean reconciliation. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Order cancel refund once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Cancel paid test order. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Order cancel refund.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 28
+24. Chargeback handling
+In this section we study Chargeback handling in detail. Evidence: order, delivery, communication. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is safe collection and clean reconciliation. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Chargeback handling without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Keep audit records. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Chargeback handling.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+25. Payment ledger review
+Payment ledger review deserves careful attention. Method, amount, status per order. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is safe collection and clean reconciliation. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 29
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Payment ledger review exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Admin payments page. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Payment ledger review.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+26. Failure analytics
+Many projects fail not on big ideas but on small elements handled casually. Failure analytics is one of those
+elements. Track failure reasons by method. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects safe collection and clean reconciliation. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Failure analytics and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 30
+Example: Weekly review. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Failure analytics.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+27. Security compliance
+Think of Security compliance as a promise the system makes. Card data never touches our server. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: safe collection and clean reconciliation. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Security compliance once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: PCI scope stays with provider. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Security compliance.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 31
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+28. Go-live checklist
+In this section we study Go-live checklist in detail. Test, live keys, webhook, refund drill. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is safe collection and clean reconciliation. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Go-live checklist without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Sign-off before launch. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Go-live checklist.
+Process Standard sequence for this payment practice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 32
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 33
+Appendix A: Master checklist explained
+Checklist item 1: Deploy and test COD fully
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Wire Checkout.js with the provider order ID
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Add Razorpay test keys and pay in test mode
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Verify signature success and failure cases
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Switch to live keys and test Rs.1, then refund
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 34
+Risk Impact Action
+Secret added early Sandbox checkout breaks Follow the sequence above
+Webhook raw body Signature needs raw bytes Upgrade receiver for production
+Refund mismatch Ledger disputes Nightly reconciliation SOP
+Secret added early: Sandbox checkout breaks
+Mitigation: Follow the sequence above. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Webhook raw body: Signature needs raw bytes
+Mitigation: Upgrade receiver for production. Assign one owner and one review date. A risk without an owner is
+only a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Refund mismatch: Ledger disputes
+Mitigation: Nightly reconciliation SOP. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is COD flow and why should I care?
+Cash collected at delivery, marked paid then. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q15. How do I verify COD flow is working correctly?
+Use this drill: Complete COD order. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q2. What exactly is UPI flow and why should I care?
+Customer approves in UPI app via Razorpay. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q16. How do I verify UPI flow is working correctly?
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 35
+Use this drill: Test mode UPI. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q3. What exactly is Card flow and why should I care?
+Card entry inside Razorpay Checkout. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q17. How do I verify Card flow is working correctly?
+Use this drill: Test card payment. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q4. What exactly is Netbanking flow and why should I care?
+Bank redirect and return handling. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q18. How do I verify Netbanking flow is working correctly?
+Use this drill: Test bank flow. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q5. What exactly is Sandbox mode and why should I care?
+Fake payments with same code path. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q19. How do I verify Sandbox mode is working correctly?
+Use this drill: Verify sandbox signature. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q6. What exactly is Razorpay account and why should I care?
+KYC, activation and business details. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q20. How do I verify Razorpay account is working correctly?
+Use this drill: Complete before live keys. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q7. What exactly is Test keys and why should I care?
+rzp_test_ keys for safe trials. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q21. How do I verify Test keys is working correctly?
+Use this drill: Add to staging env. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q8. What exactly is Live keys and why should I care?
+rzp_live_ keys after activation. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q22. How do I verify Live keys is working correctly?
+Use this drill: Switch after test success. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q9. What exactly is Key secret handling and why should I care?
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 36
+Server-only secret, never frontend. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q23. How do I verify Key secret handling is working correctly?
+Use this drill: Search frontend for secret. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q10. What exactly is Order creation and why should I care?
+Amount in paise, receipt as order code. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q24. How do I verify Order creation is working correctly?
+Use this drill: POST /api/payments/create Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q11. What exactly is Checkout wiring and why should I care?
+Checkout.js popup with provider order ID. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q25. How do I verify Checkout wiring is working correctly?
+Use this drill: Next development step. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q12. What exactly is Signature verification and why should I care?
+HMAC of order_id|payment_id. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q26. How do I verify Signature verification is working correctly?
+Use this drill: Wrong signature test. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q13. What exactly is Webhook receiver and why should I care?
+Server-to-server payment confirmation. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q27. How do I verify Webhook receiver is working correctly?
+Use this drill: Configure webhook URL. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q14. What exactly is Webhook secret and why should I care?
+Shared secret mirrored in env vars. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q28. How do I verify Webhook secret is working correctly?
+Use this drill: Rotate periodically. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Appendix D: Glossary
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 37
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 38
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: COD flow Screenshot, record, register entry or supervisor sign
+2 Perform and explain: UPI flow Screenshot, record, register entry or supervisor sign
+3 Perform and explain: Card flow Screenshot, record, register entry or supervisor sign
+4 Perform and explain: Netbanking flow Screenshot, record, register entry or supervisor sign
+5 Perform and explain: Sandbox mode Screenshot, record, register entry or supervisor sign
+6 Perform and explain: Razorpay account Screenshot, record, register entry or supervisor sign
+7 Perform and explain: Test keys Screenshot, record, register entry or supervisor sign
+8 Perform and explain: Live keys Screenshot, record, register entry or supervisor sign
+9 Perform and explain: Key secret handling Screenshot, record, register entry or supervisor sign
+10 Perform and explain: Order creation Screenshot, record, register entry or supervisor sign
+11 Perform and explain: Checkout wiring Screenshot, record, register entry or supervisor sign
+12 Perform and explain: Signature verification Screenshot, record, register entry or supervisor sign
+13 Perform and explain: Webhook receiver Screenshot, record, register entry or supervisor sign
+14 Perform and explain: Webhook secret Screenshot, record, register entry or supervisor sign
+15 Perform and explain: Payment failure Screenshot, record, register entry or supervisor sign
+16 Perform and explain: Duplicate payment guard Screenshot, record, register entry or supervisor sign
+Exercise 1: COD flow
+Task: Complete COD order. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 2: UPI flow
+Task: Test mode UPI. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 3: Card flow
+Task: Test card payment. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 39
+to correct.
+Exercise 4: Netbanking flow
+Task: Test bank flow. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 5: Sandbox mode
+Task: Verify sandbox signature. Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 6: Razorpay account
+Task: Complete before live keys. Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 7: Test keys
+Task: Add to staging env. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 8: Live keys
+Task: Switch after test success. Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 9: Key secret handling
+Task: Search frontend for secret. Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 10: Order creation
+Task: POST /api/payments/create Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Appendix G: Scenario drills
+Scenario drill 1: pressure test on COD flow
+Situation: it is peak hour, two staff are absent, and COD flow must still be handled correctly. Cash collected at
+delivery, marked paid then. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 40
+Scenario drill 2: pressure test on UPI flow
+Situation: it is peak hour, two staff are absent, and UPI flow must still be handled correctly. Customer approves in
+UPI app via Razorpay. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 3: pressure test on Card flow
+Situation: it is peak hour, two staff are absent, and Card flow must still be handled correctly. Card entry inside
+Razorpay Checkout. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 4: pressure test on Netbanking flow
+Situation: it is peak hour, two staff are absent, and Netbanking flow must still be handled correctly. Bank redirect
+and return handling. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 5: pressure test on Sandbox mode
+Situation: it is peak hour, two staff are absent, and Sandbox mode must still be handled correctly. Fake payments
+with same code path. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 41
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 6: pressure test on Razorpay account
+Situation: it is peak hour, two staff are absent, and Razorpay account must still be handled correctly. KYC,
+activation and business details. Walk through the decision aloud: trigger, owner, sequence, verification, record
+and customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or
+an unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 7: pressure test on Test keys
+Situation: it is peak hour, two staff are absent, and Test keys must still be handled correctly. rzp_test_ keys for
+safe trials. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 8: pressure test on Live keys
+Situation: it is peak hour, two staff are absent, and Live keys must still be handled correctly. rzp_live_ keys after
+activation. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 9: pressure test on Key secret handling
+Situation: it is peak hour, two staff are absent, and Key secret handling must still be handled correctly. Server-only
+secret, never frontend. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 42
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 10: pressure test on Order creation
+Situation: it is peak hour, two staff are absent, and Order creation must still be handled correctly. Amount in paise,
+receipt as order code. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 11: pressure test on Checkout wiring
+Situation: it is peak hour, two staff are absent, and Checkout wiring must still be handled correctly. Checkout.js
+popup with provider order ID. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 12: pressure test on Signature verification
+Situation: it is peak hour, two staff are absent, and Signature verification must still be handled correctly. HMAC of
+order_id|payment_id. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 43
+Scenario drill 13: pressure test on Webhook receiver
+Situation: it is peak hour, two staff are absent, and Webhook receiver must still be handled correctly.
+Server-to-server payment confirmation. Walk through the decision aloud: trigger, owner, sequence, verification,
+record and customer communication. Then repeat with one complication added: a wrong input, a delayed
+dependency or an unhappy customer. The goal is calm correctness under pressure, which is the real product a
+restaurant sells alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 14: pressure test on Webhook secret
+Situation: it is peak hour, two staff are absent, and Webhook secret must still be handled correctly. Shared secret
+mirrored in env vars. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 15: pressure test on Payment failure
+Situation: it is peak hour, two staff are absent, and Payment failure must still be handled correctly. Customer retry
+without duplicate order. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 16: pressure test on Duplicate payment guard
+Situation: it is peak hour, two staff are absent, and Duplicate payment guard must still be handled correctly. Same
+payment ID processed once. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+
+[PDF page 44 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 14 of 20
+Payments & Razorpay Guide | Crispy Outside. Juicy Inside. Page 44
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Appendix F: Conclusion and sign-off
+The money path is server-verified by design; go-live is a wiring and keys exercise, not a rebuild.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 10 API Documentation, 12 Security Analysis, 15 Deployment Guide
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

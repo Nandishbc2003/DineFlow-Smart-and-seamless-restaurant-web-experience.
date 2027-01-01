@@ -1,0 +1,1902 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 1
+SOP Manual
+Standard operating procedures for restaurant and software operations
+Field Detail
+Audience Owner, manager, kitchen lead, support
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 02 of 20 in the Cluck & Crust documentation pack
+Detailed sections 36 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 Opening, hygiene and preparation 9 sections
+Chapter 2 Cooking and packing standards 9 sections
+Chapter 3 Order, delivery and reservation service 9 sections
+Chapter 4 Money, stock, cleaning and closing 9 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 Opening checklist 2 Personal hygiene
+3 Raw chicken receiving 4 Cold storage discipline
+5 Marination procedure 6 Breading station
+7 Frying standard 8 Oil management
+9 Grilling standard 10 Burger assembly
+11 Packing standard 12 Order acceptance
+13 Stage update discipline 14 Rider handover
+15 Delivery completion 16 Reservation handling
+17 Walk-in order flow 18 Complaint handling
+19 Refund procedure 20 Coupon abuse check
+21 Stock count 22 Sold-out control
+23 Cleaning schedule 24 Pest control
+25 Waste management 26 Cash handling
+27 UPI/card reconciliation 28 Shift handover
+29 Staff training 30 Food safety audit
+31 Equipment maintenance 32 Power/water failure
+33 Closing checklist 34 Data backup
+35 Password discipline 36 Social/media updates
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 3
+Executive summary
+This SOP connects kitchen discipline with software discipline. Every order, reservation, stock change and refund
+follows the same steps in the dining room and in the admin dashboard, so the system always matches reality.
+The golden rule: if it happened in the restaurant, it must be updated in the system within two minutes. Order
+stages, stock counts and reservation seating are the three records that must never drift.
+What the reader will master
+• Explain Opening checklist clearly to a customer, colleague or auditor.
+• Explain Personal hygiene clearly to a customer, colleague or auditor.
+• Explain Raw chicken receiving clearly to a customer, colleague or auditor.
+• Explain Cold storage discipline clearly to a customer, colleague or auditor.
+• Explain Marination procedure clearly to a customer, colleague or auditor.
+• Explain Breading station clearly to a customer, colleague or auditor.
+• Explain Frying standard clearly to a customer, colleague or auditor.
+• Explain Oil management clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Order stage update: Within 2 minutes of real event
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Stock count: Opening + closing daily
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Reservation seating: Mark seated on arrival
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Low stock alert: At 10 units or below
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 4
+customers are affected.
+Day close: Revenue, payments, audit review
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Daily operating procedures
+Time Procedure Owner System action
+10:30 Opening stock count and availability check Kitchen lead Inventory adjust, toggle sold-out items
+11:00 Check announcement, offers and delivery fee Manager Admin settings and coupons review
+All day Accept order, start preparing, mark ready Kitchen Advance order stage in kitchen board
+All day Rider pickup and delivery confirmation Counter Picked up, then delivered; points credited
+All day Reservation arrivals and no-shows Host Mark seated, completed or no-show
+15:00 Mid-day stock and low-stock review Kitchen lead Restock entries, notification check
+22:00 Payments ledger vs cash/UPI collection Manager Admin payments review
+22:30 Day-close revenue and audit log review Owner Dashboard KPIs, audit log, backup
+Interpretation in detail
+Never mark delivered before the customer receives the food; loyalty points credit on delivery.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Cancelled orders restore stock automatically only when cancelled through the system.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Refunds are recorded in the payment provider first, then noted against the order.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 5
+Chapter 1: Opening, hygiene and preparation
+This chapter explains 9 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 Opening checklist Lights, equipment, gas, water, POS/browser, kitchen board and stock count before
+first order.
+2 Personal hygiene Handwash, gloves, hairnet, apron, nails and illness reporting for every staff
+member.
+3 Raw chicken receiving Check temperature, weight, smell, packaging and invoice before accepting delivery.
+4 Cold storage discipline FIFO labelling, raw below cooked separation, daily temperature log.
+5 Marination procedure Standard spice mix, quantity per kg, marination time and batch labels.
+6 Breading station Flour mix ratio, double-coat method, tray change frequency.
+7 Frying standard Oil temperature, fry time by product, drain time and holding limit.
+8 Oil management Filter daily, test quality, replace on colour/foam/smell criteria.
+9 Grilling standard Preheat, sear time, internal temperature and resting.
+1. Opening checklist
+Opening checklist deserves careful attention. Lights, equipment, gas, water, POS/browser, kitchen board and
+stock count before first order. The explanation below follows a fixed pattern: what it is, why it matters, how it works
+step by step, a practical example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is food safety, consistency and audit readiness. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Opening checklist exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Sign opening sheet by 10:45. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Opening checklist.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 6
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+2. Personal hygiene
+Many projects fail not on big ideas but on small elements handled casually. Personal hygiene is one of those
+elements. Handwash, gloves, hairnet, apron, nails and illness reporting for every staff member. This section
+makes the correct handling explicit so any team member can repeat it.
+Good handling here protects food safety, consistency and audit readiness. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Personal hygiene and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Supervisor spot-checks hourly. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Personal hygiene.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 7
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+3. Raw chicken receiving
+Think of Raw chicken receiving as a promise the system makes. Check temperature, weight, smell, packaging
+and invoice before accepting delivery. When the promise is kept consistently, customers relax, staff work faster
+and the owner can trust the numbers at day close.
+Why it matters: food safety, consistency and audit readiness. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Raw chicken receiving once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Reject above safe temperature. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Raw chicken receiving.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+4. Cold storage discipline
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 8
+In this section we study Cold storage discipline in detail. FIFO labelling, raw below cooked separation, daily
+temperature log. A reader who understands only the name will miss the real point: in a working restaurant system,
+every element affects money, time, trust or safety, and usually all four at once.
+The business value is food safety, consistency and audit readiness. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Cold storage discipline without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Record fridge temperature twice daily. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Cold storage discipline.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+5. Marination procedure
+Marination procedure deserves careful attention. Standard spice mix, quantity per kg, marination time and batch
+labels. The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a
+practical example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is food safety, consistency and audit readiness. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 9
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Marination procedure exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Never reuse leftover marinade. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Marination procedure.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+6. Breading station
+Many projects fail not on big ideas but on small elements handled casually. Breading station is one of those
+elements. Flour mix ratio, double-coat method, tray change frequency. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects food safety, consistency and audit readiness. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Breading station and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 10
+Example: Sift and replace mix on schedule. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Breading station.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+7. Frying standard
+Think of Frying standard as a promise the system makes. Oil temperature, fry time by product, drain time and
+holding limit. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: food safety, consistency and audit readiness. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Frying standard once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Use timer for every batch. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Frying standard.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 11
+Aspect What to confirm
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+8. Oil management
+In this section we study Oil management in detail. Filter daily, test quality, replace on colour/foam/smell criteria. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is food safety, consistency and audit readiness. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Oil management without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Log oil change date. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Oil management.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 12
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+9. Grilling standard
+Grilling standard deserves careful attention. Preheat, sear time, internal temperature and resting. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is food safety, consistency and audit readiness. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Grilling standard exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Probe thickest piece. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Grilling standard.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 13
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 14
+Chapter 2: Cooking and packing standards
+This chapter explains 9 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+10 Burger assembly Bun toast, sauce quantity, patty, cheese, veg order and wrap.
+11 Packing standard Box type, venting for crispy items, sauce cups, tissue, bill copy.
+12 Order acceptance Read order fully, confirm items, start timer, mark preparing.
+13 Stage update discipline Confirmed, preparing, ready, picked up, delivered updated live.
+14 Rider handover Verify order code, bag count, address and phone before dispatch.
+15 Delivery completion Customer receives food, then mark delivered; COD collected.
+16 Reservation handling Greet by name, seat, mark seated, complete or no-show.
+17 Walk-in order flow Counter order entered in system so stock and revenue stay true.
+18 Complaint handling Listen, apologise, replace/refund per policy, log in messages.
+10. Burger assembly
+Many projects fail not on big ideas but on small elements handled casually. Burger assembly is one of those
+elements. Bun toast, sauce quantity, patty, cheese, veg order and wrap. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects food safety, consistency and audit readiness. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Burger assembly and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Photo standard at station. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Burger assembly.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 15
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+11. Packing standard
+Think of Packing standard as a promise the system makes. Box type, venting for crispy items, sauce cups, tissue,
+bill copy. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: food safety, consistency and audit readiness. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Packing standard once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Seal and label order code. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Packing standard.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 16
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+12. Order acceptance
+In this section we study Order acceptance in detail. Read order fully, confirm items, start timer, mark preparing. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is food safety, consistency and audit readiness. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Order acceptance without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Within 2 minutes of order. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Order acceptance.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+13. Stage update discipline
+Stage update discipline deserves careful attention. Confirmed, preparing, ready, picked up, delivered updated live.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 17
+From the owner point of view, the value is food safety, consistency and audit readiness. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Stage update discipline exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Two-minute rule always. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Stage update discipline.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+14. Rider handover
+Many projects fail not on big ideas but on small elements handled casually. Rider handover is one of those
+elements. Verify order code, bag count, address and phone before dispatch. This section makes the correct
+handling explicit so any team member can repeat it.
+Good handling here protects food safety, consistency and audit readiness. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Rider handover and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 18
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Mark picked up at handover. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Rider handover.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+15. Delivery completion
+Think of Delivery completion as a promise the system makes. Customer receives food, then mark delivered; COD
+collected. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: food safety, consistency and audit readiness. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Delivery completion once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Points credit on delivered. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 19
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Delivery completion.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+16. Reservation handling
+In this section we study Reservation handling in detail. Greet by name, seat, mark seated, complete or no-show. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is food safety, consistency and audit readiness. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Reservation handling without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Check slot list hourly. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Reservation handling.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 20
+Aspect What to confirm
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+17. Walk-in order flow
+Walk-in order flow deserves careful attention. Counter order entered in system so stock and revenue stay true.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is food safety, consistency and audit readiness. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Walk-in order flow exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: No off-system sales. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Walk-in order flow.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 21
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+18. Complaint handling
+Many projects fail not on big ideas but on small elements handled casually. Complaint handling is one of those
+elements. Listen, apologise, replace/refund per policy, log in messages. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects food safety, consistency and audit readiness. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Complaint handling and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Manager owns resolution. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Complaint handling.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 22
+Chapter 3: Order, delivery and reservation service
+This chapter explains 9 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+19 Refund procedure Provider refund first, note order code, inform customer timeline.
+20 Coupon abuse check Watch repeated new accounts and unusual discount patterns.
+21 Stock count Opening and closing count of key items, adjust in inventory.
+22 Sold-out control Toggle unavailable items before customers order them.
+23 Cleaning schedule Stations hourly, floors, drains, grease trap and washrooms.
+24 Pest control Monthly service, sealed storage, no cardboard in kitchen.
+25 Waste management Segregate wet/dry, oil disposal through authorised vendor.
+26 Cash handling Opening float, denomination count, deposit and variance log.
+27 UPI/card reconciliation Match payments ledger with provider and bank daily.
+19. Refund procedure
+Think of Refund procedure as a promise the system makes. Provider refund first, note order code, inform
+customer timeline. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+Why it matters: food safety, consistency and audit readiness. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Refund procedure once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Same-day initiation. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Refund procedure.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 23
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+20. Coupon abuse check
+In this section we study Coupon abuse check in detail. Watch repeated new accounts and unusual discount
+patterns. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is food safety, consistency and audit readiness. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Coupon abuse check without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Review customers report. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Coupon abuse check.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 24
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+21. Stock count
+Stock count deserves careful attention. Opening and closing count of key items, adjust in inventory. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is food safety, consistency and audit readiness. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Stock count exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Variance investigated same day. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Stock count.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+22. Sold-out control
+Many projects fail not on big ideas but on small elements handled casually. Sold-out control is one of those
+elements. Toggle unavailable items before customers order them. This section makes the correct handling explicit
+so any team member can repeat it.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 25
+Good handling here protects food safety, consistency and audit readiness. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Sold-out control and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Check at opening and 15:00. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Sold-out control.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+23. Cleaning schedule
+Think of Cleaning schedule as a promise the system makes. Stations hourly, floors, drains, grease trap and
+washrooms. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: food safety, consistency and audit readiness. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Cleaning schedule once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 26
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Signed cleaning chart. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Cleaning schedule.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+24. Pest control
+In this section we study Pest control in detail. Monthly service, sealed storage, no cardboard in kitchen. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+The business value is food safety, consistency and audit readiness. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Pest control without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Keep service reports filed. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 27
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Pest control.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+25. Waste management
+Waste management deserves careful attention. Segregate wet/dry, oil disposal through authorised vendor. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is food safety, consistency and audit readiness. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Waste management exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Never pour oil in drain. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Waste management.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 28
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+26. Cash handling
+Many projects fail not on big ideas but on small elements handled casually. Cash handling is one of those
+elements. Opening float, denomination count, deposit and variance log. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects food safety, consistency and audit readiness. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Cash handling and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Two-person closing count. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Cash handling.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 29
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+27. UPI/card reconciliation
+Think of UPI/card reconciliation as a promise the system makes. Match payments ledger with provider and bank
+daily. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: food safety, consistency and audit readiness. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for UPI/card reconciliation once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Investigate mismatch next morning. Treat this as a drill, not only reading. Perform it once in the live app
+or workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting UPI/card reconciliation.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 30
+Chapter 4: Money, stock, cleaning and closing
+This chapter explains 9 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+28 Shift handover Pending orders, reservations, stock issues and complaints briefed.
+29 Staff training Station certification before solo work, monthly refreshers.
+30 Food safety audit Weekly internal audit using hygiene checklist.
+31 Equipment maintenance Fryer, fridge, grill service calendar and breakdown contacts.
+32 Power/water failure Stop accepting orders, inform customers, protect cold storage.
+33 Closing checklist Equipment off, gas closed, stock secured, day-close reports, backup.
+34 Data backup Database copy off-server daily, restore test monthly.
+35 Password discipline Individual logins, no sharing, monthly rotation for admin.
+36 Social/media updates Offers and photos updated only after manager approval.
+28. Shift handover
+In this section we study Shift handover in detail. Pending orders, reservations, stock issues and complaints
+briefed. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is food safety, consistency and audit readiness. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Shift handover without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Written handover note. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Shift handover.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 31
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+29. Staff training
+Staff training deserves careful attention. Station certification before solo work, monthly refreshers. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is food safety, consistency and audit readiness. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Staff training exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Training record per employee. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Staff training.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 32
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+30. Food safety audit
+Many projects fail not on big ideas but on small elements handled casually. Food safety audit is one of those
+elements. Weekly internal audit using hygiene checklist. This section makes the correct handling explicit so any
+team member can repeat it.
+Good handling here protects food safety, consistency and audit readiness. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Food safety audit and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Corrective action within 48 hours. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Food safety audit.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+31. Equipment maintenance
+Think of Equipment maintenance as a promise the system makes. Fryer, fridge, grill service calendar and
+breakdown contacts. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 33
+Why it matters: food safety, consistency and audit readiness. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Equipment maintenance once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: AMC numbers displayed. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Equipment maintenance.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+32. Power/water failure
+In this section we study Power/water failure in detail. Stop accepting orders, inform customers, protect cold
+storage. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is food safety, consistency and audit readiness. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Power/water failure without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 34
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Manager decision within 10 minutes. Treat this as a drill, not only reading. Perform it once in the live app
+or workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Power/water failure.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+33. Closing checklist
+Closing checklist deserves careful attention. Equipment off, gas closed, stock secured, day-close reports, backup.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is food safety, consistency and audit readiness. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Closing checklist exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Owner reviews dashboard nightly. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 35
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Closing checklist.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+34. Data backup
+Many projects fail not on big ideas but on small elements handled casually. Data backup is one of those elements.
+Database copy off-server daily, restore test monthly. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects food safety, consistency and audit readiness. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Data backup and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Backup success confirmed. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Data backup.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 36
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+35. Password discipline
+Think of Password discipline as a promise the system makes. Individual logins, no sharing, monthly rotation for
+admin. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: food safety, consistency and audit readiness. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Password discipline once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Audit log accountability. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Password discipline.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 37
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+36. Social/media updates
+In this section we study Social/media updates in detail. Offers and photos updated only after manager approval. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is food safety, consistency and audit readiness. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Social/media updates without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: No expired offer posts. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Social/media updates.
+Process Standard sequence for this standard operating procedure followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 38
+Appendix A: Master checklist explained
+Checklist item 1: Opening stock counted and entered
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Sold-out items toggled off before first order
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Kitchen board open on a dedicated screen
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Reservation list checked for the day
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Notifications cleared or actioned
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 6: Day-close revenue matched with payments
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 39
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 7: Database backup taken or confirmed
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+Risk Impact Action
+Stage drift Tracking lies to customers Two-minute update rule
+Stock drift Overselling sold-out items Twice-daily counts
+Cash mismatch Revenue disputes Nightly ledger matching
+Stage drift: Tracking lies to customers
+Mitigation: Two-minute update rule. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Stock drift: Overselling sold-out items
+Mitigation: Twice-daily counts. Assign one owner and one review date. A risk without an owner is only a worry; a
+risk with an owner, action and date is management. Revisit after incidents and after every major change, because
+yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Cash mismatch: Revenue disputes
+Mitigation: Nightly ledger matching. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 40
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is Opening checklist and why should I care?
+Lights, equipment, gas, water, POS/browser, kitchen board and stock count before first order. Care because small
+misunderstandings here become customer complaints, money differences or rework later. The detailed section
+earlier in this document gives the full sequence.
+Q15. How do I verify Opening checklist is working correctly?
+Use this drill: Sign opening sheet by 10:45. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q2. What exactly is Personal hygiene and why should I care?
+Handwash, gloves, hairnet, apron, nails and illness reporting for every staff member. Care because small
+misunderstandings here become customer complaints, money differences or rework later. The detailed section
+earlier in this document gives the full sequence.
+Q16. How do I verify Personal hygiene is working correctly?
+Use this drill: Supervisor spot-checks hourly. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q3. What exactly is Raw chicken receiving and why should I care?
+Check temperature, weight, smell, packaging and invoice before accepting delivery. Care because small
+misunderstandings here become customer complaints, money differences or rework later. The detailed section
+earlier in this document gives the full sequence.
+Q17. How do I verify Raw chicken receiving is working correctly?
+Use this drill: Reject above safe temperature. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q4. What exactly is Cold storage discipline and why should I care?
+FIFO labelling, raw below cooked separation, daily temperature log. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q18. How do I verify Cold storage discipline is working correctly?
+Use this drill: Record fridge temperature twice daily. Then confirm the result on both the customer side and the
+admin or record side. Agreement between two independent views is the practical definition of correct.
+Q5. What exactly is Marination procedure and why should I care?
+Standard spice mix, quantity per kg, marination time and batch labels. Care because small misunderstandings
+here become customer complaints, money differences or rework later. The detailed section earlier in this
+document gives the full sequence.
+Q19. How do I verify Marination procedure is working correctly?
+Use this drill: Never reuse leftover marinade. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q6. What exactly is Breading station and why should I care?
+Flour mix ratio, double-coat method, tray change frequency. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 41
+Q20. How do I verify Breading station is working correctly?
+Use this drill: Sift and replace mix on schedule. Then confirm the result on both the customer side and the admin
+or record side. Agreement between two independent views is the practical definition of correct.
+Q7. What exactly is Frying standard and why should I care?
+Oil temperature, fry time by product, drain time and holding limit. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q21. How do I verify Frying standard is working correctly?
+Use this drill: Use timer for every batch. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q8. What exactly is Oil management and why should I care?
+Filter daily, test quality, replace on colour/foam/smell criteria. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q22. How do I verify Oil management is working correctly?
+Use this drill: Log oil change date. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q9. What exactly is Grilling standard and why should I care?
+Preheat, sear time, internal temperature and resting. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q23. How do I verify Grilling standard is working correctly?
+Use this drill: Probe thickest piece. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q10. What exactly is Burger assembly and why should I care?
+Bun toast, sauce quantity, patty, cheese, veg order and wrap. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q24. How do I verify Burger assembly is working correctly?
+Use this drill: Photo standard at station. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q11. What exactly is Packing standard and why should I care?
+Box type, venting for crispy items, sauce cups, tissue, bill copy. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q25. How do I verify Packing standard is working correctly?
+Use this drill: Seal and label order code. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q12. What exactly is Order acceptance and why should I care?
+Read order fully, confirm items, start timer, mark preparing. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 42
+Q26. How do I verify Order acceptance is working correctly?
+Use this drill: Within 2 minutes of order. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q13. What exactly is Stage update discipline and why should I care?
+Confirmed, preparing, ready, picked up, delivered updated live. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q27. How do I verify Stage update discipline is working correctly?
+Use this drill: Two-minute rule always. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q14. What exactly is Rider handover and why should I care?
+Verify order code, bag count, address and phone before dispatch. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q28. How do I verify Rider handover is working correctly?
+Use this drill: Mark picked up at handover. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 43
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: Opening checklist Screenshot, record, register entry or supervisor sign
+2 Perform and explain: Personal hygiene Screenshot, record, register entry or supervisor sign
+3 Perform and explain: Raw chicken receiving Screenshot, record, register entry or supervisor sign
+4 Perform and explain: Cold storage discipline Screenshot, record, register entry or supervisor sign
+5 Perform and explain: Marination procedure Screenshot, record, register entry or supervisor sign
+6 Perform and explain: Breading station Screenshot, record, register entry or supervisor sign
+7 Perform and explain: Frying standard Screenshot, record, register entry or supervisor sign
+8 Perform and explain: Oil management Screenshot, record, register entry or supervisor sign
+
+[PDF page 44 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 44
+No. Exercise Evidence of completion
+9 Perform and explain: Grilling standard Screenshot, record, register entry or supervisor sign
+10 Perform and explain: Burger assembly Screenshot, record, register entry or supervisor sign
+11 Perform and explain: Packing standard Screenshot, record, register entry or supervisor sign
+12 Perform and explain: Order acceptance Screenshot, record, register entry or supervisor sign
+13 Perform and explain: Stage update discipline Screenshot, record, register entry or supervisor sign
+14 Perform and explain: Rider handover Screenshot, record, register entry or supervisor sign
+15 Perform and explain: Delivery completion Screenshot, record, register entry or supervisor sign
+16 Perform and explain: Reservation handling Screenshot, record, register entry or supervisor sign
+Exercise 1: Opening checklist
+Task: Sign opening sheet by 10:45. Write three lines after completion: what you expected, what actually
+happened, and what you would do faster next time. This reflection converts activity into learning and gives the
+trainer exact points to correct.
+Exercise 2: Personal hygiene
+Task: Supervisor spot-checks hourly. Write three lines after completion: what you expected, what actually
+happened, and what you would do faster next time. This reflection converts activity into learning and gives the
+trainer exact points to correct.
+Exercise 3: Raw chicken receiving
+Task: Reject above safe temperature. Write three lines after completion: what you expected, what actually
+happened, and what you would do faster next time. This reflection converts activity into learning and gives the
+trainer exact points to correct.
+Exercise 4: Cold storage discipline
+Task: Record fridge temperature twice daily. Write three lines after completion: what you expected, what actually
+happened, and what you would do faster next time. This reflection converts activity into learning and gives the
+trainer exact points to correct.
+Exercise 5: Marination procedure
+Task: Never reuse leftover marinade. Write three lines after completion: what you expected, what actually
+happened, and what you would do faster next time. This reflection converts activity into learning and gives the
+trainer exact points to correct.
+Exercise 6: Breading station
+Task: Sift and replace mix on schedule. Write three lines after completion: what you expected, what actually
+happened, and what you would do faster next time. This reflection converts activity into learning and gives the
+trainer exact points to correct.
+Exercise 7: Frying standard
+Task: Use timer for every batch. Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 8: Oil management
+Task: Log oil change date. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+
+[PDF page 45 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 02 of 20
+SOP Manual | Crispy Outside. Juicy Inside. Page 45
+Exercise 9: Grilling standard
+Task: Probe thickest piece. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 10: Burger assembly
+Task: Photo standard at station. Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Appendix F: Conclusion and sign-off
+Followed daily, this SOP keeps customer tracking honest, stock accurate and revenue auditable with almost no
+extra effort.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 16 Admin & Kitchen Manual, 20 Maintenance & Roadmap
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

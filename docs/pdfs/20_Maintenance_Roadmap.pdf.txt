@@ -1,0 +1,1718 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 1
+Maintenance, Backup & Roadmap
+Keeping the system healthy and growing it safely
+Field Detail
+Audience Owner, developer
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 20 of 20 in the Cluck & Crust documentation pack
+Detailed sections 32 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 Daily and weekly maintenance 8 sections
+Chapter 2 Monthly and release discipline 8 sections
+Chapter 3 Near-term roadmap 8 sections
+Chapter 4 Scale-up roadmap 8 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 Daily backup 2 Restore drill
+3 Payments matching 4 Stock review
+5 Content review 6 Password rotation
+7 Secret rotation 8 Dependency watch
+9 Log review 10 Uptime monitoring
+11 Disk space watch 12 Menu price review
+13 Coupon cleanup 14 Customer data care
+15 Photo refresh 16 Razorpay Checkout
+17 Env auto-loading 18 Admin env password
+19 Browser tests 20 CSV exports
+21 PostgreSQL migration 22 Multi-outlet inventory
+23 Rider management 24 OTP login
+25 Push notifications 26 SEO prerendering
+27 Analytics 28 Accounting integration
+29 Franchise dashboard 30 Incident playbook
+31 Release process 32 Quarterly roadmap review
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 3
+Executive summary
+Maintenance is light because there are no dependencies to update. The recurring work is backups, password and
+secret hygiene, content updates, and watching three numbers: pending orders, low stock and payment
+mismatches.
+The roadmap is ordered by business value: live Razorpay checkout, .env auto-loading, admin password from
+environment, browser tests, then PostgreSQL and multi-outlet features only when order volume proves the need.
+What the reader will master
+• Explain Daily backup clearly to a customer, colleague or auditor.
+• Explain Restore drill clearly to a customer, colleague or auditor.
+• Explain Payments matching clearly to a customer, colleague or auditor.
+• Explain Stock review clearly to a customer, colleague or auditor.
+• Explain Content review clearly to a customer, colleague or auditor.
+• Explain Password rotation clearly to a customer, colleague or auditor.
+• Explain Secret rotation clearly to a customer, colleague or auditor.
+• Explain Dependency watch clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Backup: Daily database copy off-server
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Updates: Git pull and restart
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Monitoring: /api/health checks
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Next feature: Razorpay Checkout wiring
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 4
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Scale trigger: Multi-outlet or high concurrency
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Maintenance schedule and roadmap
+When Task Why
+Daily Backup database file Recover from disk or host failure
+Daily Match payments ledger Catch cash and UPI mismatches early
+Weekly Review low stock and top products Menu and purchasing decisions
+Weekly Clear messages and reviews Customer trust and hiring pipeline
+Monthly Rotate admin passwords Reduce credential risk
+Monthly Test restore from backup Backups only count if restorable
+Release Run test suite, update docs No silent regressions
+Next Razorpay Checkout.js + test keys Real UPI and card payments
+Next .env auto-load + admin env password Safer, easier deployment
+Later Browser tests with Playwright UI regression protection
+Later PostgreSQL migration Multi-outlet concurrency
+Later OTP login and rider app Customer and delivery experience
+Interpretation in detail
+Never edit the live database by hand; use admin tools or APIs so audit stays complete.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Keep the zip, Git repo and hosting in sync; the repo is the source of truth.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Regenerate these PDFs after major releases with scripts/generate_pdfs.py.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 5
+Chapter 1: Daily and weekly maintenance
+This chapter explains 8 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 Daily backup Database copy off-server with date name.
+2 Restore drill Monthly restore into test folder.
+3 Payments matching Ledger vs provider vs bank daily.
+4 Stock review Low stock and wastage weekly.
+5 Content review Offers, blog, reviews, photos weekly.
+6 Password rotation Admin monthly, staff on exit.
+7 Secret rotation SECRET_KEY change logs out sessions.
+8 Dependency watch Python and host updates quarterly.
+1. Daily backup
+Daily backup deserves careful attention. Database copy off-server with date name. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is long-term reliability and growth. From the staff point of view, the value is
+less confusion during peak hours. From the customer point of view, the value is a smooth experience that feels
+effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Daily backup exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Confirm success. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Daily backup.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 6
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+2. Restore drill
+Many projects fail not on big ideas but on small elements handled casually. Restore drill is one of those elements.
+Monthly restore into test folder. This section makes the correct handling explicit so any team member can repeat
+it.
+Good handling here protects long-term reliability and growth. Poor handling creates rework: phone calls, refunds,
+manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Restore drill and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Login after restore. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Restore drill.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 7
+• [ ] Handover note written if anything is pending.
+3. Payments matching
+Think of Payments matching as a promise the system makes. Ledger vs provider vs bank daily. When the promise
+is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: long-term reliability and growth. If this element is weak, the failure rarely stays local. It shows up as
+a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Payments matching once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Variance log. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Payments matching.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+4. Stock review
+In this section we study Stock review in detail. Low stock and wastage weekly. A reader who understands only the
+name will miss the real point: in a working restaurant system, every element affects money, time, trust or safety,
+and usually all four at once.
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 8
+The business value is long-term reliability and growth. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Stock review without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Purchasing plan. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Stock review.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+5. Content review
+Content review deserves careful attention. Offers, blog, reviews, photos weekly. The explanation below follows a
+fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is long-term reliability and growth. From the staff point of view, the value is
+less confusion during peak hours. From the customer point of view, the value is a smooth experience that feels
+effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Content review exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 9
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Expired offer removal. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Content review.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+6. Password rotation
+Many projects fail not on big ideas but on small elements handled casually. Password rotation is one of those
+elements. Admin monthly, staff on exit. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects long-term reliability and growth. Poor handling creates rework: phone calls, refunds,
+manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Password rotation and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Calendar reminder. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 10
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Password rotation.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+7. Secret rotation
+Think of Secret rotation as a promise the system makes. SECRET_KEY change logs out sessions. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: long-term reliability and growth. If this element is weak, the failure rarely stays local. It shows up as
+a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Secret rotation once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Planned maintenance. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Secret rotation.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 11
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+8. Dependency watch
+In this section we study Dependency watch in detail. Python and host updates quarterly. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is long-term reliability and growth. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Dependency watch without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Test after upgrade. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Dependency watch.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 12
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 13
+Chapter 2: Monthly and release discipline
+This chapter explains 8 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+9 Log review Errors and unusual requests weekly.
+10 Uptime monitoring Health endpoint alerting.
+11 Disk space watch Database and backup growth.
+12 Menu price review Food cost vs price quarterly.
+13 Coupon cleanup Deactivate expired offers.
+14 Customer data care Privacy, retention and access control.
+15 Photo refresh Real food and outlet photos.
+16 Razorpay Checkout Next release: popup wiring.
+9. Log review
+Log review deserves careful attention. Errors and unusual requests weekly. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is long-term reliability and growth. From the staff point of view, the value is
+less confusion during peak hours. From the customer point of view, the value is a smooth experience that feels
+effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Log review exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Host log check. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Log review.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 14
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+10. Uptime monitoring
+Many projects fail not on big ideas but on small elements handled casually. Uptime monitoring is one of those
+elements. Health endpoint alerting. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects long-term reliability and growth. Poor handling creates rework: phone calls, refunds,
+manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Uptime monitoring and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Downtime drill. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Uptime monitoring.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 15
+• [ ] Handover note written if anything is pending.
+11. Disk space watch
+Think of Disk space watch as a promise the system makes. Database and backup growth. When the promise is
+kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: long-term reliability and growth. If this element is weak, the failure rarely stays local. It shows up as
+a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Disk space watch once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Host dashboard. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Disk space watch.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+12. Menu price review
+In this section we study Menu price review in detail. Food cost vs price quarterly. A reader who understands only
+the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 16
+The business value is long-term reliability and growth. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Menu price review without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Margin sheet. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Menu price review.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+13. Coupon cleanup
+Coupon cleanup deserves careful attention. Deactivate expired offers. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is long-term reliability and growth. From the staff point of view, the value is
+less confusion during peak hours. From the customer point of view, the value is a smooth experience that feels
+effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Coupon cleanup exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 17
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Offers page check. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Coupon cleanup.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+14. Customer data care
+Many projects fail not on big ideas but on small elements handled casually. Customer data care is one of those
+elements. Privacy, retention and access control. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects long-term reliability and growth. Poor handling creates rework: phone calls, refunds,
+manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Customer data care and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Admin-only access. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 18
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Customer data care.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+15. Photo refresh
+Think of Photo refresh as a promise the system makes. Real food and outlet photos. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: long-term reliability and growth. If this element is weak, the failure rarely stays local. It shows up as
+a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Photo refresh once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Licence-safe assets. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Photo refresh.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 19
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+16. Razorpay Checkout
+In this section we study Razorpay Checkout in detail. Next release: popup wiring. A reader who understands only
+the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is long-term reliability and growth. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Razorpay Checkout without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Test keys first. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Razorpay Checkout.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 20
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 21
+Chapter 3: Near-term roadmap
+This chapter explains 8 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+17 Env auto-loading .env support for local ease.
+18 Admin env password Seed password from environment.
+19 Browser tests Playwright order and admin flows.
+20 CSV exports Orders/customers export for accounting.
+21 PostgreSQL migration When concurrency/outlet count demands.
+22 Multi-outlet inventory Stock per outlet and transfers.
+23 Rider management Assignment and delivery proof.
+24 OTP login Phone-first customer authentication.
+17. Env auto-loading
+Env auto-loading deserves careful attention. .env support for local ease. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is long-term reliability and growth. From the staff point of view, the value is
+less confusion during peak hours. From the customer point of view, the value is a smooth experience that feels
+effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Env auto-loading exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Small config change. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Env auto-loading.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 22
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+18. Admin env password
+Many projects fail not on big ideas but on small elements handled casually. Admin env password is one of those
+elements. Seed password from environment. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects long-term reliability and growth. Poor handling creates rework: phone calls, refunds,
+manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Admin env password and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Safer first deploy. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Admin env password.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 23
+• [ ] Handover note written if anything is pending.
+19. Browser tests
+Think of Browser tests as a promise the system makes. Playwright order and admin flows. When the promise is
+kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: long-term reliability and growth. If this element is weak, the failure rarely stays local. It shows up as
+a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Browser tests once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: CI integration. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Browser tests.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+20. CSV exports
+In this section we study CSV exports in detail. Orders/customers export for accounting. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 24
+The business value is long-term reliability and growth. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for CSV exports without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Owner request. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting CSV exports.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+21. PostgreSQL migration
+PostgreSQL migration deserves careful attention. When concurrency/outlet count demands. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is long-term reliability and growth. From the staff point of view, the value is
+less confusion during peak hours. From the customer point of view, the value is a smooth experience that feels
+effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute PostgreSQL migration exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 25
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: DATABASE_URL design. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting PostgreSQL migration.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+22. Multi-outlet inventory
+Many projects fail not on big ideas but on small elements handled casually. Multi-outlet inventory is one of those
+elements. Stock per outlet and transfers. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects long-term reliability and growth. Poor handling creates rework: phone calls, refunds,
+manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Multi-outlet inventory and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Schema evolution. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 26
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Multi-outlet inventory.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+23. Rider management
+Think of Rider management as a promise the system makes. Assignment and delivery proof. When the promise is
+kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: long-term reliability and growth. If this element is weak, the failure rarely stays local. It shows up as
+a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Rider management once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Operations upgrade. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Rider management.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 27
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+24. OTP login
+In this section we study OTP login in detail. Phone-first customer authentication. A reader who understands only
+the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is long-term reliability and growth. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for OTP login without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: SMS provider choice. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting OTP login.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 28
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 29
+Chapter 4: Scale-up roadmap
+This chapter explains 8 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+25 Push notifications Order updates beyond open browser.
+26 SEO prerendering Server-rendered landing pages.
+27 Analytics Funnel from menu to paid order.
+28 Accounting integration Tally/Zoho export of sales and GST.
+29 Franchise dashboard Outlet comparison for expansion.
+30 Incident playbook Downtime, payment, DB lock responses.
+31 Release process Test, backup, deploy, smoke, announce.
+32 Quarterly roadmap review Sales data decides next features.
+25. Push notifications
+Push notifications deserves careful attention. Order updates beyond open browser. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is long-term reliability and growth. From the staff point of view, the value is
+less confusion during peak hours. From the customer point of view, the value is a smooth experience that feels
+effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Push notifications exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Web push design. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Push notifications.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 30
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+26. SEO prerendering
+Many projects fail not on big ideas but on small elements handled casually. SEO prerendering is one of those
+elements. Server-rendered landing pages. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects long-term reliability and growth. Poor handling creates rework: phone calls, refunds,
+manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts SEO prerendering and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Marketing growth. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting SEO prerendering.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 31
+• [ ] Handover note written if anything is pending.
+27. Analytics
+Think of Analytics as a promise the system makes. Funnel from menu to paid order. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: long-term reliability and growth. If this element is weak, the failure rarely stays local. It shows up as
+a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Analytics once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Privacy-safe metrics. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Analytics.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+28. Accounting integration
+In this section we study Accounting integration in detail. Tally/Zoho export of sales and GST. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 32
+The business value is long-term reliability and growth. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Accounting integration without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Finance workflow. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Accounting integration.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+29. Franchise dashboard
+Franchise dashboard deserves careful attention. Outlet comparison for expansion. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is long-term reliability and growth. From the staff point of view, the value is
+less confusion during peak hours. From the customer point of view, the value is a smooth experience that feels
+effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Franchise dashboard exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 33
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Owner reporting. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Franchise dashboard.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+30. Incident playbook
+Many projects fail not on big ideas but on small elements handled casually. Incident playbook is one of those
+elements. Downtime, payment, DB lock responses. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects long-term reliability and growth. Poor handling creates rework: phone calls, refunds,
+manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Incident playbook and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Quarterly drill. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 34
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Incident playbook.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+31. Release process
+Think of Release process as a promise the system makes. Test, backup, deploy, smoke, announce. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: long-term reliability and growth. If this element is weak, the failure rarely stays local. It shows up as
+a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that nobody can
+answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Release process once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Checklist sign-off. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Release process.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 35
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+32. Quarterly roadmap review
+In this section we study Quarterly roadmap review in detail. Sales data decides next features. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is long-term reliability and growth. Restaurants run on repeat trust, and trust is built from
+dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Quarterly roadmap review without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Owner meeting. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Quarterly roadmap review.
+Process Standard sequence for this maintenance or roadmap item followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 36
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 37
+Appendix A: Master checklist explained
+Checklist item 1: Schedule daily database backup today
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Test one restore this week
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Set a monthly password rotation reminder
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Plan Razorpay wiring as the next release
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Review this roadmap quarterly with sales data
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 38
+Risk Impact Action
+No backups Total data loss Automate and test restore
+Stale content Customer distrust Weekly content review
+Premature scaling Cost and complexity Scale on evidence
+No backups: Total data loss
+Mitigation: Automate and test restore. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Stale content: Customer distrust
+Mitigation: Weekly content review. Assign one owner and one review date. A risk without an owner is only a worry;
+a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Premature scaling: Cost and complexity
+Mitigation: Scale on evidence. Assign one owner and one review date. A risk without an owner is only a worry; a
+risk with an owner, action and date is management. Revisit after incidents and after every major change, because
+yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is Daily backup and why should I care?
+Database copy off-server with date name. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q15. How do I verify Daily backup is working correctly?
+Use this drill: Confirm success. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q2. What exactly is Restore drill and why should I care?
+Monthly restore into test folder. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q16. How do I verify Restore drill is working correctly?
+Use this drill: Login after restore. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 39
+Q3. What exactly is Payments matching and why should I care?
+Ledger vs provider vs bank daily. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q17. How do I verify Payments matching is working correctly?
+Use this drill: Variance log. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q4. What exactly is Stock review and why should I care?
+Low stock and wastage weekly. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q18. How do I verify Stock review is working correctly?
+Use this drill: Purchasing plan. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q5. What exactly is Content review and why should I care?
+Offers, blog, reviews, photos weekly. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q19. How do I verify Content review is working correctly?
+Use this drill: Expired offer removal. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q6. What exactly is Password rotation and why should I care?
+Admin monthly, staff on exit. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q20. How do I verify Password rotation is working correctly?
+Use this drill: Calendar reminder. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q7. What exactly is Secret rotation and why should I care?
+SECRET_KEY change logs out sessions. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q21. How do I verify Secret rotation is working correctly?
+Use this drill: Planned maintenance. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q8. What exactly is Dependency watch and why should I care?
+Python and host updates quarterly. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q22. How do I verify Dependency watch is working correctly?
+Use this drill: Test after upgrade. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q9. What exactly is Log review and why should I care?
+Errors and unusual requests weekly. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q23. How do I verify Log review is working correctly?
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 40
+Use this drill: Host log check. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q10. What exactly is Uptime monitoring and why should I care?
+Health endpoint alerting. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q24. How do I verify Uptime monitoring is working correctly?
+Use this drill: Downtime drill. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q11. What exactly is Disk space watch and why should I care?
+Database and backup growth. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q25. How do I verify Disk space watch is working correctly?
+Use this drill: Host dashboard. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q12. What exactly is Menu price review and why should I care?
+Food cost vs price quarterly. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q26. How do I verify Menu price review is working correctly?
+Use this drill: Margin sheet. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q13. What exactly is Coupon cleanup and why should I care?
+Deactivate expired offers. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q27. How do I verify Coupon cleanup is working correctly?
+Use this drill: Offers page check. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q14. What exactly is Customer data care and why should I care?
+Privacy, retention and access control. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q28. How do I verify Customer data care is working correctly?
+Use this drill: Admin-only access. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 41
+Term Meaning
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 42
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: Daily backup Screenshot, record, register entry or supervisor sign
+2 Perform and explain: Restore drill Screenshot, record, register entry or supervisor sign
+3 Perform and explain: Payments matching Screenshot, record, register entry or supervisor sign
+4 Perform and explain: Stock review Screenshot, record, register entry or supervisor sign
+5 Perform and explain: Content review Screenshot, record, register entry or supervisor sign
+6 Perform and explain: Password rotation Screenshot, record, register entry or supervisor sign
+7 Perform and explain: Secret rotation Screenshot, record, register entry or supervisor sign
+8 Perform and explain: Dependency watch Screenshot, record, register entry or supervisor sign
+9 Perform and explain: Log review Screenshot, record, register entry or supervisor sign
+10 Perform and explain: Uptime monitoring Screenshot, record, register entry or supervisor sign
+11 Perform and explain: Disk space watch Screenshot, record, register entry or supervisor sign
+12 Perform and explain: Menu price review Screenshot, record, register entry or supervisor sign
+13 Perform and explain: Coupon cleanup Screenshot, record, register entry or supervisor sign
+14 Perform and explain: Customer data care Screenshot, record, register entry or supervisor sign
+15 Perform and explain: Photo refresh Screenshot, record, register entry or supervisor sign
+16 Perform and explain: Razorpay Checkout Screenshot, record, register entry or supervisor sign
+Exercise 1: Daily backup
+Task: Confirm success. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 2: Restore drill
+Task: Login after restore. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 3: Payments matching
+Task: Variance log. Write three lines after completion: what you expected, what actually happened, and what you
+would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 4: Stock review
+Task: Purchasing plan. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 20 of 20
+Maintenance, Backup & Roadmap | Crispy Outside. Juicy Inside. Page 43
+Exercise 5: Content review
+Task: Expired offer removal. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 6: Password rotation
+Task: Calendar reminder. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 7: Secret rotation
+Task: Planned maintenance. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 8: Dependency watch
+Task: Test after upgrade. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 9: Log review
+Task: Host log check. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 10: Uptime monitoring
+Task: Downtime drill. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Appendix F: Conclusion and sign-off
+Small, regular maintenance keeps a zero-dependency system reliable for years.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 02 SOP Manual, 11 Database Design, 15 Deployment Guide
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

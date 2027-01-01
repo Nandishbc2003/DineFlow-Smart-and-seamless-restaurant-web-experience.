@@ -1,0 +1,2222 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 1
+Backend Code File Analysis
+Every Python file, its size and its responsibility
+Field Detail
+Audience Developer, code reviewer
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 03 of 20 in the Cluck & Crust documentation pack
+Detailed sections 33 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 Core backend files 9 sections
+Chapter 2 Route modules 9 sections
+Chapter 3 Backend concepts in depth 9 sections
+Chapter 4 Reliability and correctness 6 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 backend/run.py (8 lines) 2 app/main.py (165 lines)
+3 app/config.py (14 lines) 4 app/database.py (108 lines)
+5 app/seed_data.py (20 lines) 6 app/security.py (47 lines)
+7 app/services.py (76 lines) 8 app/router.py (49 lines)
+9 app/realtime.py (42 lines) 10 app/utils.py (55 lines)
+11 routes/auth.py (86 lines) 12 routes/menu.py (98 lines)
+13 routes/orders.py (158 lines) 14 routes/reservations.py (75 lines)
+15 routes/content.py (99 lines) 16 routes/admin.py (128 lines)
+17 routes/system.py (43 lines) 18 Request parsing
+19 Routing and path params 20 Authentication guard
+21 Role guard 22 Validation
+23 Pricing engine 24 Order code generation
+25 Stock transaction 26 Capacity transaction
+27 Event publishing 28 Notification creation
+29 Audit writing 30 Rate limiting
+31 Static file safety 32 Error contract
+33 Seed idempotency 34
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 3
+Executive summary
+The backend is 1,273 lines of Python standard library code organised in three layers: core modules (server,
+config, database, security, pricing, realtime), route modules grouped by business area, and a one-command entry
+point.
+There are no third-party packages. HTTP serving uses http.server, storage uses sqlite3, password hashing uses
+hashlib PBKDF2, tokens are hand-built HS256 JWTs, and real-time uses Server-Sent Events.
+What the reader will master
+• Explain backend/run.py (8 lines) clearly to a customer, colleague or auditor.
+• Explain app/main.py (165 lines) clearly to a customer, colleague or auditor.
+• Explain app/config.py (14 lines) clearly to a customer, colleague or auditor.
+• Explain app/database.py (108 lines) clearly to a customer, colleague or auditor.
+• Explain app/seed_data.py (20 lines) clearly to a customer, colleague or auditor.
+• Explain app/security.py (47 lines) clearly to a customer, colleague or auditor.
+• Explain app/services.py (76 lines) clearly to a customer, colleague or auditor.
+• Explain app/router.py (49 lines) clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Backend lines: 1,273
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Route modules: 7
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Core modules: 8
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Dependencies: Zero (standard library only)
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 4
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Entry point: backend/run.py
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Backend files
+File Lines Responsibility
+backend/run.py 8 Entry point. Adds backend to path, starts server.
+app/main.py 165 HTTP server, static files, SSE stream, rate limit, CORS.
+app/config.py 14 Environment variables: PORT, SECRET_KEY, Razorpay, DB path.
+app/database.py 108 SQLite schema (16 tables), WAL mode, auto-seed on first run.
+app/seed_data.py 20 48 products, 17 categories, coupons, outlets, blog, users.
+app/security.py 47 PBKDF2 password hashing, HS256 JWT, Razorpay HMAC check.
+app/services.py 76 Pricing engine: GST, delivery, coupons, points, order codes.
+app/router.py 49 Tiny explicit router, path params, ApiError, catalogue.
+app/realtime.py 42 Server-Sent Events hub, subscriber queues, event history.
+app/utils.py 55 Auth guard by role, audit log, notifications, validation.
+routes/auth.py 86 Register, login, profile, password, wishlist, loyalty.
+routes/menu.py 98 Categories, products, cart quote, coupons, product CRUD.
+routes/orders.py 158 Orders, tracking, kitchen stages, payments, webhook.
+routes/reservations.py 75 Outlets, slot availability, bookings, cancellation.
+routes/content.py 99 Reviews, blog, contact, careers, franchise, newsletter.
+routes/admin.py 128 Dashboard, inventory, customers, settings, audit, ledger.
+routes/system.py 43 Health, API catalogue, OpenAPI, event history.
+Interpretation in detail
+routes/orders.py is the largest module because orders, payments and webhooks share one lifecycle.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+services.py is the single source of truth for money; no route computes totals by itself.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+main.py owns cross-cutting concerns: rate limit, CORS, static files, SSE.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 5
+Chapter 1: Core backend files
+This chapter explains 9 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 backend/run.py (8 lines) Entry point. Adds backend to path, starts server.
+2 app/main.py (165 lines) HTTP server, static files, SSE stream, rate limit, CORS.
+3 app/config.py (14 lines) Environment variables: PORT, SECRET_KEY, Razorpay, DB path.
+4 app/database.py (108 lines) SQLite schema (16 tables), WAL mode, auto-seed on first run.
+5 app/seed_data.py (20 lines) 48 products, 17 categories, coupons, outlets, blog, users.
+6 app/security.py (47 lines) PBKDF2 password hashing, HS256 JWT, Razorpay HMAC check.
+7 app/services.py (76 lines) Pricing engine: GST, delivery, coupons, points, order codes.
+8 app/router.py (49 lines) Tiny explicit router, path params, ApiError, catalogue.
+9 app/realtime.py (42 lines) Server-Sent Events hub, subscriber queues, event history.
+1. backend/run.py (8 lines)
+backend/run.py (8 lines) deserves careful attention. Entry point. Adds backend to path, starts server. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is correctness of money, data and access control. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute backend/run.py (8 lines) exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting backend/run.py (8 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 6
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For backend/run.py (8 lines), the alternative usually promises more power
+at the cost of more moving parts, more money or more skill required. The present approach was chosen because
+it is understandable by one person, deployable without specialist infrastructure and reversible if the business
+outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team
+size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Entry point. Adds backend to path, starts server.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain backend/run.py (8 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves backend/run.py (8 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge backend/run.py (8 lines) by whether it exists. Judge it by whether a new team member can perform
+it correctly on a busy Friday using only this document and the live system.
+2. app/main.py (165 lines)
+Many projects fail not on big ideas but on small elements handled casually. app/main.py (165 lines) is one of those
+elements. HTTP server, static files, SSE stream, rate limit, CORS. This section makes the correct handling explicit
+so any team member can repeat it.
+Good handling here protects correctness of money, data and access control. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts app/main.py (165 lines) and who owns it by role.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 7
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting app/main.py (165 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For app/main.py (165 lines), the alternative usually promises more power
+at the cost of more moving parts, more money or more skill required. The present approach was chosen because
+it is understandable by one person, deployable without specialist infrastructure and reversible if the business
+outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team
+size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? HTTP server, static files, SSE stream, rate limit, CORS.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain app/main.py (165 lines) to a new joiner in two minutes without using jargon.
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 8
+• Show the record that proves app/main.py (165 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge app/main.py (165 lines) by whether it exists. Judge it by whether a new team member can perform
+it correctly on a busy Friday using only this document and the live system.
+3. app/config.py (14 lines)
+Think of app/config.py (14 lines) as a promise the system makes. Environment variables: PORT, SECRET_KEY,
+Razorpay, DB path. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+Why it matters: correctness of money, data and access control. If this element is weak, the failure rarely stays
+local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question
+that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for app/config.py (14 lines) once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting app/config.py (14 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 9
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For app/config.py (14 lines), the alternative usually promises more power
+at the cost of more moving parts, more money or more skill required. The present approach was chosen because
+it is understandable by one person, deployable without specialist infrastructure and reversible if the business
+outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team
+size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Environment variables: PORT, SECRET_KEY, Razorpay, DB path.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain app/config.py (14 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves app/config.py (14 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge app/config.py (14 lines) by whether it exists. Judge it by whether a new team member can perform
+it correctly on a busy Friday using only this document and the live system.
+4. app/database.py (108 lines)
+In this section we study app/database.py (108 lines) in detail. SQLite schema (16 tables), WAL mode, auto-seed
+on first run. A reader who understands only the name will miss the real point: in a working restaurant system,
+every element affects money, time, trust or safety, and usually all four at once.
+The business value is correctness of money, data and access control. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for app/database.py (108 lines) without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 10
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting app/database.py (108 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For app/database.py (108 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? SQLite schema (16 tables), WAL mode, auto-seed on first run.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain app/database.py (108 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves app/database.py (108 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge app/database.py (108 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 11
+5. app/seed_data.py (20 lines)
+app/seed_data.py (20 lines) deserves careful attention. 48 products, 17 categories, coupons, outlets, blog, users.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is correctness of money, data and access control. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute app/seed_data.py (20 lines) exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting app/seed_data.py (20 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For app/seed_data.py (20 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 12
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? 48 products, 17 categories, coupons, outlets, blog, users.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain app/seed_data.py (20 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves app/seed_data.py (20 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge app/seed_data.py (20 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+6. app/security.py (47 lines)
+Many projects fail not on big ideas but on small elements handled casually. app/security.py (47 lines) is one of
+those elements. PBKDF2 password hashing, HS256 JWT, Razorpay HMAC check. This section makes the
+correct handling explicit so any team member can repeat it.
+Good handling here protects correctness of money, data and access control. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts app/security.py (47 lines) and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting app/security.py (47 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 13
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For app/security.py (47 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? PBKDF2 password hashing, HS256 JWT, Razorpay HMAC check.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain app/security.py (47 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves app/security.py (47 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge app/security.py (47 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+7. app/services.py (76 lines)
+Think of app/services.py (76 lines) as a promise the system makes. Pricing engine: GST, delivery, coupons,
+points, order codes. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+Why it matters: correctness of money, data and access control. If this element is weak, the failure rarely stays
+local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question
+that nobody can answer.
+How it works, step by step
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 14
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for app/services.py (76 lines) once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting app/services.py (76 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For app/services.py (76 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Pricing engine: GST, delivery, coupons, points, order codes.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 15
+• Explain app/services.py (76 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves app/services.py (76 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge app/services.py (76 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+8. app/router.py (49 lines)
+In this section we study app/router.py (49 lines) in detail. Tiny explicit router, path params, ApiError, catalogue. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is correctness of money, data and access control. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for app/router.py (49 lines) without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting app/router.py (49 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 16
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For app/router.py (49 lines), the alternative usually promises more power
+at the cost of more moving parts, more money or more skill required. The present approach was chosen because
+it is understandable by one person, deployable without specialist infrastructure and reversible if the business
+outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team
+size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Tiny explicit router, path params, ApiError, catalogue.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain app/router.py (49 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves app/router.py (49 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge app/router.py (49 lines) by whether it exists. Judge it by whether a new team member can perform
+it correctly on a busy Friday using only this document and the live system.
+9. app/realtime.py (42 lines)
+app/realtime.py (42 lines) deserves careful attention. Server-Sent Events hub, subscriber queues, event history.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is correctness of money, data and access control. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute app/realtime.py (42 lines) exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 17
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting app/realtime.py (42 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For app/realtime.py (42 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Server-Sent Events hub, subscriber queues, event history.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain app/realtime.py (42 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves app/realtime.py (42 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge app/realtime.py (42 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 18
+Chapter 2: Route modules
+This chapter explains 9 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+10 app/utils.py (55 lines) Auth guard by role, audit log, notifications, validation.
+11 routes/auth.py (86 lines) Register, login, profile, password, wishlist, loyalty.
+12 routes/menu.py (98 lines) Categories, products, cart quote, coupons, product CRUD.
+13 routes/orders.py (158 lines) Orders, tracking, kitchen stages, payments, webhook.
+14 routes/reservations.py (75 lines) Outlets, slot availability, bookings, cancellation.
+15 routes/content.py (99 lines) Reviews, blog, contact, careers, franchise, newsletter.
+16 routes/admin.py (128 lines) Dashboard, inventory, customers, settings, audit, ledger.
+17 routes/system.py (43 lines) Health, API catalogue, OpenAPI, event history.
+18 Request parsing Method, path, query, headers and JSON body handled in main.py.
+10. app/utils.py (55 lines)
+Many projects fail not on big ideas but on small elements handled casually. app/utils.py (55 lines) is one of those
+elements. Auth guard by role, audit log, notifications, validation. This section makes the correct handling explicit
+so any team member can repeat it.
+Good handling here protects correctness of money, data and access control. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts app/utils.py (55 lines) and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting app/utils.py (55 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 19
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For app/utils.py (55 lines), the alternative usually promises more power at
+the cost of more moving parts, more money or more skill required. The present approach was chosen because it
+is understandable by one person, deployable without specialist infrastructure and reversible if the business
+outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team
+size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Auth guard by role, audit log, notifications, validation.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain app/utils.py (55 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves app/utils.py (55 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge app/utils.py (55 lines) by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+11. routes/auth.py (86 lines)
+Think of routes/auth.py (86 lines) as a promise the system makes. Register, login, profile, password, wishlist,
+loyalty. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: correctness of money, data and access control. If this element is weak, the failure rarely stays
+local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question
+that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for routes/auth.py (86 lines) once, deliberately, rather than in rushed batches.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 20
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting routes/auth.py (86 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For routes/auth.py (86 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Register, login, profile, password, wishlist, loyalty.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain routes/auth.py (86 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves routes/auth.py (86 lines) happened correctly yesterday.
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 21
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge routes/auth.py (86 lines) by whether it exists. Judge it by whether a new team member can perform
+it correctly on a busy Friday using only this document and the live system.
+12. routes/menu.py (98 lines)
+In this section we study routes/menu.py (98 lines) in detail. Categories, products, cart quote, coupons, product
+CRUD. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is correctness of money, data and access control. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for routes/menu.py (98 lines) without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting routes/menu.py (98 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 22
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For routes/menu.py (98 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Categories, products, cart quote, coupons, product CRUD.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain routes/menu.py (98 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves routes/menu.py (98 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge routes/menu.py (98 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+13. routes/orders.py (158 lines)
+routes/orders.py (158 lines) deserves careful attention. Orders, tracking, kitchen stages, payments, webhook. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is correctness of money, data and access control. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute routes/orders.py (158 lines) exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 23
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting routes/orders.py (158 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For routes/orders.py (158 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Orders, tracking, kitchen stages, payments, webhook.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain routes/orders.py (158 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves routes/orders.py (158 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge routes/orders.py (158 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 24
+14. routes/reservations.py (75 lines)
+Many projects fail not on big ideas but on small elements handled casually. routes/reservations.py (75 lines) is
+one of those elements. Outlets, slot availability, bookings, cancellation. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects correctness of money, data and access control. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts routes/reservations.py (75 lines) and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting routes/reservations.py (75 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For routes/reservations.py (75 lines), the alternative usually promises
+more power at the cost of more moving parts, more money or more skill required. The present approach was
+chosen because it is understandable by one person, deployable without specialist infrastructure and reversible if
+the business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet
+count, team size, failure frequency or customer demand.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 25
+Question Answer to record
+What problem does it solve today? Outlets, slot availability, bookings, cancellation.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain routes/reservations.py (75 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves routes/reservations.py (75 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge routes/reservations.py (75 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+15. routes/content.py (99 lines)
+Think of routes/content.py (99 lines) as a promise the system makes. Reviews, blog, contact, careers, franchise,
+newsletter. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: correctness of money, data and access control. If this element is weak, the failure rarely stays
+local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question
+that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for routes/content.py (99 lines) once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting routes/content.py (99 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 26
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For routes/content.py (99 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Reviews, blog, contact, careers, franchise, newsletter.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain routes/content.py (99 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves routes/content.py (99 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge routes/content.py (99 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+16. routes/admin.py (128 lines)
+In this section we study routes/admin.py (128 lines) in detail. Dashboard, inventory, customers, settings, audit,
+ledger. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is correctness of money, data and access control. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 27
+2. Follow the standard sequence for routes/admin.py (128 lines) without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting routes/admin.py (128 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For routes/admin.py (128 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Dashboard, inventory, customers, settings, audit, ledger.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 28
+• Explain routes/admin.py (128 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves routes/admin.py (128 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge routes/admin.py (128 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+17. routes/system.py (43 lines)
+routes/system.py (43 lines) deserves careful attention. Health, API catalogue, OpenAPI, event history. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is correctness of money, data and access control. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute routes/system.py (43 lines) exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Open the file, list its functions, and trace one call from route to database. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting routes/system.py (43 lines).
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 29
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For routes/system.py (43 lines), the alternative usually promises more
+power at the cost of more moving parts, more money or more skill required. The present approach was chosen
+because it is understandable by one person, deployable without specialist infrastructure and reversible if the
+business outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count,
+team size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Health, API catalogue, OpenAPI, event history.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain routes/system.py (43 lines) to a new joiner in two minutes without using jargon.
+• Show the record that proves routes/system.py (43 lines) happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge routes/system.py (43 lines) by whether it exists. Judge it by whether a new team member can
+perform it correctly on a busy Friday using only this document and the live system.
+18. Request parsing
+Many projects fail not on big ideas but on small elements handled casually. Request parsing is one of those
+elements. Method, path, query, headers and JSON body handled in main.py. This section makes the correct
+handling explicit so any team member can repeat it.
+Good handling here protects correctness of money, data and access control. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Request parsing and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Send malformed JSON. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 30
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Request parsing.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 31
+Chapter 3: Backend concepts in depth
+This chapter explains 9 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+19 Routing and path params Explicit table matches method and path patterns.
+20 Authentication guard Bearer JWT decoded and user loaded before handler.
+21 Role guard Admin/kitchen checks centralised in utils.py.
+22 Validation Required fields and bounds checked before writes.
+23 Pricing engine services.py computes subtotal, GST, delivery, coupon, points.
+24 Order code generation Human-readable unique code for tracking and support.
+25 Stock transaction Deduct, alert and restore rules around orders.
+26 Capacity transaction Reservation seats checked before insert.
+27 Event publishing Business actions publish SSE events after commit.
+19. Routing and path params
+Think of Routing and path params as a promise the system makes. Explicit table matches method and path
+patterns. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: correctness of money, data and access control. If this element is weak, the failure rarely stays
+local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question
+that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Routing and path params once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Call product detail. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Routing and path params.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 32
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+20. Authentication guard
+In this section we study Authentication guard in detail. Bearer JWT decoded and user loaded before handler. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is correctness of money, data and access control. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Authentication guard without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Missing token test. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Authentication guard.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 33
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+21. Role guard
+Role guard deserves careful attention. Admin/kitchen checks centralised in utils.py. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is correctness of money, data and access control. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Role guard exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Customer on admin API. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Role guard.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+22. Validation
+Many projects fail not on big ideas but on small elements handled casually. Validation is one of those elements.
+Required fields and bounds checked before writes. This section makes the correct handling explicit so any team
+member can repeat it.
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 34
+Good handling here protects correctness of money, data and access control. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Validation and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Negative quantity test. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Validation.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+23. Pricing engine
+Think of Pricing engine as a promise the system makes. services.py computes subtotal, GST, delivery, coupon,
+points. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: correctness of money, data and access control. If this element is weak, the failure rarely stays
+local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question
+that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Pricing engine once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 35
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Quote boundary tests. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Pricing engine.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+24. Order code generation
+In this section we study Order code generation in detail. Human-readable unique code for tracking and support. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is correctness of money, data and access control. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Order code generation without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Place two orders. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 36
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Order code generation.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+25. Stock transaction
+Stock transaction deserves careful attention. Deduct, alert and restore rules around orders. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is correctness of money, data and access control. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Stock transaction exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Cancel restores stock. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Stock transaction.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 37
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+26. Capacity transaction
+Many projects fail not on big ideas but on small elements handled casually. Capacity transaction is one of those
+elements. Reservation seats checked before insert. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects correctness of money, data and access control. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Capacity transaction and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Overbook test. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Capacity transaction.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 38
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+27. Event publishing
+Think of Event publishing as a promise the system makes. Business actions publish SSE events after commit.
+When the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at
+day close.
+Why it matters: correctness of money, data and access control. If this element is weak, the failure rarely stays
+local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question
+that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Event publishing once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Two-tab test. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Event publishing.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 39
+Chapter 4: Reliability and correctness
+This chapter explains 6 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+28 Notification creation Admin alerts for orders, stock and messages.
+29 Audit writing Key actions recorded with actor and details.
+30 Rate limiting Per-IP window protects login and APIs.
+31 Static file safety Frontend paths served without directory escape.
+32 Error contract ApiError becomes consistent JSON error object.
+33 Seed idempotency Seed only when database is empty.
+28. Notification creation
+In this section we study Notification creation in detail. Admin alerts for orders, stock and messages. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is correctness of money, data and access control. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Notification creation without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Check bell count. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Notification creation.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 40
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+29. Audit writing
+Audit writing deserves careful attention. Key actions recorded with actor and details. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is correctness of money, data and access control. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Audit writing exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Change settings. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Audit writing.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 41
+30. Rate limiting
+Many projects fail not on big ideas but on small elements handled casually. Rate limiting is one of those elements.
+Per-IP window protects login and APIs. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects correctness of money, data and access control. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Rate limiting and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Burst test. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the
+result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are
+free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Rate limiting.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+31. Static file safety
+Think of Static file safety as a promise the system makes. Frontend paths served without directory escape. When
+the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day
+close.
+Why it matters: correctness of money, data and access control. If this element is weak, the failure rarely stays
+local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question
+that nobody can answer.
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 42
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Static file safety once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Request ../ path. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Static file safety.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+32. Error contract
+In this section we study Error contract in detail. ApiError becomes consistent JSON error object. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is correctness of money, data and access control. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Error contract without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 43
+Example: Missing product. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Error contract.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+33. Seed idempotency
+Seed idempotency deserves careful attention. Seed only when database is empty. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is correctness of money, data and access control. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Seed idempotency exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Restart preserves orders. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Seed idempotency.
+Process Standard sequence for this backend module or concept followed without skipped verification.
+
+[PDF page 44 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 44
+Aspect What to confirm
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 45 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 45
+Appendix A: Master checklist explained
+Checklist item 1: Trace one order from POST /api/orders through services.py to the
+database
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Check role guards on every admin route in utils.py
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Confirm stock deduction and low-stock event in orders flow
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Review JWT expiry and password hashing in security.py
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Run tests/test_api.py after any backend change
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 46 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 46
+Risk Impact Action
+Hand-rolled JWT Must stay correct Keep security.py small and tested
+Threading server Shared DB access WAL mode + short transactions
+Seed passwords Known defaults Change before launch
+Hand-rolled JWT: Must stay correct
+Mitigation: Keep security.py small and tested. Assign one owner and one review date. A risk without an owner is
+only a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Threading server: Shared DB access
+Mitigation: WAL mode + short transactions. Assign one owner and one review date. A risk without an owner is
+only a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Seed passwords: Known defaults
+Mitigation: Change before launch. Assign one owner and one review date. A risk without an owner is only a worry;
+a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is backend/run.py (8 lines) and why should I care?
+Entry point. Adds backend to path, starts server. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q15. How do I verify backend/run.py (8 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q2. What exactly is app/main.py (165 lines) and why should I care?
+HTTP server, static files, SSE stream, rate limit, CORS. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q16. How do I verify app/main.py (165 lines) is working correctly?
+
+[PDF page 47 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 47
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q3. What exactly is app/config.py (14 lines) and why should I care?
+Environment variables: PORT, SECRET_KEY, Razorpay, DB path. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q17. How do I verify app/config.py (14 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q4. What exactly is app/database.py (108 lines) and why should I care?
+SQLite schema (16 tables), WAL mode, auto-seed on first run. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q18. How do I verify app/database.py (108 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q5. What exactly is app/seed_data.py (20 lines) and why should I care?
+48 products, 17 categories, coupons, outlets, blog, users. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q19. How do I verify app/seed_data.py (20 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q6. What exactly is app/security.py (47 lines) and why should I care?
+PBKDF2 password hashing, HS256 JWT, Razorpay HMAC check. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q20. How do I verify app/security.py (47 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q7. What exactly is app/services.py (76 lines) and why should I care?
+Pricing engine: GST, delivery, coupons, points, order codes. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q21. How do I verify app/services.py (76 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+
+[PDF page 48 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 48
+Q8. What exactly is app/router.py (49 lines) and why should I care?
+Tiny explicit router, path params, ApiError, catalogue. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q22. How do I verify app/router.py (49 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q9. What exactly is app/realtime.py (42 lines) and why should I care?
+Server-Sent Events hub, subscriber queues, event history. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q23. How do I verify app/realtime.py (42 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q10. What exactly is app/utils.py (55 lines) and why should I care?
+Auth guard by role, audit log, notifications, validation. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q24. How do I verify app/utils.py (55 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q11. What exactly is routes/auth.py (86 lines) and why should I care?
+Register, login, profile, password, wishlist, loyalty. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q25. How do I verify routes/auth.py (86 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q12. What exactly is routes/menu.py (98 lines) and why should I care?
+Categories, products, cart quote, coupons, product CRUD. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q26. How do I verify routes/menu.py (98 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q13. What exactly is routes/orders.py (158 lines) and why should I care?
+
+[PDF page 49 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 49
+Orders, tracking, kitchen stages, payments, webhook. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q27. How do I verify routes/orders.py (158 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q14. What exactly is routes/reservations.py (75 lines) and why should I care?
+Outlets, slot availability, bookings, cancellation. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q28. How do I verify routes/reservations.py (75 lines) is working correctly?
+Use this drill: Open the file, list its functions, and trace one call from route to database. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+
+[PDF page 50 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 50
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: backend/run.py (8 lines) Screenshot, record, register entry or supervisor sign
+2 Perform and explain: app/main.py (165 lines) Screenshot, record, register entry or supervisor sign
+3 Perform and explain: app/config.py (14 lines) Screenshot, record, register entry or supervisor sign
+4 Perform and explain: app/database.py (108 lines) Screenshot, record, register entry or supervisor sign
+5 Perform and explain: app/seed_data.py (20 lines) Screenshot, record, register entry or supervisor sign
+6 Perform and explain: app/security.py (47 lines) Screenshot, record, register entry or supervisor sign
+7 Perform and explain: app/services.py (76 lines) Screenshot, record, register entry or supervisor sign
+8 Perform and explain: app/router.py (49 lines) Screenshot, record, register entry or supervisor sign
+9 Perform and explain: app/realtime.py (42 lines) Screenshot, record, register entry or supervisor sign
+10 Perform and explain: app/utils.py (55 lines) Screenshot, record, register entry or supervisor sign
+
+[PDF page 51 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 51
+No. Exercise Evidence of completion
+11 Perform and explain: routes/auth.py (86 lines) Screenshot, record, register entry or supervisor sign
+12 Perform and explain: routes/menu.py (98 lines) Screenshot, record, register entry or supervisor sign
+13 Perform and explain: routes/orders.py (158 lines) Screenshot, record, register entry or supervisor sign
+14 Perform and explain: routes/reservations.py (75 lines) Screenshot, record, register entry or supervisor sign
+15 Perform and explain: routes/content.py (99 lines) Screenshot, record, register entry or supervisor sign
+16 Perform and explain: routes/admin.py (128 lines) Screenshot, record, register entry or supervisor sign
+Exercise 1: backend/run.py (8 lines)
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 2: app/main.py (165 lines)
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 3: app/config.py (14 lines)
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 4: app/database.py (108 lines)
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 5: app/seed_data.py (20 lines)
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 6: app/security.py (47 lines)
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 7: app/services.py (76 lines)
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 8: app/router.py (49 lines)
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 9: app/realtime.py (42 lines)
+
+[PDF page 52 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 03 of 20
+Backend Code File Analysis | Crispy Outside. Juicy Inside. Page 52
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 10: app/utils.py (55 lines)
+Task: Open the file, list its functions, and trace one call from route to database. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Appendix F: Conclusion and sign-off
+The backend is deliberately small and explicit: a new developer can read every file in one sitting and know exactly
+where each rule lives.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 04 Frontend Code Analysis, 10 API Documentation, 19 Architecture & Folders
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

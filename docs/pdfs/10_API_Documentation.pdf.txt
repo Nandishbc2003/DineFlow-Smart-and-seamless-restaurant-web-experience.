@@ -1,0 +1,1838 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 1
+API Documentation
+All 61 routes with method, path and purpose
+Field Detail
+Audience Developer, integrator, tester
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 10 of 20 in the Cluck & Crust documentation pack
+Detailed sections 61 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 System, auth and menu endpoints 16 sections
+Chapter 2 Order and payment endpoints 16 sections
+Chapter 3 Reservation and content endpoints 16 sections
+Chapter 4 Admin endpoints 13 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 GET /api/health 2 GET /api/docs
+3 GET /api/openapi.json 4 GET /api/events/history
+5 GET /api/events 6 POST /api/auth/register
+7 POST /api/auth/login 8 GET /api/auth/me
+9 PATCH /api/auth/profile 10 POST /api/auth/change-password
+11 GET /api/wishlist 12 POST /api/wishlist
+13 DELETE /api/wishlist/{product_id} 14 GET /api/loyalty
+15 GET /api/menu/categories 16 GET /api/menu/products
+17 GET /api/menu/products/{id} 18 POST /api/cart/quote
+19 GET /api/coupons 20 POST /api/coupons/validate
+21 POST /api/admin/products 22 PATCH /api/admin/products/{id}
+23 DELETE /api/admin/products/{id} 24 POST /api/orders
+25 GET /api/orders 26 GET /api/orders/track/{code}
+27 PATCH /api/orders/{code}/status 28 POST /api/orders/{code}/cancel
+29 POST /api/payments/create 30 POST /api/payments/verify
+31 POST /api/webhooks/razorpay 32 GET /api/outlets
+33 GET /api/reservations/availability 34 POST /api/reservations
+35 GET /api/reservations 36 PATCH /api/reservations/{code}
+37 POST /api/reservations/{code}/cancel 38 GET /api/reviews
+39 POST /api/reviews 40 PATCH /api/admin/reviews/{id}
+41 GET /api/blog 42 GET /api/blog/{slug}
+43 POST /api/admin/blog 44 POST /api/contact
+45 POST /api/newsletter 46 POST /api/careers/apply
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 3
+No. Section No. Section
+47 POST /api/franchise/enquiry 48 GET /api/admin/messages
+49 PATCH /api/admin/messages/{id} 50 GET /api/admin/dashboard
+51 GET /api/admin/customers 52 GET /api/admin/inventory
+53 PATCH /api/admin/inventory/{id} 54 POST /api/admin/coupons
+55 DELETE /api/admin/coupons/{code} 56 GET /api/settings
+57 PATCH /api/admin/settings 58 GET /api/admin/notifications
+59 PATCH /api/admin/notifications/{id}/read 60 GET /api/admin/audit-log
+61 GET /api/admin/payments 62
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 4
+Executive summary
+The API is REST-style JSON under /api. Authentication uses a Bearer JWT from login. Errors always return an
+error object with code and message. The live catalogue is available at GET /api/docs and an OpenAPI description
+at GET /api/openapi.json.
+Public routes cover menu, quote, tracking, reservations and content. Customer routes need a customer token.
+Kitchen and admin routes enforce roles on the server, never only in the interface.
+What the reader will master
+• Explain GET /api/health clearly to a customer, colleague or auditor.
+• Explain GET /api/docs clearly to a customer, colleague or auditor.
+• Explain GET /api/openapi.json clearly to a customer, colleague or auditor.
+• Explain GET /api/events/history clearly to a customer, colleague or auditor.
+• Explain GET /api/events clearly to a customer, colleague or auditor.
+• Explain POST /api/auth/register clearly to a customer, colleague or auditor.
+• Explain POST /api/auth/login clearly to a customer, colleague or auditor.
+• Explain GET /api/auth/me clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Total routes: 61
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Auth: Bearer JWT, 72-hour expiry
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Error format: error.code + error.message
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Real-time: GET /api/events (SSE)
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 5
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Catalogue: GET /api/docs
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Endpoints 1 to 31
+Method Path Purpose
+GET /api/health Health check for Render/Railway/Docker
+GET /api/docs Machine-readable API catalogue
+GET /api/openapi.json OpenAPI 3.0 description
+GET /api/events/history Recent real-time events
+GET /api/events Real-time SSE stream
+POST /api/auth/register Create customer account (+50 points)
+POST /api/auth/login Login, returns JWT
+GET /api/auth/me Current user from JWT
+PATCH /api/auth/profile Update name/phone/address
+POST /api/auth/change-password Change password
+GET /api/wishlist My wishlist
+POST /api/wishlist Add product to wishlist
+DELETE /api/wishlist/{product_id} Remove from wishlist
+GET /api/loyalty Points, tier and ledger
+GET /api/menu/categories Categories with product counts
+GET /api/menu/products Search/filter/sort/paginate products
+GET /api/menu/products/{id} Product + related + reviews
+POST /api/cart/quote Server-side cart pricing
+GET /api/coupons Active coupons
+POST /api/coupons/validate Validate a coupon code
+POST /api/admin/products Admin: create product
+PATCH /api/admin/products/{id} Admin: edit price/stock/availability
+DELETE /api/admin/products/{id} Admin: delete product
+POST /api/orders Place order (server-priced, live event)
+GET /api/orders My orders (admin/kitchen: all)
+GET /api/orders/track/{code} Public order tracking by code
+PATCH /api/orders/{code}/status Kitchen/admin: advance order stage
+POST /api/orders/{code}/cancel Cancel order before dispatch
+POST /api/payments/create Create Razorpay/sandbox payment order
+POST /api/payments/verify Verify payment signature (HMAC)
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 6
+Method Path Purpose
+POST /api/webhooks/razorpay Razorpay webhook receiver
+Interpretation in detail
+Continued on page 3 with endpoints 32 to 61 and curl examples.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Admin and kitchen routes return 403 for customer tokens; this is tested.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 7
+Chapter 1: System, auth and menu endpoints
+This chapter explains 16 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 GET /api/health Health check for Render/Railway/Docker. Access: Public or customer.
+2 GET /api/docs Machine-readable API catalogue. Access: Public or customer.
+3 GET /api/openapi.json OpenAPI 3.0 description. Access: Public or customer.
+4 GET /api/events/history Recent real-time events. Access: Public or customer.
+5 GET /api/events Real-time SSE stream. Access: Public or customer.
+6 POST /api/auth/register Create customer account (+50 points). Access: Public or customer.
+7 POST /api/auth/login Login, returns JWT. Access: Public or customer.
+8 GET /api/auth/me Current user from JWT. Access: Customer token.
+9 PATCH /api/auth/profile Update name/phone/address. Access: Customer token.
+10 POST /api/auth/change-password Change password. Access: Customer token.
+11 GET /api/wishlist My wishlist. Access: Customer token.
+12 POST /api/wishlist Add product to wishlist. Access: Customer token.
+13 DELETE /api/wishlist/{product_id} Remove from wishlist. Access: Customer token.
+14 GET /api/loyalty Points, tier and ledger. Access: Customer token.
+15 GET /api/menu/categories Categories with product counts. Access: Public or customer.
+16 GET /api/menu/products Search/filter/sort/paginate products. Access: Public or customer.
+1. GET /api/health
+GET /api/health deserves careful attention. Health check for Render/Railway/Docker. Access: Public or customer.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute GET /api/health exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/health and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 8
+2. GET /api/docs
+Many projects fail not on big ideas but on small elements handled casually. GET /api/docs is one of those
+elements. Machine-readable API catalogue. Access: Public or customer. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts GET /api/docs and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/docs and compare the JSON with the screen that uses it. Treat this
+as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer side
+and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found by
+customers are expensive.
+3. GET /api/openapi.json
+Think of GET /api/openapi.json as a promise the system makes. OpenAPI 3.0 description. Access: Public or
+customer. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for GET /api/openapi.json once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/openapi.json and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+4. GET /api/events/history
+In this section we study GET /api/events/history in detail. Recent real-time events. Access: Public or customer. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 9
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for GET /api/events/history without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/events/history and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+5. GET /api/events
+GET /api/events deserves careful attention. Real-time SSE stream. Access: Public or customer. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute GET /api/events exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/events and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+6. POST /api/auth/register
+Many projects fail not on big ideas but on small elements handled casually. POST /api/auth/register is one of
+those elements. Create customer account (+50 points). Access: Public or customer. This section makes the
+correct handling explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts POST /api/auth/register and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 10
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/auth/register and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+7. POST /api/auth/login
+Think of POST /api/auth/login as a promise the system makes. Login, returns JWT. Access: Public or customer.
+When the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at
+day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for POST /api/auth/login once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/auth/login and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+8. GET /api/auth/me
+In this section we study GET /api/auth/me in detail. Current user from JWT. Access: Customer token. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for GET /api/auth/me without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/auth/me and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 11
+9. PATCH /api/auth/profile
+PATCH /api/auth/profile deserves careful attention. Update name/phone/address. Access: Customer token. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute PATCH /api/auth/profile exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X PATCH http://localhost:8000/api/auth/profile and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+10. POST /api/auth/change-password
+Many projects fail not on big ideas but on small elements handled casually. POST /api/auth/change-password is
+one of those elements. Change password. Access: Customer token. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts POST /api/auth/change-password and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/auth/change-password and compare the JSON with the screen
+that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result
+on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+11. GET /api/wishlist
+Think of GET /api/wishlist as a promise the system makes. My wishlist. Access: Customer token. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 12
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for GET /api/wishlist once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/wishlist and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+12. POST /api/wishlist
+In this section we study POST /api/wishlist in detail. Add product to wishlist. Access: Customer token. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for POST /api/wishlist without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/wishlist and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+13. DELETE /api/wishlist/{product_id}
+DELETE /api/wishlist/{product_id} deserves careful attention. Remove from wishlist. Access: Customer token. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute DELETE /api/wishlist/{product_id} exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 13
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X DELETE http://localhost:8000/api/wishlist/{product_id} and compare the JSON with the screen
+that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result
+on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+14. GET /api/loyalty
+Many projects fail not on big ideas but on small elements handled casually. GET /api/loyalty is one of those
+elements. Points, tier and ledger. Access: Customer token. This section makes the correct handling explicit so any
+team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts GET /api/loyalty and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/loyalty and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+15. GET /api/menu/categories
+Think of GET /api/menu/categories as a promise the system makes. Categories with product counts. Access:
+Public or customer. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for GET /api/menu/categories once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/menu/categories and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 14
+surprises found by customers are expensive.
+16. GET /api/menu/products
+In this section we study GET /api/menu/products in detail. Search/filter/sort/paginate products. Access: Public or
+customer. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for GET /api/menu/products without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/menu/products and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 15
+Chapter 2: Order and payment endpoints
+This chapter explains 16 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+17 GET /api/menu/products/{id} Product + related + reviews. Access: Public or customer.
+18 POST /api/cart/quote Server-side cart pricing. Access: Public or customer.
+19 GET /api/coupons Active coupons. Access: Public or customer.
+20 POST /api/coupons/validate Validate a coupon code. Access: Public or customer.
+21 POST /api/admin/products Admin: create product. Access: Admin/kitchen token.
+22 PATCH /api/admin/products/{id} Admin: edit price/stock/availability. Access: Admin/kitchen token.
+23 DELETE /api/admin/products/{id} Admin: delete product. Access: Admin/kitchen token.
+24 POST /api/orders Place order (server-priced, live event). Access: Public or customer.
+25 GET /api/orders My orders (admin/kitchen: all). Access: Public or customer.
+26 GET /api/orders/track/{code} Public order tracking by code. Access: Public or customer.
+27 PATCH /api/orders/{code}/status Kitchen/admin: advance order stage. Access: Admin/kitchen token.
+28 POST /api/orders/{code}/cancel Cancel order before dispatch. Access: Public or customer.
+29 POST /api/payments/create Create Razorpay/sandbox payment order. Access: Public or customer.
+30 POST /api/payments/verify Verify payment signature (HMAC). Access: Public or customer.
+31 POST /api/webhooks/razorpay Razorpay webhook receiver. Access: Public or customer.
+32 GET /api/outlets Outlets + reservation time slots. Access: Public or customer.
+17. GET /api/menu/products/{id}
+GET /api/menu/products/{id} deserves careful attention. Product + related + reviews. Access: Public or customer.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute GET /api/menu/products/{id} exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/menu/products/{id} and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 16
+18. POST /api/cart/quote
+Many projects fail not on big ideas but on small elements handled casually. POST /api/cart/quote is one of those
+elements. Server-side cart pricing. Access: Public or customer. This section makes the correct handling explicit so
+any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts POST /api/cart/quote and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/cart/quote and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+19. GET /api/coupons
+Think of GET /api/coupons as a promise the system makes. Active coupons. Access: Public or customer. When
+the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day
+close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for GET /api/coupons once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/coupons and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+20. POST /api/coupons/validate
+In this section we study POST /api/coupons/validate in detail. Validate a coupon code. Access: Public or
+customer. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 17
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for POST /api/coupons/validate without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/coupons/validate and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+21. POST /api/admin/products
+POST /api/admin/products deserves careful attention. Admin: create product. Access: Admin/kitchen token. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute POST /api/admin/products exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/admin/products and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+22. PATCH /api/admin/products/{id}
+Many projects fail not on big ideas but on small elements handled casually. PATCH /api/admin/products/{id} is one
+of those elements. Admin: edit price/stock/availability. Access: Admin/kitchen token. This section makes the
+correct handling explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts PATCH /api/admin/products/{id} and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 18
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X PATCH http://localhost:8000/api/admin/products/{id} and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+23. DELETE /api/admin/products/{id}
+Think of DELETE /api/admin/products/{id} as a promise the system makes. Admin: delete product. Access:
+Admin/kitchen token. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for DELETE /api/admin/products/{id} once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X DELETE http://localhost:8000/api/admin/products/{id} and compare the JSON with the screen
+that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result
+on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+24. POST /api/orders
+In this section we study POST /api/orders in detail. Place order (server-priced, live event). Access: Public or
+customer. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for POST /api/orders without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/orders and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 19
+by customers are expensive.
+25. GET /api/orders
+GET /api/orders deserves careful attention. My orders (admin/kitchen: all). Access: Public or customer. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute GET /api/orders exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/orders and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+26. GET /api/orders/track/{code}
+Many projects fail not on big ideas but on small elements handled casually. GET /api/orders/track/{code} is one of
+those elements. Public order tracking by code. Access: Public or customer. This section makes the correct
+handling explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts GET /api/orders/track/{code} and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/orders/track/{code} and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+27. PATCH /api/orders/{code}/status
+Think of PATCH /api/orders/{code}/status as a promise the system makes. Kitchen/admin: advance order stage.
+Access: Admin/kitchen token. When the promise is kept consistently, customers relax, staff work faster and the
+owner can trust the numbers at day close.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 20
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for PATCH /api/orders/{code}/status once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X PATCH http://localhost:8000/api/orders/{code}/status and compare the JSON with the screen
+that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result
+on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+28. POST /api/orders/{code}/cancel
+In this section we study POST /api/orders/{code}/cancel in detail. Cancel order before dispatch. Access: Public or
+customer. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for POST /api/orders/{code}/cancel without skipping the verification step in
+the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/orders/{code}/cancel and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+29. POST /api/payments/create
+POST /api/payments/create deserves careful attention. Create Razorpay/sandbox payment order. Access: Public
+or customer. The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a
+practical example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 21
+2. Execute POST /api/payments/create exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/payments/create and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+30. POST /api/payments/verify
+Many projects fail not on big ideas but on small elements handled casually. POST /api/payments/verify is one of
+those elements. Verify payment signature (HMAC). Access: Public or customer. This section makes the correct
+handling explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts POST /api/payments/verify and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/payments/verify and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+31. POST /api/webhooks/razorpay
+Think of POST /api/webhooks/razorpay as a promise the system makes. Razorpay webhook receiver. Access:
+Public or customer. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for POST /api/webhooks/razorpay once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 22
+Example: curl -X POST http://localhost:8000/api/webhooks/razorpay and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+32. GET /api/outlets
+In this section we study GET /api/outlets in detail. Outlets + reservation time slots. Access: Public or customer. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for GET /api/outlets without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/outlets and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 23
+Chapter 3: Reservation and content endpoints
+This chapter explains 16 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+33 GET /api/reservations/availability Seats left per slot. Access: Public or customer.
+34 POST /api/reservations Book a table (capacity checked). Access: Public or customer.
+35 GET /api/reservations My reservations (admin: all). Access: Public or customer.
+36 PATCH /api/reservations/{code} Admin: seated/completed/no-show. Access: Public or customer.
+37 POST /api/reservations/{code}/cancel Cancel reservation. Access: Public or customer.
+38 GET /api/reviews Approved reviews + average rating. Access: Public or customer.
+39 POST /api/reviews Submit a review. Access: Public or customer.
+40 PATCH /api/admin/reviews/{id} Admin: approve/hide/delete review. Access: Admin/kitchen token.
+41 GET /api/blog Published blog posts. Access: Public or customer.
+42 GET /api/blog/{slug} Single blog post. Access: Public or customer.
+43 POST /api/admin/blog Admin: publish blog post. Access: Admin/kitchen token.
+44 POST /api/contact Contact form. Access: Public or customer.
+45 POST /api/newsletter Newsletter signup. Access: Public or customer.
+46 POST /api/careers/apply Job application. Access: Public or customer.
+47 POST /api/franchise/enquiry Franchise enquiry. Access: Public or customer.
+48 GET /api/admin/messages Admin: all enquiries. Access: Admin/kitchen token.
+33. GET /api/reservations/availability
+GET /api/reservations/availability deserves careful attention. Seats left per slot. Access: Public or customer. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute GET /api/reservations/availability exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/reservations/availability and compare the JSON with the screen
+that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result
+on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 24
+34. POST /api/reservations
+Many projects fail not on big ideas but on small elements handled casually. POST /api/reservations is one of those
+elements. Book a table (capacity checked). Access: Public or customer. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts POST /api/reservations and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/reservations and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+35. GET /api/reservations
+Think of GET /api/reservations as a promise the system makes. My reservations (admin: all). Access: Public or
+customer. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for GET /api/reservations once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/reservations and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+36. PATCH /api/reservations/{code}
+In this section we study PATCH /api/reservations/{code} in detail. Admin: seated/completed/no-show. Access:
+Public or customer. A reader who understands only the name will miss the real point: in a working restaurant
+system, every element affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 25
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for PATCH /api/reservations/{code} without skipping the verification step in
+the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X PATCH http://localhost:8000/api/reservations/{code} and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+37. POST /api/reservations/{code}/cancel
+POST /api/reservations/{code}/cancel deserves careful attention. Cancel reservation. Access: Public or customer.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute POST /api/reservations/{code}/cancel exactly as documented; improvisation is reserved for
+genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/reservations/{code}/cancel and compare the JSON with the
+screen that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the
+result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are
+free; surprises found by customers are expensive.
+38. GET /api/reviews
+Many projects fail not on big ideas but on small elements handled casually. GET /api/reviews is one of those
+elements. Approved reviews + average rating. Access: Public or customer. This section makes the correct
+handling explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts GET /api/reviews and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 26
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/reviews and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+39. POST /api/reviews
+Think of POST /api/reviews as a promise the system makes. Submit a review. Access: Public or customer. When
+the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day
+close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for POST /api/reviews once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/reviews and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+40. PATCH /api/admin/reviews/{id}
+In this section we study PATCH /api/admin/reviews/{id} in detail. Admin: approve/hide/delete review. Access:
+Admin/kitchen token. A reader who understands only the name will miss the real point: in a working restaurant
+system, every element affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for PATCH /api/admin/reviews/{id} without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X PATCH http://localhost:8000/api/admin/reviews/{id} and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 27
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+41. GET /api/blog
+GET /api/blog deserves careful attention. Published blog posts. Access: Public or customer. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute GET /api/blog exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/blog and compare the JSON with the screen that uses it. Treat this
+as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer side
+and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found by
+customers are expensive.
+42. GET /api/blog/{slug}
+Many projects fail not on big ideas but on small elements handled casually. GET /api/blog/{slug} is one of those
+elements. Single blog post. Access: Public or customer. This section makes the correct handling explicit so any
+team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts GET /api/blog/{slug} and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/blog/{slug} and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+43. POST /api/admin/blog
+Think of POST /api/admin/blog as a promise the system makes. Admin: publish blog post. Access: Admin/kitchen
+token. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 28
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for POST /api/admin/blog once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/admin/blog and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+44. POST /api/contact
+In this section we study POST /api/contact in detail. Contact form. Access: Public or customer. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for POST /api/contact without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/contact and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+45. POST /api/newsletter
+POST /api/newsletter deserves careful attention. Newsletter signup. Access: Public or customer. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute POST /api/newsletter exactly as documented; improvisation is reserved for genuine emergencies.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 29
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/newsletter and compare the JSON with the screen that uses it.
+Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+46. POST /api/careers/apply
+Many projects fail not on big ideas but on small elements handled casually. POST /api/careers/apply is one of
+those elements. Job application. Access: Public or customer. This section makes the correct handling explicit so
+any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts POST /api/careers/apply and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/careers/apply and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+47. POST /api/franchise/enquiry
+Think of POST /api/franchise/enquiry as a promise the system makes. Franchise enquiry. Access: Public or
+customer. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for POST /api/franchise/enquiry once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/franchise/enquiry and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 30
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+48. GET /api/admin/messages
+In this section we study GET /api/admin/messages in detail. Admin: all enquiries. Access: Admin/kitchen token. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for GET /api/admin/messages without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/admin/messages and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 31
+Chapter 4: Admin endpoints
+This chapter explains 13 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+49 PATCH /api/admin/messages/{id} Admin: mark enquiry done. Access: Admin/kitchen token.
+50 GET /api/admin/dashboard KPIs, revenue chart, top products, low stock. Access: Admin/kitchen
+token.
+51 GET /api/admin/customers Customers with orders/spend/loyalty. Access: Admin/kitchen token.
+52 GET /api/admin/inventory Stock levels. Access: Admin/kitchen token.
+53 PATCH /api/admin/inventory/{id} Adjust stock by delta. Access: Admin/kitchen token.
+54 POST /api/admin/coupons Create/update coupon. Access: Admin/kitchen token.
+55 DELETE /api/admin/coupons/{code} Deactivate coupon. Access: Admin/kitchen token.
+56 GET /api/settings Public site settings. Access: Public or customer.
+57 PATCH /api/admin/settings Admin: announcement/fees/GST. Access: Admin/kitchen token.
+58 GET /api/admin/notifications Admin notification centre. Access: Admin/kitchen token.
+59 PATCH /api/admin/notifications/{id}/read Mark notification read. Access: Admin/kitchen token.
+60 GET /api/admin/audit-log Who did what, when. Access: Admin/kitchen token.
+61 GET /api/admin/payments Payment transactions ledger. Access: Admin/kitchen token.
+49. PATCH /api/admin/messages/{id}
+PATCH /api/admin/messages/{id} deserves careful attention. Admin: mark enquiry done. Access: Admin/kitchen
+token. The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a
+practical example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute PATCH /api/admin/messages/{id} exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X PATCH http://localhost:8000/api/admin/messages/{id} and compare the JSON with the screen
+that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result
+on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+50. GET /api/admin/dashboard
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 32
+Many projects fail not on big ideas but on small elements handled casually. GET /api/admin/dashboard is one of
+those elements. KPIs, revenue chart, top products, low stock. Access: Admin/kitchen token. This section makes
+the correct handling explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts GET /api/admin/dashboard and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/admin/dashboard and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+51. GET /api/admin/customers
+Think of GET /api/admin/customers as a promise the system makes. Customers with orders/spend/loyalty.
+Access: Admin/kitchen token. When the promise is kept consistently, customers relax, staff work faster and the
+owner can trust the numbers at day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for GET /api/admin/customers once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/admin/customers and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+52. GET /api/admin/inventory
+In this section we study GET /api/admin/inventory in detail. Stock levels. Access: Admin/kitchen token. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 33
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for GET /api/admin/inventory without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/admin/inventory and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+53. PATCH /api/admin/inventory/{id}
+PATCH /api/admin/inventory/{id} deserves careful attention. Adjust stock by delta. Access: Admin/kitchen token.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute PATCH /api/admin/inventory/{id} exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X PATCH http://localhost:8000/api/admin/inventory/{id} and compare the JSON with the screen
+that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result
+on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+54. POST /api/admin/coupons
+Many projects fail not on big ideas but on small elements handled casually. POST /api/admin/coupons is one of
+those elements. Create/update coupon. Access: Admin/kitchen token. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts POST /api/admin/coupons and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 34
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X POST http://localhost:8000/api/admin/coupons and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+55. DELETE /api/admin/coupons/{code}
+Think of DELETE /api/admin/coupons/{code} as a promise the system makes. Deactivate coupon. Access:
+Admin/kitchen token. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for DELETE /api/admin/coupons/{code} once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X DELETE http://localhost:8000/api/admin/coupons/{code} and compare the JSON with the screen
+that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result
+on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+56. GET /api/settings
+In this section we study GET /api/settings in detail. Public site settings. Access: Public or customer. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for GET /api/settings without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/settings and compare the JSON with the screen that uses it. Treat
+this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the customer
+side and the admin side, and note anything that surprises you. Surprises found in drills are free; surprises found
+by customers are expensive.
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 35
+57. PATCH /api/admin/settings
+PATCH /api/admin/settings deserves careful attention. Admin: announcement/fees/GST. Access: Admin/kitchen
+token. The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a
+practical example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute PATCH /api/admin/settings exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X PATCH http://localhost:8000/api/admin/settings and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+58. GET /api/admin/notifications
+Many projects fail not on big ideas but on small elements handled casually. GET /api/admin/notifications is one of
+those elements. Admin notification centre. Access: Admin/kitchen token. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects a clear contract between screens and business rules. Poor handling creates rework:
+phone calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts GET /api/admin/notifications and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/admin/notifications and compare the JSON with the screen that
+uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+59. PATCH /api/admin/notifications/{id}/read
+Think of PATCH /api/admin/notifications/{id}/read as a promise the system makes. Mark notification read. Access:
+Admin/kitchen token. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 36
+Why it matters: a clear contract between screens and business rules. If this element is weak, the failure rarely
+stays local. It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit
+question that nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for PATCH /api/admin/notifications/{id}/read once, deliberately, rather than in rushed
+batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: curl -X PATCH http://localhost:8000/api/admin/notifications/{id}/read and compare the JSON with the
+screen that uses it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the
+result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills are
+free; surprises found by customers are expensive.
+60. GET /api/admin/audit-log
+In this section we study GET /api/admin/audit-log in detail. Who did what, when. Access: Admin/kitchen token. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is a clear contract between screens and business rules. Restaurants run on repeat trust, and
+trust is built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for GET /api/admin/audit-log without skipping the verification step in the
+middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/admin/audit-log and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+61. GET /api/admin/payments
+GET /api/admin/payments deserves careful attention. Payment transactions ledger. Access: Admin/kitchen token.
+The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is a clear contract between screens and business rules. From the staff
+point of view, the value is less confusion during peak hours. From the customer point of view, the value is a
+smooth experience that feels effortless.
+How it works, step by step
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 37
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute GET /api/admin/payments exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: curl -X GET http://localhost:8000/api/admin/payments and compare the JSON with the screen that uses
+it. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe the result on the
+customer side and the admin side, and note anything that surprises you. Surprises found in drills are free;
+surprises found by customers are expensive.
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 38
+Appendix A: Master checklist explained
+Checklist item 1: Call GET /api/health and GET /api/docs
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Register a user and save the JWT
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Quote a cart with CRISPY20
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Place an order and track it by code
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Advance the order as admin and watch events
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 39
+Risk Impact Action
+Token leakage Account takeover HTTPS only in production
+No versioning Breaking changes Add /api/v2 when needed
+Rate limits Abuse protection Tune per endpoint later
+Token leakage: Account takeover
+Mitigation: HTTPS only in production. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+No versioning: Breaking changes
+Mitigation: Add /api/v2 when needed. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Rate limits: Abuse protection
+Mitigation: Tune per endpoint later. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is GET /api/health and why should I care?
+Health check for Render/Railway/Docker. Access: Public or customer. Care because small misunderstandings
+here become customer complaints, money differences or rework later. The detailed section earlier in this
+document gives the full sequence.
+Q15. How do I verify GET /api/health is working correctly?
+Use this drill: curl -X GET http://localhost:8000/api/health and compare the JSON with the screen that uses it.
+Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Q2. What exactly is GET /api/docs and why should I care?
+Machine-readable API catalogue. Access: Public or customer. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q16. How do I verify GET /api/docs is working correctly?
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 40
+Use this drill: curl -X GET http://localhost:8000/api/docs and compare the JSON with the screen that uses it. Then
+confirm the result on both the customer side and the admin or record side. Agreement between two independent
+views is the practical definition of correct.
+Q3. What exactly is GET /api/openapi.json and why should I care?
+OpenAPI 3.0 description. Access: Public or customer. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q17. How do I verify GET /api/openapi.json is working correctly?
+Use this drill: curl -X GET http://localhost:8000/api/openapi.json and compare the JSON with the screen that uses
+it. Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Q4. What exactly is GET /api/events/history and why should I care?
+Recent real-time events. Access: Public or customer. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q18. How do I verify GET /api/events/history is working correctly?
+Use this drill: curl -X GET http://localhost:8000/api/events/history and compare the JSON with the screen that
+uses it. Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Q5. What exactly is GET /api/events and why should I care?
+Real-time SSE stream. Access: Public or customer. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q19. How do I verify GET /api/events is working correctly?
+Use this drill: curl -X GET http://localhost:8000/api/events and compare the JSON with the screen that uses it.
+Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Q6. What exactly is POST /api/auth/register and why should I care?
+Create customer account (+50 points). Access: Public or customer. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q20. How do I verify POST /api/auth/register is working correctly?
+Use this drill: curl -X POST http://localhost:8000/api/auth/register and compare the JSON with the screen that
+uses it. Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Q7. What exactly is POST /api/auth/login and why should I care?
+Login, returns JWT. Access: Public or customer. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q21. How do I verify POST /api/auth/login is working correctly?
+Use this drill: curl -X POST http://localhost:8000/api/auth/login and compare the JSON with the screen that uses it.
+Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 41
+Q8. What exactly is GET /api/auth/me and why should I care?
+Current user from JWT. Access: Customer token. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q22. How do I verify GET /api/auth/me is working correctly?
+Use this drill: curl -X GET http://localhost:8000/api/auth/me and compare the JSON with the screen that uses it.
+Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Q9. What exactly is PATCH /api/auth/profile and why should I care?
+Update name/phone/address. Access: Customer token. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q23. How do I verify PATCH /api/auth/profile is working correctly?
+Use this drill: curl -X PATCH http://localhost:8000/api/auth/profile and compare the JSON with the screen that
+uses it. Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Q10. What exactly is POST /api/auth/change-password and why should I care?
+Change password. Access: Customer token. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q24. How do I verify POST /api/auth/change-password is working correctly?
+Use this drill: curl -X POST http://localhost:8000/api/auth/change-password and compare the JSON with the
+screen that uses it. Then confirm the result on both the customer side and the admin or record side. Agreement
+between two independent views is the practical definition of correct.
+Q11. What exactly is GET /api/wishlist and why should I care?
+My wishlist. Access: Customer token. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q25. How do I verify GET /api/wishlist is working correctly?
+Use this drill: curl -X GET http://localhost:8000/api/wishlist and compare the JSON with the screen that uses it.
+Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Q12. What exactly is POST /api/wishlist and why should I care?
+Add product to wishlist. Access: Customer token. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q26. How do I verify POST /api/wishlist is working correctly?
+Use this drill: curl -X POST http://localhost:8000/api/wishlist and compare the JSON with the screen that uses it.
+Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Q13. What exactly is DELETE /api/wishlist/{product_id} and why should I care?
+Remove from wishlist. Access: Customer token. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 42
+sequence.
+Q27. How do I verify DELETE /api/wishlist/{product_id} is working correctly?
+Use this drill: curl -X DELETE http://localhost:8000/api/wishlist/{product_id} and compare the JSON with the
+screen that uses it. Then confirm the result on both the customer side and the admin or record side. Agreement
+between two independent views is the practical definition of correct.
+Q14. What exactly is GET /api/loyalty and why should I care?
+Points, tier and ledger. Access: Customer token. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q28. How do I verify GET /api/loyalty is working correctly?
+Use this drill: curl -X GET http://localhost:8000/api/loyalty and compare the JSON with the screen that uses it.
+Then confirm the result on both the customer side and the admin or record side. Agreement between two
+independent views is the practical definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 43
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: GET /api/health Screenshot, record, register entry or supervisor sign
+2 Perform and explain: GET /api/docs Screenshot, record, register entry or supervisor sign
+3 Perform and explain: GET /api/openapi.json Screenshot, record, register entry or supervisor sign
+4 Perform and explain: GET /api/events/history Screenshot, record, register entry or supervisor sign
+5 Perform and explain: GET /api/events Screenshot, record, register entry or supervisor sign
+6 Perform and explain: POST /api/auth/register Screenshot, record, register entry or supervisor sign
+7 Perform and explain: POST /api/auth/login Screenshot, record, register entry or supervisor sign
+8 Perform and explain: GET /api/auth/me Screenshot, record, register entry or supervisor sign
+9 Perform and explain: PATCH /api/auth/profile Screenshot, record, register entry or supervisor sign
+10 Perform and explain: POST /api/auth/change-password Screenshot, record, register entry or supervisor sign
+11 Perform and explain: GET /api/wishlist Screenshot, record, register entry or supervisor sign
+
+[PDF page 44 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 44
+No. Exercise Evidence of completion
+12 Perform and explain: POST /api/wishlist Screenshot, record, register entry or supervisor sign
+13 Perform and explain: DELETE /api/wishlist/{product_id} Screenshot, record, register entry or supervisor sign
+14 Perform and explain: GET /api/loyalty Screenshot, record, register entry or supervisor sign
+15 Perform and explain: GET /api/menu/categories Screenshot, record, register entry or supervisor sign
+16 Perform and explain: GET /api/menu/products Screenshot, record, register entry or supervisor sign
+Exercise 1: GET /api/health
+Task: curl -X GET http://localhost:8000/api/health and compare the JSON with the screen that uses it. Write three
+lines after completion: what you expected, what actually happened, and what you would do faster next time. This
+reflection converts activity into learning and gives the trainer exact points to correct.
+Exercise 2: GET /api/docs
+Task: curl -X GET http://localhost:8000/api/docs and compare the JSON with the screen that uses it. Write three
+lines after completion: what you expected, what actually happened, and what you would do faster next time. This
+reflection converts activity into learning and gives the trainer exact points to correct.
+Exercise 3: GET /api/openapi.json
+Task: curl -X GET http://localhost:8000/api/openapi.json and compare the JSON with the screen that uses it. Write
+three lines after completion: what you expected, what actually happened, and what you would do faster next time.
+This reflection converts activity into learning and gives the trainer exact points to correct.
+Exercise 4: GET /api/events/history
+Task: curl -X GET http://localhost:8000/api/events/history and compare the JSON with the screen that uses it.
+Write three lines after completion: what you expected, what actually happened, and what you would do faster next
+time. This reflection converts activity into learning and gives the trainer exact points to correct.
+Exercise 5: GET /api/events
+Task: curl -X GET http://localhost:8000/api/events and compare the JSON with the screen that uses it. Write three
+lines after completion: what you expected, what actually happened, and what you would do faster next time. This
+reflection converts activity into learning and gives the trainer exact points to correct.
+Exercise 6: POST /api/auth/register
+Task: curl -X POST http://localhost:8000/api/auth/register and compare the JSON with the screen that uses it.
+Write three lines after completion: what you expected, what actually happened, and what you would do faster next
+time. This reflection converts activity into learning and gives the trainer exact points to correct.
+Exercise 7: POST /api/auth/login
+Task: curl -X POST http://localhost:8000/api/auth/login and compare the JSON with the screen that uses it. Write
+three lines after completion: what you expected, what actually happened, and what you would do faster next time.
+This reflection converts activity into learning and gives the trainer exact points to correct.
+Exercise 8: GET /api/auth/me
+Task: curl -X GET http://localhost:8000/api/auth/me and compare the JSON with the screen that uses it. Write
+three lines after completion: what you expected, what actually happened, and what you would do faster next time.
+This reflection converts activity into learning and gives the trainer exact points to correct.
+Exercise 9: PATCH /api/auth/profile
+Task: curl -X PATCH http://localhost:8000/api/auth/profile and compare the JSON with the screen that uses it.
+Write three lines after completion: what you expected, what actually happened, and what you would do faster next
+time. This reflection converts activity into learning and gives the trainer exact points to correct.
+
+[PDF page 45 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 10 of 20
+API Documentation | Crispy Outside. Juicy Inside. Page 45
+Exercise 10: POST /api/auth/change-password
+Task: curl -X POST http://localhost:8000/api/auth/change-password and compare the JSON with the screen that
+uses it. Write three lines after completion: what you expected, what actually happened, and what you would do
+faster next time. This reflection converts activity into learning and gives the trainer exact points to correct.
+Appendix F: Conclusion and sign-off
+The API is the contract between every screen and the business rules; the Backend Console page tests it live.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 03 Backend Code Analysis, 13 Real-Time System, 14 Payments & Razorpay
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

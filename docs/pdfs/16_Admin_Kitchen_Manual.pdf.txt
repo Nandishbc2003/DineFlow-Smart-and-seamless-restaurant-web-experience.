@@ -1,0 +1,1767 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 1
+Admin & Kitchen Manual
+Daily use of dashboard, board, inventory and managers
+Field Detail
+Audience Manager, kitchen lead, owner
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 16 of 20 in the Cluck & Crust documentation pack
+Detailed sections 28 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 Dashboard and kitchen control 7 sections
+Chapter 2 Catalogue, offers and settings 7 sections
+Chapter 3 Customers, inbox and content 7 sections
+Chapter 4 Money, audit and day close 7 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 Dashboard KPIs 2 Revenue chart
+3 Top products 4 Low-stock panel
+5 Kitchen board 6 Order detail review
+7 Inventory adjust 8 Sold-out toggle
+9 Product create/edit 10 Coupon manager
+11 Settings manager 12 Customers report
+13 Notifications centre 14 Messages inbox
+15 Review moderation 16 Blog publisher
+17 Payments ledger 18 Audit log review
+19 Reservation manager 20 Kitchen role limits
+21 Admin role power 22 Backend console
+23 Event monitor 24 Data export need
+25 Report interpretation 26 Offer performance
+27 Staff accountability 28 Day-close routine
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 3
+Executive summary
+The admin area is the restaurant control room. KPIs and the revenue chart show health, the kitchen board moves
+orders, inventory controls what can be sold, and managers handle coupons, settings, customers, notifications,
+messages, reviews, blog, audit and payments.
+Kitchen role sees operations without owner data; admin sees everything. Both roles advance orders, and every
+advance instantly updates customer tracking through the real-time stream.
+What the reader will master
+• Explain Dashboard KPIs clearly to a customer, colleague or auditor.
+• Explain Revenue chart clearly to a customer, colleague or auditor.
+• Explain Top products clearly to a customer, colleague or auditor.
+• Explain Low-stock panel clearly to a customer, colleague or auditor.
+• Explain Kitchen board clearly to a customer, colleague or auditor.
+• Explain Order detail review clearly to a customer, colleague or auditor.
+• Explain Inventory adjust clearly to a customer, colleague or auditor.
+• Explain Sold-out toggle clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Roles: Admin full, kitchen operations
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Order stages: 5: confirmed to delivered
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Inventory: Adjust and availability toggle
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Notifications: Orders, stock, messages
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 4
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Audit: Every key action logged
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Admin modules
+Module What it does Frequency
+Dashboard KPIs Revenue, orders, average value, pending Daily
+Revenue chart Last 7 days bar chart Daily
+Kitchen board Advance order stages, cancel All day
+Inventory Stock plus/minus, sold-out toggle Twice daily
+Coupons Create and deactivate offers Weekly
+Settings Announcement, fees, GST As needed
+Customers Orders, spend, loyalty points Weekly
+Notifications Unread alerts, mark read All day
+Messages Contact, careers, franchise inbox Daily
+Reviews Approve, hide, delete Daily
+Blog Publish food stories Weekly
+Payments ledger Method, amount, status per order Nightly
+Audit log Who did what, when Nightly
+Interpretation in detail
+Marking delivered credits loyalty points and completes COD payment.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Sold-out toggle removes the item from ordering immediately.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Settings changes apply to new quotes instantly; existing orders never change.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 5
+Chapter 1: Dashboard and kitchen control
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 Dashboard KPIs Revenue, orders, average value, pending count.
+2 Revenue chart Seven-day sales trend bars.
+3 Top products Best sellers for purchasing and offers.
+4 Low-stock panel Items needing restock attention.
+5 Kitchen board Stage advance and cancellation.
+6 Order detail review Items, address, payment and notes.
+7 Inventory adjust Plus/minus stock with audit trail.
+1. Dashboard KPIs
+Dashboard KPIs deserves careful attention. Revenue, orders, average value, pending count. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is daily control of orders, stock and money. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Dashboard KPIs exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Morning check. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Dashboard KPIs.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 6
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+2. Revenue chart
+Many projects fail not on big ideas but on small elements handled casually. Revenue chart is one of those
+elements. Seven-day sales trend bars. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects daily control of orders, stock and money. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Revenue chart and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Compare weekdays. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Revenue chart.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 7
+3. Top products
+Think of Top products as a promise the system makes. Best sellers for purchasing and offers. When the promise
+is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: daily control of orders, stock and money. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Top products once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Weekly review. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Top products.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+4. Low-stock panel
+In this section we study Low-stock panel in detail. Items needing restock attention. A reader who understands only
+the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is daily control of orders, stock and money. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 8
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Low-stock panel without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Opening check. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Low-stock panel.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+5. Kitchen board
+Kitchen board deserves careful attention. Stage advance and cancellation. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is daily control of orders, stock and money. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Kitchen board exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 9
+Example: All-day screen. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Kitchen board.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+6. Order detail review
+Many projects fail not on big ideas but on small elements handled casually. Order detail review is one of those
+elements. Items, address, payment and notes. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects daily control of orders, stock and money. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Order detail review and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Before dispatch. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Order detail review.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 10
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+7. Inventory adjust
+Think of Inventory adjust as a promise the system makes. Plus/minus stock with audit trail. When the promise is
+kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: daily control of orders, stock and money. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Inventory adjust once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Count then adjust. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Inventory adjust.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 11
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 12
+Chapter 2: Catalogue, offers and settings
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+8 Sold-out toggle Immediate menu availability control.
+9 Product create/edit Price, MRP, category, spice, veg, stock.
+10 Coupon manager Create, deactivate and monitor usage.
+11 Settings manager Announcement, fees, threshold, GST.
+12 Customers report Repeat buyers, spend and points.
+13 Notifications centre Unread operational alerts.
+14 Messages inbox Contact, careers, franchise, newsletter.
+8. Sold-out toggle
+In this section we study Sold-out toggle in detail. Immediate menu availability control. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is daily control of orders, stock and money. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Sold-out toggle without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Peak-hour use. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Sold-out toggle.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 13
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+9. Product create/edit
+Product create/edit deserves careful attention. Price, MRP, category, spice, veg, stock. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is daily control of orders, stock and money. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Product create/edit exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: New item launch. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Product create/edit.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 14
+10. Coupon manager
+Many projects fail not on big ideas but on small elements handled casually. Coupon manager is one of those
+elements. Create, deactivate and monitor usage. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects daily control of orders, stock and money. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Coupon manager and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Offer planning. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Coupon manager.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+11. Settings manager
+Think of Settings manager as a promise the system makes. Announcement, fees, threshold, GST. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: daily control of orders, stock and money. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 15
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Settings manager once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Festival offer update. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Settings manager.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+12. Customers report
+In this section we study Customers report in detail. Repeat buyers, spend and points. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is daily control of orders, stock and money. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Customers report without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 16
+Example: Loyalty campaign. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Customers report.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+13. Notifications centre
+Notifications centre deserves careful attention. Unread operational alerts. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is daily control of orders, stock and money. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Notifications centre exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Clear daily. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Notifications centre.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 17
+Aspect What to confirm
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+14. Messages inbox
+Many projects fail not on big ideas but on small elements handled casually. Messages inbox is one of those
+elements. Contact, careers, franchise, newsletter. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects daily control of orders, stock and money. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Messages inbox and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Reply within a day. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Messages inbox.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 18
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 19
+Chapter 3: Customers, inbox and content
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+15 Review moderation Approve, hide or delete reviews.
+16 Blog publisher Food stories for SEO and trust.
+17 Payments ledger Transaction-level money record.
+18 Audit log review Accountability for key changes.
+19 Reservation manager Seated, completed, no-show, cancel.
+20 Kitchen role limits Operations without owner data.
+21 Admin role power Full control and responsibility.
+15. Review moderation
+Think of Review moderation as a promise the system makes. Approve, hide or delete reviews. When the promise
+is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: daily control of orders, stock and money. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Review moderation once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Daily moderation. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Review moderation.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 20
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+16. Blog publisher
+In this section we study Blog publisher in detail. Food stories for SEO and trust. A reader who understands only
+the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is daily control of orders, stock and money. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Blog publisher without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Weekly post. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Blog publisher.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 21
+17. Payments ledger
+Payments ledger deserves careful attention. Transaction-level money record. The explanation below follows a
+fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is daily control of orders, stock and money. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Payments ledger exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Nightly match. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Payments ledger.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+18. Audit log review
+Many projects fail not on big ideas but on small elements handled casually. Audit log review is one of those
+elements. Accountability for key changes. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects daily control of orders, stock and money. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 22
+How it works, step by step
+1. Identify the trigger: what event starts Audit log review and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Investigate variance. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Audit log review.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+19. Reservation manager
+Think of Reservation manager as a promise the system makes. Seated, completed, no-show, cancel. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: daily control of orders, stock and money. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Reservation manager once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 23
+Example: Service hours. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Reservation manager.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+20. Kitchen role limits
+In this section we study Kitchen role limits in detail. Operations without owner data. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is daily control of orders, stock and money. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Kitchen role limits without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Separate login. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Kitchen role limits.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 24
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+21. Admin role power
+Admin role power deserves careful attention. Full control and responsibility. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is daily control of orders, stock and money. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Admin role power exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Strong password. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Admin role power.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 25
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 26
+Chapter 4: Money, audit and day close
+This chapter explains 7 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+22 Backend console API health, catalogue and tester.
+23 Event monitor Live events and history.
+24 Data export need CSV export as future enhancement.
+25 Report interpretation AOV, repeat rate, peak hours.
+26 Offer performance Coupon usage vs margin.
+27 Staff accountability Individual logins and audit.
+28 Day-close routine Revenue, payments, stock, backup.
+22. Backend console
+Many projects fail not on big ideas but on small elements handled casually. Backend console is one of those
+elements. API health, catalogue and tester. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects daily control of orders, stock and money. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Backend console and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Debug without curl. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Backend console.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 27
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+23. Event monitor
+Think of Event monitor as a promise the system makes. Live events and history. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: daily control of orders, stock and money. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Event monitor once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Trace order flow. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Event monitor.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 28
+24. Data export need
+In this section we study Data export need in detail. CSV export as future enhancement. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is daily control of orders, stock and money. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Data export need without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Roadmap item. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Data export need.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+25. Report interpretation
+Report interpretation deserves careful attention. AOV, repeat rate, peak hours. The explanation below follows a
+fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is daily control of orders, stock and money. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 29
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Report interpretation exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Weekly owner review. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Report interpretation.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+26. Offer performance
+Many projects fail not on big ideas but on small elements handled casually. Offer performance is one of those
+elements. Coupon usage vs margin. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects daily control of orders, stock and money. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Offer performance and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 30
+Example: Stop weak offers. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Offer performance.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+27. Staff accountability
+Think of Staff accountability as a promise the system makes. Individual logins and audit. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: daily control of orders, stock and money. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Staff accountability once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: No shared accounts. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Staff accountability.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 31
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+28. Day-close routine
+In this section we study Day-close routine in detail. Revenue, payments, stock, backup. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is daily control of orders, stock and money. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Day-close routine without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Nightly sign-off. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Day-close routine.
+Process Standard sequence for this admin or kitchen function followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 32
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 33
+Appendix A: Master checklist explained
+Checklist item 1: Login and check pending orders first
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Clear notifications or assign actions
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Verify low-stock list before peak hours
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Match payments ledger at day close
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Review audit log for unusual actions
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 34
+Risk Impact Action
+Wrong stage tap Customer confusion Advance carefully, cancel path exists
+Shared admin login No accountability Separate accounts per person
+Ignored notifications Missed orders Kitchen screen always open
+Wrong stage tap: Customer confusion
+Mitigation: Advance carefully, cancel path exists. Assign one owner and one review date. A risk without an owner
+is only a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Shared admin login: No accountability
+Mitigation: Separate accounts per person. Assign one owner and one review date. A risk without an owner is only
+a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Ignored notifications: Missed orders
+Mitigation: Kitchen screen always open. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is Dashboard KPIs and why should I care?
+Revenue, orders, average value, pending count. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q15. How do I verify Dashboard KPIs is working correctly?
+Use this drill: Morning check. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q2. What exactly is Revenue chart and why should I care?
+Seven-day sales trend bars. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q16. How do I verify Revenue chart is working correctly?
+Use this drill: Compare weekdays. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 35
+Q3. What exactly is Top products and why should I care?
+Best sellers for purchasing and offers. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q17. How do I verify Top products is working correctly?
+Use this drill: Weekly review. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q4. What exactly is Low-stock panel and why should I care?
+Items needing restock attention. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q18. How do I verify Low-stock panel is working correctly?
+Use this drill: Opening check. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q5. What exactly is Kitchen board and why should I care?
+Stage advance and cancellation. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q19. How do I verify Kitchen board is working correctly?
+Use this drill: All-day screen. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q6. What exactly is Order detail review and why should I care?
+Items, address, payment and notes. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q20. How do I verify Order detail review is working correctly?
+Use this drill: Before dispatch. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q7. What exactly is Inventory adjust and why should I care?
+Plus/minus stock with audit trail. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q21. How do I verify Inventory adjust is working correctly?
+Use this drill: Count then adjust. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q8. What exactly is Sold-out toggle and why should I care?
+Immediate menu availability control. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q22. How do I verify Sold-out toggle is working correctly?
+Use this drill: Peak-hour use. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q9. What exactly is Product create/edit and why should I care?
+Price, MRP, category, spice, veg, stock. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q23. How do I verify Product create/edit is working correctly?
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 36
+Use this drill: New item launch. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q10. What exactly is Coupon manager and why should I care?
+Create, deactivate and monitor usage. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q24. How do I verify Coupon manager is working correctly?
+Use this drill: Offer planning. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q11. What exactly is Settings manager and why should I care?
+Announcement, fees, threshold, GST. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q25. How do I verify Settings manager is working correctly?
+Use this drill: Festival offer update. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q12. What exactly is Customers report and why should I care?
+Repeat buyers, spend and points. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q26. How do I verify Customers report is working correctly?
+Use this drill: Loyalty campaign. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q13. What exactly is Notifications centre and why should I care?
+Unread operational alerts. Care because small misunderstandings here become customer complaints, money
+differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q27. How do I verify Notifications centre is working correctly?
+Use this drill: Clear daily. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q14. What exactly is Messages inbox and why should I care?
+Contact, careers, franchise, newsletter. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q28. How do I verify Messages inbox is working correctly?
+Use this drill: Reply within a day. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 37
+Term Meaning
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 38
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: Dashboard KPIs Screenshot, record, register entry or supervisor sign
+2 Perform and explain: Revenue chart Screenshot, record, register entry or supervisor sign
+3 Perform and explain: Top products Screenshot, record, register entry or supervisor sign
+4 Perform and explain: Low-stock panel Screenshot, record, register entry or supervisor sign
+5 Perform and explain: Kitchen board Screenshot, record, register entry or supervisor sign
+6 Perform and explain: Order detail review Screenshot, record, register entry or supervisor sign
+7 Perform and explain: Inventory adjust Screenshot, record, register entry or supervisor sign
+8 Perform and explain: Sold-out toggle Screenshot, record, register entry or supervisor sign
+9 Perform and explain: Product create/edit Screenshot, record, register entry or supervisor sign
+10 Perform and explain: Coupon manager Screenshot, record, register entry or supervisor sign
+11 Perform and explain: Settings manager Screenshot, record, register entry or supervisor sign
+12 Perform and explain: Customers report Screenshot, record, register entry or supervisor sign
+13 Perform and explain: Notifications centre Screenshot, record, register entry or supervisor sign
+14 Perform and explain: Messages inbox Screenshot, record, register entry or supervisor sign
+15 Perform and explain: Review moderation Screenshot, record, register entry or supervisor sign
+16 Perform and explain: Blog publisher Screenshot, record, register entry or supervisor sign
+Exercise 1: Dashboard KPIs
+Task: Morning check. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 2: Revenue chart
+Task: Compare weekdays. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 3: Top products
+Task: Weekly review. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 4: Low-stock panel
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 39
+Task: Opening check. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 5: Kitchen board
+Task: All-day screen. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 6: Order detail review
+Task: Before dispatch. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 7: Inventory adjust
+Task: Count then adjust. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 8: Sold-out toggle
+Task: Peak-hour use. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 9: Product create/edit
+Task: New item launch. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 10: Coupon manager
+Task: Offer planning. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Appendix G: Scenario drills
+Scenario drill 1: pressure test on Dashboard KPIs
+Situation: it is peak hour, two staff are absent, and Dashboard KPIs must still be handled correctly. Revenue,
+orders, average value, pending count. Walk through the decision aloud: trigger, owner, sequence, verification,
+record and customer communication. Then repeat with one complication added: a wrong input, a delayed
+dependency or an unhappy customer. The goal is calm correctness under pressure, which is the real product a
+restaurant sells alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 2: pressure test on Revenue chart
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 40
+Situation: it is peak hour, two staff are absent, and Revenue chart must still be handled correctly. Seven-day sales
+trend bars. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 3: pressure test on Top products
+Situation: it is peak hour, two staff are absent, and Top products must still be handled correctly. Best sellers for
+purchasing and offers. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 4: pressure test on Low-stock panel
+Situation: it is peak hour, two staff are absent, and Low-stock panel must still be handled correctly. Items needing
+restock attention. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 5: pressure test on Kitchen board
+Situation: it is peak hour, two staff are absent, and Kitchen board must still be handled correctly. Stage advance
+and cancellation. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 41
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 6: pressure test on Order detail review
+Situation: it is peak hour, two staff are absent, and Order detail review must still be handled correctly. Items,
+address, payment and notes. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 7: pressure test on Inventory adjust
+Situation: it is peak hour, two staff are absent, and Inventory adjust must still be handled correctly. Plus/minus
+stock with audit trail. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 8: pressure test on Sold-out toggle
+Situation: it is peak hour, two staff are absent, and Sold-out toggle must still be handled correctly. Immediate
+menu availability control. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 9: pressure test on Product create/edit
+Situation: it is peak hour, two staff are absent, and Product create/edit must still be handled correctly. Price, MRP,
+category, spice, veg, stock. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 42
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 10: pressure test on Coupon manager
+Situation: it is peak hour, two staff are absent, and Coupon manager must still be handled correctly. Create,
+deactivate and monitor usage. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 11: pressure test on Settings manager
+Situation: it is peak hour, two staff are absent, and Settings manager must still be handled correctly.
+Announcement, fees, threshold, GST. Walk through the decision aloud: trigger, owner, sequence, verification,
+record and customer communication. Then repeat with one complication added: a wrong input, a delayed
+dependency or an unhappy customer. The goal is calm correctness under pressure, which is the real product a
+restaurant sells alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 12: pressure test on Customers report
+Situation: it is peak hour, two staff are absent, and Customers report must still be handled correctly. Repeat
+buyers, spend and points. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 13: pressure test on Notifications centre
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 43
+Situation: it is peak hour, two staff are absent, and Notifications centre must still be handled correctly. Unread
+operational alerts. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 14: pressure test on Messages inbox
+Situation: it is peak hour, two staff are absent, and Messages inbox must still be handled correctly. Contact,
+careers, franchise, newsletter. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 15: pressure test on Review moderation
+Situation: it is peak hour, two staff are absent, and Review moderation must still be handled correctly. Approve,
+hide or delete reviews. Walk through the decision aloud: trigger, owner, sequence, verification, record and
+customer communication. Then repeat with one complication added: a wrong input, a delayed dependency or an
+unhappy customer. The goal is calm correctness under pressure, which is the real product a restaurant sells
+alongside food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Scenario drill 16: pressure test on Blog publisher
+Situation: it is peak hour, two staff are absent, and Blog publisher must still be handled correctly. Food stories for
+SEO and trust. Walk through the decision aloud: trigger, owner, sequence, verification, record and customer
+communication. Then repeat with one complication added: a wrong input, a delayed dependency or an unhappy
+customer. The goal is calm correctness under pressure, which is the real product a restaurant sells alongside
+food.
+1. State the facts without blame or guesswork.
+2. Protect food safety, money accuracy and customer trust in that order.
+3. Use the documented sequence; note where it needs improvement.
+
+[PDF page 44 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 16 of 20
+Admin & Kitchen Manual | Crispy Outside. Juicy Inside. Page 44
+4. Communicate delay or change before the customer discovers it.
+5. Record the incident and review it in the weekly meeting.
+Appendix F: Conclusion and sign-off
+Used with the SOP, the admin area replaces paper tickets, stock registers and end-of-day guesswork.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 02 SOP Manual, 13 Real-Time System, 17 Customer User Manual
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

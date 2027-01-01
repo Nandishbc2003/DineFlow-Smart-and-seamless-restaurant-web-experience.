@@ -1,0 +1,2094 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 1
+Architecture & Folder Structure
+How the system fits together and where everything lives
+Field Detail
+Audience Developer, reviewer, student
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 19 of 20 in the Cluck & Crust documentation pack
+Detailed sections 52 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 Layers and request flow 13 sections
+Chapter 2 Business flows 13 sections
+Chapter 3 Folders and deployment files 13 sections
+Chapter 4 File map 13 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 Three-layer flow 2 Request lifecycle
+3 Router design 4 Route modules
+5 Pricing engine boundary 6 Database layer
+7 Security layer 8 Realtime hub
+9 Static serving 10 SPA shell
+11 Hash routing 12 API client
+13 View rendering 14 State management
+15 Order flow 16 Reservation flow
+17 Payment flow 18 Loyalty flow
+19 Coupon flow 20 Inventory flow
+21 Notification flow 22 Audit flow
+23 Folder: backend 24 Folder: frontend
+25 Folder: database 26 Folder: docs
+27 Folder: scripts 28 Folder: tests
+29 Deployment files 30 Extension points
+31 backend/run.py 32 app/main.py
+33 app/config.py 34 app/database.py
+35 app/seed_data.py 36 app/security.py
+37 app/services.py 38 app/router.py
+39 app/realtime.py 40 app/utils.py
+41 routes/auth.py 42 routes/menu.py
+43 routes/orders.py 44 routes/reservations.py
+45 routes/content.py 46 routes/admin.py
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 3
+No. Section No. Section
+47 routes/system.py 48 frontend/index.html
+49 frontend/css/styles.css 50 frontend/js/api.js
+51 frontend/js/app.js 52 frontend/assets/img/
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 4
+Executive summary
+Architecture is a simple three-layer flow: browser screens call JSON APIs, route handlers apply business rules
+through the pricing engine, and SQLite stores the result. Real-time events flow back to browsers over a separate
+one-way stream.
+Folders mirror that flow. Backend code, frontend code, database, documentation, scripts and tests each have one
+home, so a new reader can predict where any file belongs before opening it.
+What the reader will master
+• Explain Three-layer flow clearly to a customer, colleague or auditor.
+• Explain Request lifecycle clearly to a customer, colleague or auditor.
+• Explain Router design clearly to a customer, colleague or auditor.
+• Explain Route modules clearly to a customer, colleague or auditor.
+• Explain Pricing engine boundary clearly to a customer, colleague or auditor.
+• Explain Database layer clearly to a customer, colleague or auditor.
+• Explain Security layer clearly to a customer, colleague or auditor.
+• Explain Realtime hub clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Layers: Browser, API, business rules, SQLite
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Backend folder: backend/app with routes subfolder
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Frontend folder: frontend with css, js, assets
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Docs: README, API, deployment, 20 PDFs
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 5
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Tests: tests/test_api.py
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Folder map
+Folder Contains Rule
+backend/ run.py entry point and app package Start command points here
+backend/app/ Core: server, DB, security, pricing Business rules live here
+backend/app/routes/ 7 route modules by business area One module per domain
+frontend/ index.html shell Single page entry
+frontend/css/ styles.css brand and layout One stylesheet
+frontend/js/ api.js client, app.js views No build step
+frontend/assets/img/ 28 food photos Optimised, local files
+database/ schema.sql reference, DB file at runtime Persistent disk in hosting
+docs/ Architecture, folders, PDFs Read before changing code
+scripts/ start.sh, start.bat, PDF generator One-click helpers
+tests/ End-to-end API test Run before deploy
+Root Docker, Render, Railway, env example Deployment contracts
+Interpretation in detail
+Money rules live in services.py; routes never compute totals alone.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Screens never hard-code prices; they render API data.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Deployment files at root are contracts with hosting platforms.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 6
+Chapter 1: Layers and request flow
+This chapter explains 13 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 Three-layer flow Browser, API/business rules, SQLite storage.
+2 Request lifecycle HTTP parse, route, guard, handler, JSON.
+3 Router design Explicit method/path table with params.
+4 Route modules Domain split: auth, menu, orders, admin.
+5 Pricing engine boundary services.py owns all money maths.
+6 Database layer Schema, connection, seed, WAL.
+7 Security layer Hashing, JWT, HMAC in one module.
+8 Realtime hub Subscriber queues and event history.
+9 Static serving Frontend files from same process.
+10 SPA shell index.html with nav, footer, mount point.
+11 Hash routing Client pages without server routes.
+12 API client api.js centralises headers and errors.
+13 View rendering Template literals from API data.
+1. Three-layer flow
+Three-layer flow deserves careful attention. Browser, API/business rules, SQLite storage. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Three-layer flow exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Draw order flow. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Three-layer flow.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 7
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+2. Request lifecycle
+Many projects fail not on big ideas but on small elements handled casually. Request lifecycle is one of those
+elements. HTTP parse, route, guard, handler, JSON. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Request lifecycle and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Trace one request. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Request lifecycle.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 8
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+3. Router design
+Think of Router design as a promise the system makes. Explicit method/path table with params. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Router design once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Read router.py. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Router design.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 9
+• [ ] Weekly pattern review scheduled.
+4. Route modules
+In this section we study Route modules in detail. Domain split: auth, menu, orders, admin. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Route modules without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Find a handler. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Route modules.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+5. Pricing engine boundary
+Pricing engine boundary deserves careful attention. services.py owns all money maths. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 10
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Pricing engine boundary exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: No totals elsewhere. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Pricing engine boundary.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+6. Database layer
+Many projects fail not on big ideas but on small elements handled casually. Database layer is one of those
+elements. Schema, connection, seed, WAL. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Database layer and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 11
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Read database.py. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Database layer.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+7. Security layer
+Think of Security layer as a promise the system makes. Hashing, JWT, HMAC in one module. When the promise
+is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Security layer once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Read security.py. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 12
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Security layer.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+8. Realtime hub
+In this section we study Realtime hub in detail. Subscriber queues and event history. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Realtime hub without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Read realtime.py. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Realtime hub.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 13
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+9. Static serving
+Static serving deserves careful attention. Frontend files from same process. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Static serving exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Image URL test. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Static serving.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 14
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+10. SPA shell
+Many projects fail not on big ideas but on small elements handled casually. SPA shell is one of those elements.
+index.html with nav, footer, mount point. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts SPA shell and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: View source. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting SPA shell.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+11. Hash routing
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 15
+Think of Hash routing as a promise the system makes. Client pages without server routes. When the promise is
+kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Hash routing once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: #/menu navigation. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Hash routing.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+12. API client
+In this section we study API client in detail. api.js centralises headers and errors. A reader who understands only
+the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 16
+2. Follow the standard sequence for API client without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Read api.js. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting API client.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+13. View rendering
+View rendering deserves careful attention. Template literals from API data. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute View rendering exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 17
+Example: Menu card render. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting View rendering.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 18
+Chapter 2: Business flows
+This chapter explains 13 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+14 State management Cart/user in memory plus local storage.
+15 Order flow Quote, order, payment, kitchen, delivery.
+16 Reservation flow Availability, booking, seating, completion.
+17 Payment flow Create, checkout, verify, webhook, ledger.
+18 Loyalty flow Earn on delivery, redeem at quote, ledger.
+19 Coupon flow Validate, quote discount, usage count.
+20 Inventory flow Deduct on order, restore on cancel, alert low.
+21 Notification flow Business event to admin alert.
+22 Audit flow Key action to audit_log entry.
+23 Folder: backend Entry point and app package.
+24 Folder: frontend Shell, css, js, images.
+25 Folder: database Schema reference and runtime DB file.
+26 Folder: docs Architecture, index and 20 PDFs.
+14. State management
+Many projects fail not on big ideas but on small elements handled casually. State management is one of those
+elements. Cart/user in memory plus local storage. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts State management and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Reload persistence. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting State management.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 19
+Aspect What to confirm
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+15. Order flow
+Think of Order flow as a promise the system makes. Quote, order, payment, kitchen, delivery. When the promise
+is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Order flow once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Sequence diagram in words. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Order flow.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 20
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+16. Reservation flow
+In this section we study Reservation flow in detail. Availability, booking, seating, completion. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Reservation flow without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Capacity check point. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Reservation flow.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 21
+17. Payment flow
+Payment flow deserves careful attention. Create, checkout, verify, webhook, ledger. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Payment flow exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Signature point. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Payment flow.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+18. Loyalty flow
+Many projects fail not on big ideas but on small elements handled casually. Loyalty flow is one of those elements.
+Earn on delivery, redeem at quote, ledger. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 22
+How it works, step by step
+1. Identify the trigger: what event starts Loyalty flow and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Points audit. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Loyalty flow.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+19. Coupon flow
+Think of Coupon flow as a promise the system makes. Validate, quote discount, usage count. When the promise
+is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Coupon flow once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 23
+Example: Minimum order gate. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Coupon flow.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+20. Inventory flow
+In this section we study Inventory flow in detail. Deduct on order, restore on cancel, alert low. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Inventory flow without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Stock audit. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Inventory flow.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 24
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+21. Notification flow
+Notification flow deserves careful attention. Business event to admin alert. The explanation below follows a fixed
+pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Notification flow exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Order alert. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Notification flow.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 25
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+22. Audit flow
+Many projects fail not on big ideas but on small elements handled casually. Audit flow is one of those elements.
+Key action to audit_log entry. This section makes the correct handling explicit so any team member can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Audit flow and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Price change. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Audit flow.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 26
+23. Folder: backend
+Think of Folder: backend as a promise the system makes. Entry point and app package. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Folder: backend once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: backend/run.py Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Folder: backend.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+24. Folder: frontend
+In this section we study Folder: frontend in detail. Shell, css, js, images. A reader who understands only the name
+will miss the real point: in a working restaurant system, every element affects money, time, trust or safety, and
+usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 27
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Folder: frontend without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: frontend/index.html Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Folder: frontend.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+25. Folder: database
+Folder: database deserves careful attention. Schema reference and runtime DB file. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Folder: database exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 28
+Example: schema.sql Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Folder: database.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+26. Folder: docs
+Many projects fail not on big ideas but on small elements handled casually. Folder: docs is one of those elements.
+Architecture, index and 20 PDFs. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Folder: docs and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: PDF_INDEX.md Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Folder: docs.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 29
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 30
+Chapter 3: Folders and deployment files
+This chapter explains 13 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+27 Folder: scripts Start helpers and PDF generators.
+28 Folder: tests End-to-end API test suite.
+29 Deployment files Docker, Compose, Render, Procfile, env example.
+30 Extension points New page, route, table, event recipes.
+31 backend/run.py Entry point. Adds backend to path, starts server.
+32 app/main.py HTTP server, static files, SSE stream, rate limit, CORS.
+33 app/config.py Environment variables: PORT, SECRET_KEY, Razorpay, DB path.
+34 app/database.py SQLite schema (16 tables), WAL mode, auto-seed on first run.
+35 app/seed_data.py 48 products, 17 categories, coupons, outlets, blog, users.
+36 app/security.py PBKDF2 password hashing, HS256 JWT, Razorpay HMAC check.
+37 app/services.py Pricing engine: GST, delivery, coupons, points, order codes.
+38 app/router.py Tiny explicit router, path params, ApiError, catalogue.
+39 app/realtime.py Server-Sent Events hub, subscriber queues, event history.
+27. Folder: scripts
+Think of Folder: scripts as a promise the system makes. Start helpers and PDF generators. When the promise is
+kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Folder: scripts once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: generate_pdfs.py Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Folder: scripts.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 31
+Aspect What to confirm
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+28. Folder: tests
+In this section we study Folder: tests in detail. End-to-end API test suite. A reader who understands only the name
+will miss the real point: in a working restaurant system, every element affects money, time, trust or safety, and
+usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Folder: tests without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: test_api.py Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Folder: tests.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 32
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+29. Deployment files
+Deployment files deserves careful attention. Docker, Compose, Render, Procfile, env example. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Deployment files exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Root listing. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Deployment files.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 33
+• [ ] Exception, if any, recorded with time and reason.
+30. Extension points
+Many projects fail not on big ideas but on small elements handled casually. Extension points is one of those
+elements. New page, route, table, event recipes. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Extension points and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Add a feature drill. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Extension points.
+Process Standard sequence for this architecture element followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+31. backend/run.py
+Think of backend/run.py as a promise the system makes. Entry point. Adds backend to path, starts server. When
+the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day
+close.
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 34
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for backend/run.py once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+32. app/main.py
+In this section we study app/main.py in detail. HTTP server, static files, SSE stream, rate limit, CORS. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for app/main.py without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+33. app/config.py
+app/config.py deserves careful attention. Environment variables: PORT, SECRET_KEY, Razorpay, DB path. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute app/config.py exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 35
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+34. app/database.py
+Many projects fail not on big ideas but on small elements handled casually. app/database.py is one of those
+elements. SQLite schema (16 tables), WAL mode, auto-seed on first run. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts app/database.py and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+35. app/seed_data.py
+Think of app/seed_data.py as a promise the system makes. 48 products, 17 categories, coupons, outlets, blog,
+users. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for app/seed_data.py once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+36. app/security.py
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 36
+In this section we study app/security.py in detail. PBKDF2 password hashing, HS256 JWT, Razorpay HMAC
+check. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for app/security.py without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+37. app/services.py
+app/services.py deserves careful attention. Pricing engine: GST, delivery, coupons, points, order codes. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute app/services.py exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+38. app/router.py
+Many projects fail not on big ideas but on small elements handled casually. app/router.py is one of those
+elements. Tiny explicit router, path params, ApiError, catalogue. This section makes the correct handling explicit
+so any team member can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts app/router.py and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 37
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+39. app/realtime.py
+Think of app/realtime.py as a promise the system makes. Server-Sent Events hub, subscriber queues, event
+history. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for app/realtime.py once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 38
+Chapter 4: File map
+This chapter explains 13 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+40 app/utils.py Auth guard by role, audit log, notifications, validation.
+41 routes/auth.py Register, login, profile, password, wishlist, loyalty.
+42 routes/menu.py Categories, products, cart quote, coupons, product CRUD.
+43 routes/orders.py Orders, tracking, kitchen stages, payments, webhook.
+44 routes/reservations.py Outlets, slot availability, bookings, cancellation.
+45 routes/content.py Reviews, blog, contact, careers, franchise, newsletter.
+46 routes/admin.py Dashboard, inventory, customers, settings, audit, ledger.
+47 routes/system.py Health, API catalogue, OpenAPI, event history.
+48 frontend/index.html Shell: announcement, nav, footer with all 40 pages, mobile nav.
+49 frontend/css/styles.css Brand palette, cards, hero, dark mode, responsive layout.
+50 frontend/js/api.js API client with JWT header + EventSource real-time client.
+51 frontend/js/app.js 40-page SPA: views, cart, checkout, tracking, admin, backend console.
+52 frontend/assets/img/ Optimised food photography used across pages and menu.
+40. app/utils.py
+In this section we study app/utils.py in detail. Auth guard by role, audit log, notifications, validation. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for app/utils.py without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+41. routes/auth.py
+routes/auth.py deserves careful attention. Register, login, profile, password, wishlist, loyalty. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 39
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute routes/auth.py exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+42. routes/menu.py
+Many projects fail not on big ideas but on small elements handled casually. routes/menu.py is one of those
+elements. Categories, products, cart quote, coupons, product CRUD. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts routes/menu.py and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+43. routes/orders.py
+Think of routes/orders.py as a promise the system makes. Orders, tracking, kitchen stages, payments, webhook.
+When the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at
+day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for routes/orders.py once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 40
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+44. routes/reservations.py
+In this section we study routes/reservations.py in detail. Outlets, slot availability, bookings, cancellation. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for routes/reservations.py without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+45. routes/content.py
+routes/content.py deserves careful attention. Reviews, blog, contact, careers, franchise, newsletter. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute routes/content.py exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+46. routes/admin.py
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 41
+Many projects fail not on big ideas but on small elements handled casually. routes/admin.py is one of those
+elements. Dashboard, inventory, customers, settings, audit, ledger. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts routes/admin.py and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+47. routes/system.py
+Think of routes/system.py as a promise the system makes. Health, API catalogue, OpenAPI, event history. When
+the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day
+close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for routes/system.py once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+48. frontend/index.html
+In this section we study frontend/index.html in detail. Shell: announcement, nav, footer with all 40 pages, mobile
+nav. A reader who understands only the name will miss the real point: in a working restaurant system, every
+element affects money, time, trust or safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for frontend/index.html without skipping the verification step in the middle.
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 42
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+49. frontend/css/styles.css
+frontend/css/styles.css deserves careful attention. Brand palette, cards, hero, dark mode, responsive layout. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is predictable structure for future change. From the staff point of view, the
+value is less confusion during peak hours. From the customer point of view, the value is a smooth experience that
+feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute frontend/css/styles.css exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+50. frontend/js/api.js
+Many projects fail not on big ideas but on small elements handled casually. frontend/js/api.js is one of those
+elements. API client with JWT header + EventSource real-time client. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects predictable structure for future change. Poor handling creates rework: phone calls,
+refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts frontend/js/api.js and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 43
+51. frontend/js/app.js
+Think of frontend/js/app.js as a promise the system makes. 40-page SPA: views, cart, checkout, tracking, admin,
+backend console. When the promise is kept consistently, customers relax, staff work faster and the owner can
+trust the numbers at day close.
+Why it matters: predictable structure for future change. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for frontend/js/app.js once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+52. frontend/assets/img/
+In this section we study frontend/assets/img/ in detail. Optimised food photography used across pages and menu.
+A reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is predictable structure for future change. Restaurants run on repeat trust, and trust is built
+from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for frontend/assets/img/ without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Locate the file in the folder tree and state what belongs there. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+
+[PDF page 44 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 44
+Appendix A: Master checklist explained
+Checklist item 1: Draw the request flow for one order
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Locate pricing, auth and realtime modules
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Find where a new page would be added
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Find where a new API route belongs
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Confirm docs match the real folders
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 45 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 45
+Risk Impact Action
+Growing app.js Hard navigation Split views into modules
+Schema changes Manual migration Add numbered migrations
+Docs drift Wrong guidance Update PDFs per release
+Growing app.js: Hard navigation
+Mitigation: Split views into modules. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Schema changes: Manual migration
+Mitigation: Add numbered migrations. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Docs drift: Wrong guidance
+Mitigation: Update PDFs per release. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is Three-layer flow and why should I care?
+Browser, API/business rules, SQLite storage. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q15. How do I verify Three-layer flow is working correctly?
+Use this drill: Draw order flow. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q2. What exactly is Request lifecycle and why should I care?
+HTTP parse, route, guard, handler, JSON. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q16. How do I verify Request lifecycle is working correctly?
+
+[PDF page 46 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 46
+Use this drill: Trace one request. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q3. What exactly is Router design and why should I care?
+Explicit method/path table with params. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q17. How do I verify Router design is working correctly?
+Use this drill: Read router.py. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q4. What exactly is Route modules and why should I care?
+Domain split: auth, menu, orders, admin. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q18. How do I verify Route modules is working correctly?
+Use this drill: Find a handler. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q5. What exactly is Pricing engine boundary and why should I care?
+services.py owns all money maths. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q19. How do I verify Pricing engine boundary is working correctly?
+Use this drill: No totals elsewhere. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q6. What exactly is Database layer and why should I care?
+Schema, connection, seed, WAL. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q20. How do I verify Database layer is working correctly?
+Use this drill: Read database.py. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q7. What exactly is Security layer and why should I care?
+Hashing, JWT, HMAC in one module. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q21. How do I verify Security layer is working correctly?
+Use this drill: Read security.py. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q8. What exactly is Realtime hub and why should I care?
+Subscriber queues and event history. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q22. How do I verify Realtime hub is working correctly?
+Use this drill: Read realtime.py. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q9. What exactly is Static serving and why should I care?
+
+[PDF page 47 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 47
+Frontend files from same process. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q23. How do I verify Static serving is working correctly?
+Use this drill: Image URL test. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q10. What exactly is SPA shell and why should I care?
+index.html with nav, footer, mount point. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q24. How do I verify SPA shell is working correctly?
+Use this drill: View source. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q11. What exactly is Hash routing and why should I care?
+Client pages without server routes. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q25. How do I verify Hash routing is working correctly?
+Use this drill: #/menu navigation. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q12. What exactly is API client and why should I care?
+api.js centralises headers and errors. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q26. How do I verify API client is working correctly?
+Use this drill: Read api.js. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q13. What exactly is View rendering and why should I care?
+Template literals from API data. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q27. How do I verify View rendering is working correctly?
+Use this drill: Menu card render. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q14. What exactly is State management and why should I care?
+Cart/user in memory plus local storage. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q28. How do I verify State management is working correctly?
+Use this drill: Reload persistence. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+
+[PDF page 48 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 48
+Term Meaning
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+
+[PDF page 49 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 49
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: Three-layer flow Screenshot, record, register entry or supervisor sign
+2 Perform and explain: Request lifecycle Screenshot, record, register entry or supervisor sign
+3 Perform and explain: Router design Screenshot, record, register entry or supervisor sign
+4 Perform and explain: Route modules Screenshot, record, register entry or supervisor sign
+5 Perform and explain: Pricing engine boundary Screenshot, record, register entry or supervisor sign
+6 Perform and explain: Database layer Screenshot, record, register entry or supervisor sign
+7 Perform and explain: Security layer Screenshot, record, register entry or supervisor sign
+8 Perform and explain: Realtime hub Screenshot, record, register entry or supervisor sign
+9 Perform and explain: Static serving Screenshot, record, register entry or supervisor sign
+10 Perform and explain: SPA shell Screenshot, record, register entry or supervisor sign
+11 Perform and explain: Hash routing Screenshot, record, register entry or supervisor sign
+12 Perform and explain: API client Screenshot, record, register entry or supervisor sign
+13 Perform and explain: View rendering Screenshot, record, register entry or supervisor sign
+14 Perform and explain: State management Screenshot, record, register entry or supervisor sign
+15 Perform and explain: Order flow Screenshot, record, register entry or supervisor sign
+16 Perform and explain: Reservation flow Screenshot, record, register entry or supervisor sign
+Exercise 1: Three-layer flow
+Task: Draw order flow. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 2: Request lifecycle
+Task: Trace one request. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 3: Router design
+Task: Read router.py. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+
+[PDF page 50 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 50
+correct.
+Exercise 4: Route modules
+Task: Find a handler. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 5: Pricing engine boundary
+Task: No totals elsewhere. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 6: Database layer
+Task: Read database.py. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 7: Security layer
+Task: Read security.py. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 8: Realtime hub
+Task: Read realtime.py. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 9: Static serving
+Task: Image URL test. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 10: SPA shell
+Task: View source. Write three lines after completion: what you expected, what actually happened, and what you
+would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Appendix F: Conclusion and sign-off
+Predictable structure is a feature: the next developer starts productive on day one.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 03 Backend Code Analysis, 04 Frontend Code Analysis, 05 Tech Stack
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+
+[PDF page 51 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 51
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

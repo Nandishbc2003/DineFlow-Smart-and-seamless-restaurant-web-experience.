@@ -1,0 +1,1856 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 1
+Tech Stack Used
+Every technology in the project and why it was chosen
+Field Detail
+Audience Owner, developer, evaluator
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 05 of 20 in the Cluck & Crust documentation pack
+Detailed sections 22 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 Runtime and data technologies 6 sections
+Chapter 2 API and security technologies 6 sections
+Chapter 3 Browser technologies 6 sections
+Chapter 4 Hosting and tooling technologies 4 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 Python 3 2 http.server
+3 SQLite 4 WAL mode
+5 REST JSON API 6 Explicit router
+7 PBKDF2 hashing 8 HS256 JWT
+9 HMAC verification 10 Server-Sent Events
+11 HTML5 12 CSS variables
+13 CSS grid/flex 14 Vanilla JavaScript
+15 Fetch API 16 EventSource
+17 Local storage 18 Razorpay
+19 Docker 20 Render/Railway
+21 Nginx + systemd 22 ReportLab
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 3
+Executive summary
+The stack was chosen for one reason: a restaurant owner or student should be able to run and deploy the whole
+system without installing anything beyond Python. Every layer is a standard, documented technology with no
+licence cost.
+Where a bigger stack would normally be used (FastAPI, PostgreSQL, WebSockets, React), the project uses the
+standard-library equivalent and documents the upgrade path instead of forcing it on day one.
+What the reader will master
+• Explain Python 3 clearly to a customer, colleague or auditor.
+• Explain http.server clearly to a customer, colleague or auditor.
+• Explain SQLite clearly to a customer, colleague or auditor.
+• Explain WAL mode clearly to a customer, colleague or auditor.
+• Explain REST JSON API clearly to a customer, colleague or auditor.
+• Explain Explicit router clearly to a customer, colleague or auditor.
+• Explain PBKDF2 hashing clearly to a customer, colleague or auditor.
+• Explain HS256 JWT clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Runtime: Python 3.9+
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Database: SQLite (WAL mode)
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Frontend: HTML, CSS, vanilla JavaScript
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Real-time: Server-Sent Events
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 4
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Payments: Razorpay-ready, sandbox default
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Technology choices
+Layer Technology Why chosen Upgrade path
+Server Python http.server (threading) Zero install, one command FastAPI or Gunicorn + Nginx
+API REST JSON, explicit router Readable, testable with curl OpenAPI-first framework
+Databas
+e
+SQLite single file No DB server or key needed PostgreSQL for multi-outlet
+Auth PBKDF2 + HS256 JWT Standard, stateless, no library OAuth / OTP login
+Real-tim
+e
+Server-Sent Events One-way updates, auto-reconnect WebSockets for two-way chat
+Frontend Vanilla JS SPA, hash routing No build step, instant deploy React/Vue if team prefers
+Styling Custom CSS variables Brand control, dark mode Tailwind or design system
+Payment
+s
+Razorpay orders + HMAC verify India UPI/cards, trusted Add Checkout.js popup
+Deploy Docker, Render, Railway, VPS Files included for all four Kubernetes only at large scale
+Docs Markdown + 20 PDFs Readable by anyone Hosted docs site
+Interpretation in detail
+Zero dependencies means zero dependency security updates for the app itself.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+SQLite is correct for one restaurant; it is not a shortcut to apologise for.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Every upgrade path keeps the same API shapes, so the frontend survives migration.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 5
+Chapter 1: Runtime and data technologies
+This chapter explains 6 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 Python 3 Backend language and runtime for server, rules and scripts.
+2 http.server Threading HTTP server from standard library.
+3 SQLite Embedded relational database in one file.
+4 WAL mode Write-ahead logging for concurrent reads.
+5 REST JSON API Resource-style endpoints returning JSON.
+6 Explicit router Small route table with path parameters.
+1. Python 3
+Python 3 deserves careful attention. Backend language and runtime for server, rules and scripts. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is cost, simplicity, reliability and upgrade path. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Python 3 exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: python backend/run.py Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Python 3.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 6
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Python 3, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Backend language and runtime for server, rules and scripts.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Python 3 to a new joiner in two minutes without using jargon.
+• Show the record that proves Python 3 happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge Python 3 by whether it exists. Judge it by whether a new team member can perform it correctly on
+a busy Friday using only this document and the live system.
+2. http.server
+Many projects fail not on big ideas but on small elements handled casually. http.server is one of those elements.
+Threading HTTP server from standard library. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects cost, simplicity, reliability and upgrade path. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts http.server and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 7
+Example: Check /api/health. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting http.server.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For http.server, the alternative usually promises more power at the cost
+of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Threading HTTP server from standard library.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain http.server to a new joiner in two minutes without using jargon.
+• Show the record that proves http.server happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 8
+Do not judge http.server by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+3. SQLite
+Think of SQLite as a promise the system makes. Embedded relational database in one file. When the promise is
+kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: cost, simplicity, reliability and upgrade path. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for SQLite once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: sqlite3 .tables Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting SQLite.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For SQLite, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 9
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Embedded relational database in one file.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain SQLite to a new joiner in two minutes without using jargon.
+• Show the record that proves SQLite happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge SQLite by whether it exists. Judge it by whether a new team member can perform it correctly on a
+busy Friday using only this document and the live system.
+4. WAL mode
+In this section we study WAL mode in detail. Write-ahead logging for concurrent reads. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is cost, simplicity, reliability and upgrade path. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for WAL mode without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: PRAGMA journal_mode; Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting WAL mode.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 10
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For WAL mode, the alternative usually promises more power at the cost
+of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Write-ahead logging for concurrent reads.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain WAL mode to a new joiner in two minutes without using jargon.
+• Show the record that proves WAL mode happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge WAL mode by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+5. REST JSON API
+REST JSON API deserves careful attention. Resource-style endpoints returning JSON. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is cost, simplicity, reliability and upgrade path. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 11
+2. Execute REST JSON API exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: GET /api/menu/products Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting REST JSON API.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For REST JSON API, the alternative usually promises more power at the
+cost of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Resource-style endpoints returning JSON.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain REST JSON API to a new joiner in two minutes without using jargon.
+• Show the record that proves REST JSON API happened correctly yesterday.
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 12
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge REST JSON API by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+6. Explicit router
+Many projects fail not on big ideas but on small elements handled casually. Explicit router is one of those
+elements. Small route table with path parameters. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects cost, simplicity, reliability and upgrade path. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Explicit router and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Read app/router.py. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Explicit router.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 13
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Explicit router, the alternative usually promises more power at the
+cost of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Small route table with path parameters.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Explicit router to a new joiner in two minutes without using jargon.
+• Show the record that proves Explicit router happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge Explicit router by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 14
+Chapter 2: API and security technologies
+This chapter explains 6 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+7 PBKDF2 hashing Password storage with salt and iterations.
+8 HS256 JWT Signed stateless session tokens.
+9 HMAC verification Razorpay payment signature checking.
+10 Server-Sent Events One-way real-time push over HTTP.
+11 HTML5 Semantic shell, forms and accessibility structure.
+12 CSS variables Brand palette and dark mode theming.
+7. PBKDF2 hashing
+Think of PBKDF2 hashing as a promise the system makes. Password storage with salt and iterations. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: cost, simplicity, reliability and upgrade path. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for PBKDF2 hashing once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Read security.py. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting PBKDF2 hashing.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 15
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For PBKDF2 hashing, the alternative usually promises more power at the
+cost of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Password storage with salt and iterations.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain PBKDF2 hashing to a new joiner in two minutes without using jargon.
+• Show the record that proves PBKDF2 hashing happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge PBKDF2 hashing by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+8. HS256 JWT
+In this section we study HS256 JWT in detail. Signed stateless session tokens. A reader who understands only
+the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is cost, simplicity, reliability and upgrade path. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for HS256 JWT without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 16
+Example: Login and decode header. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting HS256 JWT.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For HS256 JWT, the alternative usually promises more power at the cost
+of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Signed stateless session tokens.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain HS256 JWT to a new joiner in two minutes without using jargon.
+• Show the record that proves HS256 JWT happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 17
+Do not judge HS256 JWT by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+9. HMAC verification
+HMAC verification deserves careful attention. Razorpay payment signature checking. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is cost, simplicity, reliability and upgrade path. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute HMAC verification exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Sandbox verify test. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting HMAC verification.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For HMAC verification, the alternative usually promises more power at
+the cost of more moving parts, more money or more skill required. The present approach was chosen because it
+is understandable by one person, deployable without specialist infrastructure and reversible if the business
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 18
+outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team
+size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Razorpay payment signature checking.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain HMAC verification to a new joiner in two minutes without using jargon.
+• Show the record that proves HMAC verification happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge HMAC verification by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+10. Server-Sent Events
+Many projects fail not on big ideas but on small elements handled casually. Server-Sent Events is one of those
+elements. One-way real-time push over HTTP. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects cost, simplicity, reliability and upgrade path. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Server-Sent Events and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: curl -N /api/events Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Server-Sent Events.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 19
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Server-Sent Events, the alternative usually promises more power at
+the cost of more moving parts, more money or more skill required. The present approach was chosen because it
+is understandable by one person, deployable without specialist infrastructure and reversible if the business
+outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team
+size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? One-way real-time push over HTTP.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Server-Sent Events to a new joiner in two minutes without using jargon.
+• Show the record that proves Server-Sent Events happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge Server-Sent Events by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+11. HTML5
+Think of HTML5 as a promise the system makes. Semantic shell, forms and accessibility structure. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: cost, simplicity, reliability and upgrade path. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 20
+2. Perform the action for HTML5 once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: View index.html. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting HTML5.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For HTML5, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Semantic shell, forms and accessibility structure.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain HTML5 to a new joiner in two minutes without using jargon.
+• Show the record that proves HTML5 happened correctly yesterday.
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 21
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge HTML5 by whether it exists. Judge it by whether a new team member can perform it correctly on a
+busy Friday using only this document and the live system.
+12. CSS variables
+In this section we study CSS variables in detail. Brand palette and dark mode theming. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is cost, simplicity, reliability and upgrade path. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for CSS variables without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Change --red and reload. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting CSS variables.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 22
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For CSS variables, the alternative usually promises more power at the
+cost of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Brand palette and dark mode theming.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain CSS variables to a new joiner in two minutes without using jargon.
+• Show the record that proves CSS variables happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge CSS variables by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 23
+Chapter 3: Browser technologies
+This chapter explains 6 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+13 CSS grid/flex Menu grids, cards and responsive layout.
+14 Vanilla JavaScript SPA views without framework or build step.
+15 Fetch API Async API calls with JWT header.
+16 EventSource Browser real-time client with reconnect.
+17 Local storage Cart, wishlist, theme and token persistence.
+18 Razorpay UPI/card payment provider for India.
+13. CSS grid/flex
+CSS grid/flex deserves careful attention. Menu grids, cards and responsive layout. The explanation below follows
+a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is cost, simplicity, reliability and upgrade path. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute CSS grid/flex exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Resize browser. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting CSS grid/flex.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 24
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For CSS grid/flex, the alternative usually promises more power at the
+cost of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Menu grids, cards and responsive layout.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain CSS grid/flex to a new joiner in two minutes without using jargon.
+• Show the record that proves CSS grid/flex happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge CSS grid/flex by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+14. Vanilla JavaScript
+Many projects fail not on big ideas but on small elements handled casually. Vanilla JavaScript is one of those
+elements. SPA views without framework or build step. This section makes the correct handling explicit so any
+team member can repeat it.
+Good handling here protects cost, simplicity, reliability and upgrade path. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Vanilla JavaScript and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 25
+Example: node --check app.js Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Vanilla JavaScript.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Vanilla JavaScript, the alternative usually promises more power at
+the cost of more moving parts, more money or more skill required. The present approach was chosen because it
+is understandable by one person, deployable without specialist infrastructure and reversible if the business
+outgrows it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team
+size, failure frequency or customer demand.
+Question Answer to record
+What problem does it solve today? SPA views without framework or build step.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Vanilla JavaScript to a new joiner in two minutes without using jargon.
+• Show the record that proves Vanilla JavaScript happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 26
+Do not judge Vanilla JavaScript by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+15. Fetch API
+Think of Fetch API as a promise the system makes. Async API calls with JWT header. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: cost, simplicity, reliability and upgrade path. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Fetch API once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Read api.js. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Fetch API.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Fetch API, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 27
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Async API calls with JWT header.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Fetch API to a new joiner in two minutes without using jargon.
+• Show the record that proves Fetch API happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge Fetch API by whether it exists. Judge it by whether a new team member can perform it correctly on
+a busy Friday using only this document and the live system.
+16. EventSource
+In this section we study EventSource in detail. Browser real-time client with reconnect. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is cost, simplicity, reliability and upgrade path. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for EventSource without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Two-tab test. Treat this as a drill, not only reading. Perform it once in the live app or workplace, observe
+the result on the customer side and the admin side, and note anything that surprises you. Surprises found in drills
+are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting EventSource.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 28
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For EventSource, the alternative usually promises more power at the cost
+of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Browser real-time client with reconnect.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain EventSource to a new joiner in two minutes without using jargon.
+• Show the record that proves EventSource happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge EventSource by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+17. Local storage
+Local storage deserves careful attention. Cart, wishlist, theme and token persistence. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is cost, simplicity, reliability and upgrade path. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 29
+2. Execute Local storage exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Reload with cart items. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Local storage.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Local storage, the alternative usually promises more power at the
+cost of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Cart, wishlist, theme and token persistence.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Local storage to a new joiner in two minutes without using jargon.
+• Show the record that proves Local storage happened correctly yesterday.
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 30
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge Local storage by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+18. Razorpay
+Many projects fail not on big ideas but on small elements handled casually. Razorpay is one of those elements.
+UPI/card payment provider for India. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects cost, simplicity, reliability and upgrade path. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Razorpay and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Test keys first. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Razorpay.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 31
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Razorpay, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? UPI/card payment provider for India.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Razorpay to a new joiner in two minutes without using jargon.
+• Show the record that proves Razorpay happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge Razorpay by whether it exists. Judge it by whether a new team member can perform it correctly on
+a busy Friday using only this document and the live system.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 32
+Chapter 4: Hosting and tooling technologies
+This chapter explains 4 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+19 Docker Container packaging with volume for database.
+20 Render/Railway Cloud hosting with env vars and disks.
+21 Nginx + systemd VPS reverse proxy and service management.
+22 ReportLab PDF generation for documentation pack.
+19. Docker
+Think of Docker as a promise the system makes. Container packaging with volume for database. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: cost, simplicity, reliability and upgrade path. If this element is weak, the failure rarely stays local. It
+shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Docker once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: docker compose up. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Docker.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 33
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Docker, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Container packaging with volume for database.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Docker to a new joiner in two minutes without using jargon.
+• Show the record that proves Docker happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge Docker by whether it exists. Judge it by whether a new team member can perform it correctly on a
+busy Friday using only this document and the live system.
+20. Render/Railway
+In this section we study Render/Railway in detail. Cloud hosting with env vars and disks. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is cost, simplicity, reliability and upgrade path. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Render/Railway without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Deploy from GitHub. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 34
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Render/Railway.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Render/Railway, the alternative usually promises more power at the
+cost of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? Cloud hosting with env vars and disks.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Render/Railway to a new joiner in two minutes without using jargon.
+• Show the record that proves Render/Railway happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge Render/Railway by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+21. Nginx + systemd
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 35
+Nginx + systemd deserves careful attention. VPS reverse proxy and service management. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is cost, simplicity, reliability and upgrade path. From the staff point of view,
+the value is less confusion during peak hours. From the customer point of view, the value is a smooth experience
+that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Nginx + systemd exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Certbot HTTPS. Treat this as a drill, not only reading. Perform it once in the live app or workplace,
+observe the result on the customer side and the admin side, and note anything that surprises you. Surprises found
+in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Nginx + systemd.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For Nginx + systemd, the alternative usually promises more power at the
+cost of more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? VPS reverse proxy and service management.
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 36
+Question Answer to record
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain Nginx + systemd to a new joiner in two minutes without using jargon.
+• Show the record that proves Nginx + systemd happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge Nginx + systemd by whether it exists. Judge it by whether a new team member can perform it
+correctly on a busy Friday using only this document and the live system.
+22. ReportLab
+Many projects fail not on big ideas but on small elements handled casually. ReportLab is one of those elements.
+PDF generation for documentation pack. This section makes the correct handling explicit so any team member
+can repeat it.
+Good handling here protects cost, simplicity, reliability and upgrade path. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts ReportLab and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: python scripts/generate_pdfs.py Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting ReportLab.
+Process Standard sequence for this technology choice followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 37
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+Deep dive: alternatives, trade-offs and upgrade path
+Every serious choice has an alternative. For ReportLab, the alternative usually promises more power at the cost of
+more moving parts, more money or more skill required. The present approach was chosen because it is
+understandable by one person, deployable without specialist infrastructure and reversible if the business outgrows
+it. That reasoning should be revisited only when evidence changes: order volume, outlet count, team size, failure
+frequency or customer demand.
+Question Answer to record
+What problem does it solve today? PDF generation for documentation pack.
+What would the bigger alternative add? More scale or features, with more cost and complexity.
+What signal says upgrade now? Repeated failures, volume limits or team growth, not fashion.
+What must stay unchanged in upgrade? Customer experience, API shapes and historical data.
+How will success be measured? Fewer errors, faster service, cleaner reconciliation.
+Audit and interview questions
+• Explain ReportLab to a new joiner in two minutes without using jargon.
+• Show the record that proves ReportLab happened correctly yesterday.
+• Describe the last failure here and the corrective action taken.
+• State the threshold at which you would escalate to the owner.
+• Name the related document section you would read before changing this.
+Manager note
+Do not judge ReportLab by whether it exists. Judge it by whether a new team member can perform it correctly
+on a busy Friday using only this document and the live system.
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 38
+Appendix A: Master checklist explained
+Checklist item 1: Confirm Python version is 3.9 or newer
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Run the app with no installs and place an order
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Check /api/health and /api/docs respond
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Decide hosting: Render, Railway, Docker or VPS
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Plan Razorpay and PostgreSQL only when volume demands
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 39
+Risk Impact Action
+SQLite limits Concurrent writers Move to PostgreSQL at scale
+No build tooling Manual optimisation Add bundling if JS grows
+Single server One process Load balancer + shared DB later
+SQLite limits: Concurrent writers
+Mitigation: Move to PostgreSQL at scale. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+No build tooling: Manual optimisation
+Mitigation: Add bundling if JS grows. Assign one owner and one review date. A risk without an owner is only a
+worry; a risk with an owner, action and date is management. Revisit after incidents and after every major change,
+because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Single server: One process
+Mitigation: Load balancer + shared DB later. Assign one owner and one review date. A risk without an owner is
+only a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is Python 3 and why should I care?
+Backend language and runtime for server, rules and scripts. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q15. How do I verify Python 3 is working correctly?
+Use this drill: python backend/run.py Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q2. What exactly is http.server and why should I care?
+Threading HTTP server from standard library. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q16. How do I verify http.server is working correctly?
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 40
+Use this drill: Check /api/health. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q3. What exactly is SQLite and why should I care?
+Embedded relational database in one file. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q17. How do I verify SQLite is working correctly?
+Use this drill: sqlite3 .tables Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q4. What exactly is WAL mode and why should I care?
+Write-ahead logging for concurrent reads. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q18. How do I verify WAL mode is working correctly?
+Use this drill: PRAGMA journal_mode; Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q5. What exactly is REST JSON API and why should I care?
+Resource-style endpoints returning JSON. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q19. How do I verify REST JSON API is working correctly?
+Use this drill: GET /api/menu/products Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q6. What exactly is Explicit router and why should I care?
+Small route table with path parameters. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q20. How do I verify Explicit router is working correctly?
+Use this drill: Read app/router.py. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q7. What exactly is PBKDF2 hashing and why should I care?
+Password storage with salt and iterations. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q21. How do I verify PBKDF2 hashing is working correctly?
+Use this drill: Read security.py. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q8. What exactly is HS256 JWT and why should I care?
+Signed stateless session tokens. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q22. How do I verify HS256 JWT is working correctly?
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 41
+Use this drill: Login and decode header. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q9. What exactly is HMAC verification and why should I care?
+Razorpay payment signature checking. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q23. How do I verify HMAC verification is working correctly?
+Use this drill: Sandbox verify test. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q10. What exactly is Server-Sent Events and why should I care?
+One-way real-time push over HTTP. Care because small misunderstandings here become customer complaints,
+money differences or rework later. The detailed section earlier in this document gives the full sequence.
+Q24. How do I verify Server-Sent Events is working correctly?
+Use this drill: curl -N /api/events Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q11. What exactly is HTML5 and why should I care?
+Semantic shell, forms and accessibility structure. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q25. How do I verify HTML5 is working correctly?
+Use this drill: View index.html. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q12. What exactly is CSS variables and why should I care?
+Brand palette and dark mode theming. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q26. How do I verify CSS variables is working correctly?
+Use this drill: Change --red and reload. Then confirm the result on both the customer side and the admin or record
+side. Agreement between two independent views is the practical definition of correct.
+Q13. What exactly is CSS grid/flex and why should I care?
+Menu grids, cards and responsive layout. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q27. How do I verify CSS grid/flex is working correctly?
+Use this drill: Resize browser. Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Q14. What exactly is Vanilla JavaScript and why should I care?
+SPA views without framework or build step. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q28. How do I verify Vanilla JavaScript is working correctly?
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 42
+Use this drill: node --check app.js Then confirm the result on both the customer side and the admin or record side.
+Agreement between two independent views is the practical definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 43
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: Python 3 Screenshot, record, register entry or supervisor sign
+2 Perform and explain: http.server Screenshot, record, register entry or supervisor sign
+3 Perform and explain: SQLite Screenshot, record, register entry or supervisor sign
+4 Perform and explain: WAL mode Screenshot, record, register entry or supervisor sign
+5 Perform and explain: REST JSON API Screenshot, record, register entry or supervisor sign
+6 Perform and explain: Explicit router Screenshot, record, register entry or supervisor sign
+7 Perform and explain: PBKDF2 hashing Screenshot, record, register entry or supervisor sign
+8 Perform and explain: HS256 JWT Screenshot, record, register entry or supervisor sign
+9 Perform and explain: HMAC verification Screenshot, record, register entry or supervisor sign
+10 Perform and explain: Server-Sent Events Screenshot, record, register entry or supervisor sign
+11 Perform and explain: HTML5 Screenshot, record, register entry or supervisor sign
+12 Perform and explain: CSS variables Screenshot, record, register entry or supervisor sign
+13 Perform and explain: CSS grid/flex Screenshot, record, register entry or supervisor sign
+14 Perform and explain: Vanilla JavaScript Screenshot, record, register entry or supervisor sign
+15 Perform and explain: Fetch API Screenshot, record, register entry or supervisor sign
+16 Perform and explain: EventSource Screenshot, record, register entry or supervisor sign
+Exercise 1: Python 3
+Task: python backend/run.py Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 2: http.server
+Task: Check /api/health. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+
+[PDF page 44 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 44
+correct.
+Exercise 3: SQLite
+Task: sqlite3 .tables Write three lines after completion: what you expected, what actually happened, and what you
+would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 4: WAL mode
+Task: PRAGMA journal_mode; Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 5: REST JSON API
+Task: GET /api/menu/products Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 6: Explicit router
+Task: Read app/router.py. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 7: PBKDF2 hashing
+Task: Read security.py. Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Exercise 8: HS256 JWT
+Task: Login and decode header. Write three lines after completion: what you expected, what actually happened,
+and what you would do faster next time. This reflection converts activity into learning and gives the trainer exact
+points to correct.
+Exercise 9: HMAC verification
+Task: Sandbox verify test. Write three lines after completion: what you expected, what actually happened, and
+what you would do faster next time. This reflection converts activity into learning and gives the trainer exact points
+to correct.
+Exercise 10: Server-Sent Events
+Task: curl -N /api/events Write three lines after completion: what you expected, what actually happened, and what
+you would do faster next time. This reflection converts activity into learning and gives the trainer exact points to
+correct.
+Appendix F: Conclusion and sign-off
+This stack optimises for ownership: the whole business system can be understood, run and moved by one person.
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 06 Language Features, 15 Deployment Guide, 19 Architecture & Folders
+Reader notes and sign-off
+
+[PDF page 45 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 05 of 20
+Tech Stack Used | Crispy Outside. Juicy Inside. Page 45
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.

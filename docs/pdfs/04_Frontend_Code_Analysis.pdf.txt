@@ -1,0 +1,2261 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 1
+Frontend Code File Analysis
+How the 40-page interface is built without a framework
+Field Detail
+Audience Developer, designer, reviewer
+Edition Detailed edition, 40+ pages, every aspect explained pointwise
+Document 04 of 20 in the Cluck & Crust documentation pack
+Detailed sections 45 deep-dive sections with examples, mistakes and checklists
+Version / date 3.0 / January 2027
+Project facts 40 pages, 48 products, 17 categories, 61 API routes, 16 database tables, 4 outlets
+How this detailed edition is written
+Each aspect is explained in the same disciplined pattern: what it is, why it matters, how it works step by step, a
+practical example or drill, records to confirm, common mistakes and a quality checklist. Read it cover to cover for
+mastery, or use the contents to jump to one aspect during work.
+Crispy Outside. Juicy Inside.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 2
+Contents
+Part Title Size
+Chapter 1 Frontend files 12 sections
+Chapter 2 Discovery and menu screens 12 sections
+Chapter 3 Ordering screens 12 sections
+Chapter 4 Service and trust screens 9 sections
+Appendix A Master checklist explained
+Appendix B Risks and mitigation in detail
+Appendix C Frequently asked questions
+Appendix D Glossary
+Appendix E Exercises and audit worksheet
+Appendix F Conclusion and sign-off
+Section index
+No. Section No. Section
+1 frontend/index.html (55) 2 frontend/css/styles.css (91)
+3 frontend/js/api.js (42) 4 frontend/js/app.js (937)
+5 frontend/assets/img/ (28 files) 6 Home
+7 About Us 8 Our Story
+9 Our Menu 10 Best Sellers
+11 Fried Chicken 12 Grilled Chicken
+13 Chicken Burgers 14 Chicken Wings
+15 Chicken Popcorn 16 Chicken Buckets
+17 Chicken Wraps 18 Chicken Sandwiches
+19 Chicken Tenders 20 Chicken Combos
+21 Family Meals 22 Kids Menu
+23 Vegetarian Options 24 Beverages
+25 Desserts 26 Product Details
+27 Shopping Cart 28 Checkout
+29 Order Tracking 30 Order Confirmation
+31 Online Reservations 32 Find Our Locations
+33 Restaurant Gallery 34 Offers & Discounts
+35 Loyalty & Rewards 36 Our Ingredients
+37 Food Quality & Hygiene 38 Careers
+39 Franchise Opportunities 40 Contact Us
+41 FAQ 42 Customer Reviews
+43 Blog & Food Stories 44 Privacy Policy
+45 Terms & Conditions 46
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 3
+Executive summary
+The frontend is a hash-router single-page application in plain HTML, CSS and JavaScript. One shell page loads
+one stylesheet and two scripts; every screen is rendered from live API data, so prices, stock and settings are
+never hard-coded in the browser.
+Real-time updates arrive through EventSource. When an order is placed or a stage changes, open screens show
+a toast and refresh their data, which is how the kitchen board and customer tracking stay in sync.
+What the reader will master
+• Explain frontend/index.html (55) clearly to a customer, colleague or auditor.
+• Explain frontend/css/styles.css (91) clearly to a customer, colleague or auditor.
+• Explain frontend/js/api.js (42) clearly to a customer, colleague or auditor.
+• Explain frontend/js/app.js (937) clearly to a customer, colleague or auditor.
+• Explain frontend/assets/img/ (28 files) clearly to a customer, colleague or auditor.
+• Explain Home clearly to a customer, colleague or auditor.
+• Explain About Us clearly to a customer, colleague or auditor.
+• Explain Our Story clearly to a customer, colleague or auditor.
+How to study this document
+1. First reading: executive summary, key facts and chapter introductions only.
+2. Second reading: one chapter per sitting, performing every try-this drill.
+3. Work use: keep the checklist pages open during live operations or development.
+4. Audit use: use the exercises and sign-off pages as evidence of training.
+5. Review cycle: revisit after every major release, menu change or incident.
+Key facts explained
+Frontend lines: 1,125
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Pages: 40 + Admin + Backend Console
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Framework: None (vanilla JS)
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Styling: One CSS file, dark mode, mobile nav
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+
+[PDF page 4 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 4
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Images: 28 optimised food photos
+This fact matters because it sets expectations before detail begins. When a number, limit or rule is stated here,
+later sections assume it. If the live system ever disagrees with this fact, stop and resolve the difference: either the
+system changed and this document must be updated, or the system is wrong and must be corrected before
+customers are affected.
+Frontend files and view groups
+File / view group Size Responsibility
+frontend/index.html 55 Shell: announcement, nav, footer with all 40 pages, mobile nav.
+frontend/css/styles.css 91 Brand palette, cards, hero, dark mode, responsive layout.
+frontend/js/api.js 42 API client with JWT header + EventSource real-time client.
+frontend/js/app.js 937 40-page SPA: views, cart, checkout, tracking, admin, backend console.
+frontend/assets/img/ 28 files Optimised food photography used across pages and menu.
+Views: home/menu/category/product app.js Catalogue browsing, search, filters, add to cart.
+Views: cart/checkout/tracking app.js Quote display, order placement, live stage bar.
+Views: reservations/offers/loyalty app.js Slot capacity, coupons, points and tiers.
+Views: content/forms/blog/reviews app.js Story, hygiene, careers, franchise, contact.
+Views: admin/backend console app.js KPIs, kitchen board, inventory, API tester.
+Interpretation in detail
+All money shown comes from POST /api/cart/quote; the browser never invents totals.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+User content is escaped before rendering to prevent script injection.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+Cart and wishlist persist locally; orders and points persist on the server.
+In practice this means the team should treat the point as an operating rule, not a suggestion. Assign an owner,
+decide how compliance is observed, and review it in the weekly meeting until it becomes habit. Most quality
+failures are known rules applied inconsistently under pressure.
+
+[PDF page 5 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 5
+Chapter 1: Frontend files
+This chapter explains 12 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+1 frontend/index.html (55) Shell: announcement, nav, footer with all 40 pages, mobile nav.
+2 frontend/css/styles.css (91) Brand palette, cards, hero, dark mode, responsive layout.
+3 frontend/js/api.js (42) API client with JWT header + EventSource real-time client.
+4 frontend/js/app.js (937) 40-page SPA: views, cart, checkout, tracking, admin, backend console.
+5 frontend/assets/img/ (28 files) Optimised food photography used across pages and menu.
+6 Home Hero, best sellers, categories, offers and outlet highlights that convert
+first-time visitors into orders.
+7 About Us Brand promise, quality commitments and trust signals for new customers.
+8 Our Story Founder journey and brand personality that make the restaurant
+memorable.
+9 Our Menu Full catalogue with search, veg filter, spice filter and sorting.
+10 Best Sellers Highest-selling items ranked for quick ordering.
+11 Fried Chicken Core crispy fried chicken range with portions and spice levels.
+12 Grilled Chicken Healthier grilled range for fitness-conscious customers.
+1. frontend/index.html (55)
+frontend/index.html (55) deserves careful attention. Shell: announcement, nav, footer with all 40 pages, mobile
+nav. The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical
+example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute frontend/index.html (55) exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Open the file and connect each part to a visible screen behaviour. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting frontend/index.html (55).
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+
+[PDF page 6 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 6
+Aspect What to confirm
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+2. frontend/css/styles.css (91)
+Many projects fail not on big ideas but on small elements handled casually. frontend/css/styles.css (91) is one of
+those elements. Brand palette, cards, hero, dark mode, responsive layout. This section makes the correct
+handling explicit so any team member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts frontend/css/styles.css (91) and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Open the file and connect each part to a visible screen behaviour. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting frontend/css/styles.css (91).
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+
+[PDF page 7 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 7
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+3. frontend/js/api.js (42)
+Think of frontend/js/api.js (42) as a promise the system makes. API client with JWT header + EventSource
+real-time client. When the promise is kept consistently, customers relax, staff work faster and the owner can trust
+the numbers at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for frontend/js/api.js (42) once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Open the file and connect each part to a visible screen behaviour. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting frontend/js/api.js (42).
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+
+[PDF page 8 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 8
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+4. frontend/js/app.js (937)
+In this section we study frontend/js/app.js (937) in detail. 40-page SPA: views, cart, checkout, tracking, admin,
+backend console. A reader who understands only the name will miss the real point: in a working restaurant
+system, every element affects money, time, trust or safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for frontend/js/app.js (937) without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Open the file and connect each part to a visible screen behaviour. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting frontend/js/app.js (937).
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+5. frontend/assets/img/ (28 files)
+frontend/assets/img/ (28 files) deserves careful attention. Optimised food photography used across pages and
+menu. The explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a
+
+[PDF page 9 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 9
+practical example, records to check, common mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute frontend/assets/img/ (28 files) exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Open the file and connect each part to a visible screen behaviour. Treat this as a drill, not only reading.
+Perform it once in the live app or workplace, observe the result on the customer side and the admin side, and note
+anything that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting frontend/assets/img/ (28 files).
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+6. Home
+Many projects fail not on big ideas but on small elements handled casually. Home is one of those elements. Hero,
+best sellers, categories, offers and outlet highlights that convert first-time visitors into orders. This section makes
+the correct handling explicit so any team member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Home and who owns it by role.
+
+[PDF page 10 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 10
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Check announcement, hero offer and best-seller prices every morning. Treat this as a drill, not only
+reading. Perform it once in the live app or workplace, observe the result on the customer side and the admin side,
+and note anything that surprises you. Surprises found in drills are free; surprises found by customers are
+expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Home.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+7. About Us
+Think of About Us as a promise the system makes. Brand promise, quality commitments and trust signals for new
+customers. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for About Us once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+
+[PDF page 11 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 11
+Example: Keep outlet count, timings and claims accurate. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting About Us.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+8. Our Story
+In this section we study Our Story in detail. Founder journey and brand personality that make the restaurant
+memorable. A reader who understands only the name will miss the real point: in a working restaurant system,
+every element affects money, time, trust or safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Our Story without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Update when a new outlet or milestone is added. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Our Story.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 12 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 12
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+9. Our Menu
+Our Menu deserves careful attention. Full catalogue with search, veg filter, spice filter and sorting. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Our Menu exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Test search plus filters together after menu changes. Treat this as a drill, not only reading. Perform it
+once in the live app or workplace, observe the result on the customer side and the admin side, and note anything
+that surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Our Menu.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+
+[PDF page 13 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 13
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+10. Best Sellers
+Many projects fail not on big ideas but on small elements handled casually. Best Sellers is one of those elements.
+Highest-selling items ranked for quick ordering. This section makes the correct handling explicit so any team
+member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Best Sellers and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Compare with admin top-products report weekly. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Best Sellers.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+
+[PDF page 14 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 14
+• [ ] Handover note written if anything is pending.
+11. Fried Chicken
+Think of Fried Chicken as a promise the system makes. Core crispy fried chicken range with portions and spice
+levels. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Fried Chicken once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Verify stock before peak hours. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Fried Chicken.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+12. Grilled Chicken
+In this section we study Grilled Chicken in detail. Healthier grilled range for fitness-conscious customers. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+
+[PDF page 15 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 15
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Grilled Chicken without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Highlight protein and low-oil preparation. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Grilled Chicken.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 16 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 16
+Chapter 2: Discovery and menu screens
+This chapter explains 12 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+13 Chicken Burgers Burger range with add-ons such as cheese and extra patty.
+14 Chicken Wings Wings in multiple sauces and portion sizes.
+15 Chicken Popcorn Bite-size snack range for kids and sharing.
+16 Chicken Buckets Family and party buckets with highest basket value.
+17 Chicken Wraps Handheld wraps for lunch and travel orders.
+18 Chicken Sandwiches Sandwich range distinct from burgers in bread and filling.
+19 Chicken Tenders Boneless tenders with dips.
+20 Chicken Combos Bundled meals with drink and side included.
+21 Family Meals Large meals designed for 3 to 6 people.
+22 Kids Menu Mild, smaller portions for children.
+23 Vegetarian Options Veg range so mixed groups can order together.
+24 Beverages Cold drinks, shakes and refreshers.
+13. Chicken Burgers
+Chicken Burgers deserves careful attention. Burger range with add-ons such as cheese and extra patty. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Chicken Burgers exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Check bun and patty stock together. Treat this as a drill, not only reading. Perform it once in the live app
+or workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Chicken Burgers.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+
+[PDF page 17 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 17
+Aspect What to confirm
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+14. Chicken Wings
+Many projects fail not on big ideas but on small elements handled casually. Chicken Wings is one of those
+elements. Wings in multiple sauces and portion sizes. This section makes the correct handling explicit so any
+team member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Chicken Wings and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Sauce choice must be clear before checkout. Treat this as a drill, not only reading. Perform it once in the
+live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Chicken Wings.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+
+[PDF page 18 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 18
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+15. Chicken Popcorn
+Think of Chicken Popcorn as a promise the system makes. Bite-size snack range for kids and sharing. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Chicken Popcorn once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Popular add-on; suggest at cart stage. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Chicken Popcorn.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+
+[PDF page 19 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 19
+16. Chicken Buckets
+In this section we study Chicken Buckets in detail. Family and party buckets with highest basket value. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Chicken Buckets without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Bucket availability drives weekend revenue. Treat this as a drill, not only reading. Perform it once in the
+live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Chicken Buckets.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+17. Chicken Wraps
+Chicken Wraps deserves careful attention. Handheld wraps for lunch and travel orders. The explanation below
+follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check,
+common mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+
+[PDF page 20 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 20
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Chicken Wraps exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Wrap packaging quality affects ratings. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Chicken Wraps.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+18. Chicken Sandwiches
+Many projects fail not on big ideas but on small elements handled casually. Chicken Sandwiches is one of those
+elements. Sandwich range distinct from burgers in bread and filling. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Chicken Sandwiches and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+
+[PDF page 21 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 21
+Example: Keep photos distinct from burger photos. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Chicken Sandwiches.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+19. Chicken Tenders
+Think of Chicken Tenders as a promise the system makes. Boneless tenders with dips. When the promise is kept
+consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Chicken Tenders once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Dip add-ons increase average order value. Treat this as a drill, not only reading. Perform it once in the
+live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Chicken Tenders.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+
+[PDF page 22 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 22
+Aspect What to confirm
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+20. Chicken Combos
+In this section we study Chicken Combos in detail. Bundled meals with drink and side included. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Chicken Combos without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Combo pricing must beat separate items clearly. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Chicken Combos.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+
+[PDF page 23 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 23
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+21. Family Meals
+Family Meals deserves careful attention. Large meals designed for 3 to 6 people. The explanation below follows a
+fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Family Meals exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Show serves-count clearly to avoid complaints. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Family Meals.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+
+[PDF page 24 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 24
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+22. Kids Menu
+Many projects fail not on big ideas but on small elements handled casually. Kids Menu is one of those elements.
+Mild, smaller portions for children. This section makes the correct handling explicit so any team member can
+repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Kids Menu and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Spice level must default to mild. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Kids Menu.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+23. Vegetarian Options
+Think of Vegetarian Options as a promise the system makes. Veg range so mixed groups can order together.
+When the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at
+day close.
+
+[PDF page 25 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 25
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Vegetarian Options once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Veg badge accuracy is a trust issue. Treat this as a drill, not only reading. Perform it once in the live app
+or workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Vegetarian Options.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+24. Beverages
+In this section we study Beverages in detail. Cold drinks, shakes and refreshers. A reader who understands only
+the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Beverages without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+
+[PDF page 26 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 26
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Chilled stock check at opening. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Beverages.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 27 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 27
+Chapter 3: Ordering screens
+This chapter explains 12 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+25 Desserts Sweet finish items that raise basket value.
+26 Product Details Portion, add-ons, nutrition cues, reviews and related items.
+27 Shopping Cart Items, quantities, coupon, points and server-confirmed bill.
+28 Checkout Address, phone, payment method and order placement.
+29 Order Tracking Live stage bar from confirmed to delivered by order code.
+30 Order Confirmation Order code, summary and next steps after placement.
+31 Online Reservations Outlet, date, time slot and guest count with seat capacity.
+32 Find Our Locations Four Bengaluru outlets with address, phone and hours.
+33 Restaurant Gallery Food and interior photography that sells the experience.
+34 Offers & Discounts Active coupons with terms and minimum order values.
+35 Loyalty & Rewards Points balance, tiers and earning rules.
+36 Our Ingredients Sourcing and freshness story for quality-conscious customers.
+25. Desserts
+Desserts deserves careful attention. Sweet finish items that raise basket value. The explanation below follows a
+fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to check, common
+mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Desserts exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Suggest dessert after main course selection. Treat this as a drill, not only reading. Perform it once in the
+live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Desserts.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+
+[PDF page 28 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 28
+Aspect What to confirm
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+26. Product Details
+Many projects fail not on big ideas but on small elements handled casually. Product Details is one of those
+elements. Portion, add-ons, nutrition cues, reviews and related items. This section makes the correct handling
+explicit so any team member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Product Details and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Every product needs photo, price and description. Treat this as a drill, not only reading. Perform it once
+in the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Product Details.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+
+[PDF page 29 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 29
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+27. Shopping Cart
+Think of Shopping Cart as a promise the system makes. Items, quantities, coupon, points and server-confirmed
+bill. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers
+at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Shopping Cart once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Bill must match server quote exactly. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Shopping Cart.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+
+[PDF page 30 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 30
+• [ ] Weekly pattern review scheduled.
+28. Checkout
+In this section we study Checkout in detail. Address, phone, payment method and order placement. A reader who
+understands only the name will miss the real point: in a working restaurant system, every element affects money,
+time, trust or safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Checkout without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Phone validation prevents rider failures. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Checkout.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+29. Order Tracking
+Order Tracking deserves careful attention. Live stage bar from confirmed to delivered by order code. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+
+[PDF page 31 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 31
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Order Tracking exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Stage updates must follow the two-minute rule. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Order Tracking.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+30. Order Confirmation
+Many projects fail not on big ideas but on small elements handled casually. Order Confirmation is one of those
+elements. Order code, summary and next steps after placement. This section makes the correct handling explicit
+so any team member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Order Confirmation and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+
+[PDF page 32 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 32
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Customer must save or screenshot the code. Treat this as a drill, not only reading. Perform it once in the
+live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Order Confirmation.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+31. Online Reservations
+Think of Online Reservations as a promise the system makes. Outlet, date, time slot and guest count with seat
+capacity. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Online Reservations once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Mark seated, completed or no-show promptly. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+
+[PDF page 33 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 33
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Online Reservations.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+32. Find Our Locations
+In this section we study Find Our Locations in detail. Four Bengaluru outlets with address, phone and hours. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Find Our Locations without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Phone numbers must ring the correct outlet. Treat this as a drill, not only reading. Perform it once in the
+live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Find Our Locations.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+
+[PDF page 34 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 34
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+33. Restaurant Gallery
+Restaurant Gallery deserves careful attention. Food and interior photography that sells the experience. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Restaurant Gallery exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Replace demo photos with real outlet photos. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Restaurant Gallery.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+
+[PDF page 35 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 35
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+34. Offers & Discounts
+Many projects fail not on big ideas but on small elements handled casually. Offers & Discounts is one of those
+elements. Active coupons with terms and minimum order values. This section makes the correct handling explicit
+so any team member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Offers & Discounts and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Expired offers must be deactivated same day. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Offers & Discounts.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+35. Loyalty & Rewards
+
+[PDF page 36 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 36
+Think of Loyalty & Rewards as a promise the system makes. Points balance, tiers and earning rules. When the
+promise is kept consistently, customers relax, staff work faster and the owner can trust the numbers at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Loyalty & Rewards once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Explain 1 point per Rs.10 delivered clearly. Treat this as a drill, not only reading. Perform it once in the
+live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Loyalty & Rewards.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+36. Our Ingredients
+In this section we study Our Ingredients in detail. Sourcing and freshness story for quality-conscious customers. A
+reader who understands only the name will miss the real point: in a working restaurant system, every element
+affects money, time, trust or safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+
+[PDF page 37 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 37
+2. Follow the standard sequence for Our Ingredients without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Claims must match actual purchasing. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Our Ingredients.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+
+[PDF page 38 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 38
+Chapter 4: Service and trust screens
+This chapter explains 9 aspects in full detail. Each section stands alone for quick reference during work, but
+together they build complete understanding. Perform the try-this drill in every section; reading without doing
+produces recognition, not skill.
+No. Aspect Core idea
+37 Food Quality & Hygiene Kitchen hygiene, oil, storage and audit practices.
+38 Careers Open roles and application form feeding admin inbox.
+39 Franchise Opportunities Franchise enquiry form and investment overview.
+40 Contact Us Phone, email, address and contact form.
+41 FAQ Delivery, payment, refund, reservation and loyalty answers.
+42 Customer Reviews Approved ratings and reviews with average score.
+43 Blog & Food Stories SEO and engagement content published from admin.
+44 Privacy Policy Data collected, purpose, retention and customer rights.
+45 Terms & Conditions Ordering, pricing, cancellation and refund terms.
+37. Food Quality & Hygiene
+Food Quality & Hygiene deserves careful attention. Kitchen hygiene, oil, storage and audit practices. The
+explanation below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example,
+records to check, common mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Food Quality & Hygiene exactly as documented; improvisation is reserved for genuine
+emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Support with real checklists in the kitchen. Treat this as a drill, not only reading. Perform it once in the
+live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Food Quality & Hygiene.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+
+[PDF page 39 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 39
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+38. Careers
+Many projects fail not on big ideas but on small elements handled casually. Careers is one of those elements.
+Open roles and application form feeding admin inbox. This section makes the correct handling explicit so any
+team member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Careers and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+Example: Reply to applicants within one week. Treat this as a drill, not only reading. Perform it once in the live app
+or workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Careers.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+
+[PDF page 40 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 40
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+39. Franchise Opportunities
+Think of Franchise Opportunities as a promise the system makes. Franchise enquiry form and investment
+overview. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Franchise Opportunities once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Qualify leads before sharing detailed numbers. Treat this as a drill, not only reading. Perform it once in
+the live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Franchise Opportunities.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+40. Contact Us
+
+[PDF page 41 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 41
+In this section we study Contact Us in detail. Phone, email, address and contact form. A reader who understands
+only the name will miss the real point: in a working restaurant system, every element affects money, time, trust or
+safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Contact Us without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Inbox checked daily by manager. Treat this as a drill, not only reading. Perform it once in the live app or
+workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Contact Us.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+41. FAQ
+FAQ deserves careful attention. Delivery, payment, refund, reservation and loyalty answers. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+
+[PDF page 42 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 42
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute FAQ exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Update FAQ whenever policy changes. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting FAQ.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+42. Customer Reviews
+Many projects fail not on big ideas but on small elements handled casually. Customer Reviews is one of those
+elements. Approved ratings and reviews with average score. This section makes the correct handling explicit so
+any team member can repeat it.
+Good handling here protects clarity, speed and conversion on every device. Poor handling creates rework: phone
+calls, refunds, manual corrections and explanations. Rework is the hidden tax on every restaurant.
+How it works, step by step
+1. Identify the trigger: what event starts Customer Reviews and who owns it by role.
+2. Apply the rule as written, including limits, thresholds and approval points.
+3. Watch the side effects on stock, money, seats, points or notifications.
+4. Confirm the record created is complete enough for audit or support later.
+5. Review weekly whether the rule still matches real customer behaviour.
+Practical example and try-this
+
+[PDF page 43 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 43
+Example: Moderate daily; respond to low ratings. Treat this as a drill, not only reading. Perform it once in the live
+app or workplace, observe the result on the customer side and the admin side, and note anything that surprises
+you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Customer Reviews.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Doing it from memory during peak hours instead of following the written sequence.
+• Updating the physical world but not the system, or the system but not the physical world.
+• Skipping verification because the previous ten times were fine.
+• Leaving exceptions unrecorded, so the same problem returns next week.
+Quality checklist
+• [ ] Live data checked before acting.
+• [ ] Action completed once and deliberately.
+• [ ] Output verified with a second signal.
+• [ ] Related notification cleared or assigned.
+• [ ] Handover note written if anything is pending.
+43. Blog & Food Stories
+Think of Blog & Food Stories as a promise the system makes. SEO and engagement content published from
+admin. When the promise is kept consistently, customers relax, staff work faster and the owner can trust the
+numbers at day close.
+Why it matters: clarity, speed and conversion on every device. If this element is weak, the failure rarely stays local.
+It shows up as a wrong bill, a delayed order, a confused customer, a stock mismatch or an audit question that
+nobody can answer.
+How it works, step by step
+1. Open the relevant screen or register and confirm you are looking at live data.
+2. Perform the action for Blog & Food Stories once, deliberately, rather than in rushed batches.
+3. Check the immediate output: status, total, message, alert or physical result.
+4. Correct mistakes through the proper reversal path, never by silent editing.
+5. End by clearing related notifications so alerts keep their meaning.
+Practical example and try-this
+Example: Publish one useful post every week. Treat this as a drill, not only reading. Perform it once in the live app
+or workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Blog & Food Stories.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+
+[PDF page 44 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 44
+Aspect What to confirm
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Treating the demo or default setting as the production setting.
+• Sharing one login or one responsibility so nobody is accountable.
+• Fixing the symptom in the screen while the root cause stays in data or process.
+• Waiting until day close to discover a problem that was visible at noon.
+Quality checklist
+• [ ] Correct screen, outlet and date selected.
+• [ ] Limits and thresholds respected.
+• [ ] Money, stock, seat or point side effect confirmed.
+• [ ] Audit trail entry present where expected.
+• [ ] Weekly pattern review scheduled.
+44. Privacy Policy
+In this section we study Privacy Policy in detail. Data collected, purpose, retention and customer rights. A reader
+who understands only the name will miss the real point: in a working restaurant system, every element affects
+money, time, trust or safety, and usually all four at once.
+The business value is clarity, speed and conversion on every device. Restaurants run on repeat trust, and trust is
+built from dozens of small correct moments. This is one of those moments, repeated every single day.
+How it works, step by step
+1. Start from the current truth: check the live system or physical reality before acting, never from memory.
+2. Follow the standard sequence for Privacy Policy without skipping the verification step in the middle.
+3. Record the result in the system immediately so the next person sees the same truth.
+4. Communicate exceptions early: a small delay announced is service, a silent delay is a complaint.
+5. Close the loop by checking the customer-facing or owner-facing result, not only the internal action.
+Practical example and try-this
+Example: Review before adding tracking tools. Treat this as a drill, not only reading. Perform it once in the live app
+or workplace, observe the result on the customer side and the admin side, and note anything that surprises you.
+Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Privacy Policy.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Changing two things at once, then not knowing which change caused the result.
+
+[PDF page 45 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 45
+• Ignoring the alert because alerts were noisy last week.
+• Assuming the customer understands internal terms, codes or delays.
+• Not testing after a change with one complete real example.
+Quality checklist
+• [ ] Preparation done before peak hour.
+• [ ] No shared-login or shared-responsibility gap.
+• [ ] Mistake reversal path known.
+• [ ] One full example tested after any change.
+• [ ] Documentation updated if practice changed.
+45. Terms & Conditions
+Terms & Conditions deserves careful attention. Ordering, pricing, cancellation and refund terms. The explanation
+below follows a fixed pattern: what it is, why it matters, how it works step by step, a practical example, records to
+check, common mistakes and a final checklist.
+From the owner point of view, the value is clarity, speed and conversion on every device. From the staff point of
+view, the value is less confusion during peak hours. From the customer point of view, the value is a smooth
+experience that feels effortless.
+How it works, step by step
+1. Prepare first: people, stock, screen and information ready before the peak moment arrives.
+2. Execute Terms & Conditions exactly as documented; improvisation is reserved for genuine emergencies.
+3. Verify with a second signal: dashboard, ledger, physical count or customer confirmation.
+4. Note any variance with time and reason so patterns become visible over weeks.
+5. Hand over cleanly to the next shift with pending items stated in writing.
+Practical example and try-this
+Example: Keep consistent with checkout behaviour. Treat this as a drill, not only reading. Perform it once in the
+live app or workplace, observe the result on the customer side and the admin side, and note anything that
+surprises you. Surprises found in drills are free; surprises found by customers are expensive.
+Aspect What to confirm
+Input Correct data, role, outlet, date and amount before starting Terms & Conditions.
+Process Standard sequence for this screen or interface behaviour followed without skipped verification.
+Output Visible result checked where the customer or owner will see it.
+Record System entry, ledger, log or register updated immediately.
+Owner One named role accountable; handover written if pending.
+Common mistakes
+• Copying another restaurant practice without checking fit for this menu and team.
+• Letting one expert hold the knowledge instead of documenting it here.
+• Measuring activity instead of outcome: done is not the same as correct.
+• Postponing the boring record-keeping until it becomes impossible to reconstruct.
+Quality checklist
+• [ ] Trigger and owner are clear by role.
+• [ ] Standard sequence followed without skipped verification.
+
+[PDF page 46 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 46
+• [ ] System record matches physical reality.
+• [ ] Customer or owner facing result checked.
+• [ ] Exception, if any, recorded with time and reason.
+
+[PDF page 47 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 47
+Appendix A: Master checklist explained
+Checklist item 1: Test menu search, veg filter and sort together
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 2: Place an order and watch tracking update from Admin
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 3: Resize to mobile width and check bottom navigation
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 4: Toggle dark mode and reload
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Checklist item 5: Submit each form and confirm it reaches Admin messages
+Do this deliberately and record completion. A checklist item is not bureaucracy; it is memory outsourced to paper
+so peak-hour pressure cannot erase it. If the item cannot be completed, write the reason and the new time instead
+of silently skipping it.
+• [ ] Done and verified with a second signal.
+• [ ] Exception recorded with time, reason and owner.
+• [ ] Related notification, register or dashboard updated.
+Appendix B: Risks and mitigation in detail
+
+[PDF page 48 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 48
+Risk Impact Action
+Large app.js 937 lines in one file Split by view when team grows
+Hash routing No server-side SEO pages Add prerendering if SEO matters
+Image weight About 4 MB total Compress further for slow networks
+Large app.js: 937 lines in one file
+Mitigation: Split by view when team grows. Assign one owner and one review date. A risk without an owner is only
+a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Hash routing: No server-side SEO pages
+Mitigation: Add prerendering if SEO matters. Assign one owner and one review date. A risk without an owner is
+only a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Image weight: About 4 MB total
+Mitigation: Compress further for slow networks. Assign one owner and one review date. A risk without an owner is
+only a worry; a risk with an owner, action and date is management. Revisit after incidents and after every major
+change, because yesterday mitigation can become today blind spot.
+• Early warning signal identified and watched.
+• Corrective action rehearsed before it is needed live.
+• Customer communication wording prepared in advance.
+Appendix C: Frequently asked questions
+Q1. What exactly is frontend/index.html (55) and why should I care?
+Shell: announcement, nav, footer with all 40 pages, mobile nav. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q15. How do I verify frontend/index.html (55) is working correctly?
+Use this drill: Open the file and connect each part to a visible screen behaviour. Then confirm the result on both
+the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q2. What exactly is frontend/css/styles.css (91) and why should I care?
+Brand palette, cards, hero, dark mode, responsive layout. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q16. How do I verify frontend/css/styles.css (91) is working correctly?
+
+[PDF page 49 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 49
+Use this drill: Open the file and connect each part to a visible screen behaviour. Then confirm the result on both
+the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q3. What exactly is frontend/js/api.js (42) and why should I care?
+API client with JWT header + EventSource real-time client. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q17. How do I verify frontend/js/api.js (42) is working correctly?
+Use this drill: Open the file and connect each part to a visible screen behaviour. Then confirm the result on both
+the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q4. What exactly is frontend/js/app.js (937) and why should I care?
+40-page SPA: views, cart, checkout, tracking, admin, backend console. Care because small misunderstandings
+here become customer complaints, money differences or rework later. The detailed section earlier in this
+document gives the full sequence.
+Q18. How do I verify frontend/js/app.js (937) is working correctly?
+Use this drill: Open the file and connect each part to a visible screen behaviour. Then confirm the result on both
+the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q5. What exactly is frontend/assets/img/ (28 files) and why should I care?
+Optimised food photography used across pages and menu. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q19. How do I verify frontend/assets/img/ (28 files) is working correctly?
+Use this drill: Open the file and connect each part to a visible screen behaviour. Then confirm the result on both
+the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q6. What exactly is Home and why should I care?
+Hero, best sellers, categories, offers and outlet highlights that convert first-time visitors into orders. Care because
+small misunderstandings here become customer complaints, money differences or rework later. The detailed
+section earlier in this document gives the full sequence.
+Q20. How do I verify Home is working correctly?
+Use this drill: Check announcement, hero offer and best-seller prices every morning. Then confirm the result on
+both the customer side and the admin or record side. Agreement between two independent views is the practical
+definition of correct.
+Q7. What exactly is About Us and why should I care?
+Brand promise, quality commitments and trust signals for new customers. Care because small misunderstandings
+here become customer complaints, money differences or rework later. The detailed section earlier in this
+document gives the full sequence.
+Q21. How do I verify About Us is working correctly?
+Use this drill: Keep outlet count, timings and claims accurate. Then confirm the result on both the customer side
+and the admin or record side. Agreement between two independent views is the practical definition of correct.
+
+[PDF page 50 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 50
+Q8. What exactly is Our Story and why should I care?
+Founder journey and brand personality that make the restaurant memorable. Care because small
+misunderstandings here become customer complaints, money differences or rework later. The detailed section
+earlier in this document gives the full sequence.
+Q22. How do I verify Our Story is working correctly?
+Use this drill: Update when a new outlet or milestone is added. Then confirm the result on both the customer side
+and the admin or record side. Agreement between two independent views is the practical definition of correct.
+Q9. What exactly is Our Menu and why should I care?
+Full catalogue with search, veg filter, spice filter and sorting. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q23. How do I verify Our Menu is working correctly?
+Use this drill: Test search plus filters together after menu changes. Then confirm the result on both the customer
+side and the admin or record side. Agreement between two independent views is the practical definition of correct.
+Q10. What exactly is Best Sellers and why should I care?
+Highest-selling items ranked for quick ordering. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q24. How do I verify Best Sellers is working correctly?
+Use this drill: Compare with admin top-products report weekly. Then confirm the result on both the customer side
+and the admin or record side. Agreement between two independent views is the practical definition of correct.
+Q11. What exactly is Fried Chicken and why should I care?
+Core crispy fried chicken range with portions and spice levels. Care because small misunderstandings here
+become customer complaints, money differences or rework later. The detailed section earlier in this document
+gives the full sequence.
+Q25. How do I verify Fried Chicken is working correctly?
+Use this drill: Verify stock before peak hours. Then confirm the result on both the customer side and the admin or
+record side. Agreement between two independent views is the practical definition of correct.
+Q12. What exactly is Grilled Chicken and why should I care?
+Healthier grilled range for fitness-conscious customers. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q26. How do I verify Grilled Chicken is working correctly?
+Use this drill: Highlight protein and low-oil preparation. Then confirm the result on both the customer side and the
+admin or record side. Agreement between two independent views is the practical definition of correct.
+Q13. What exactly is Chicken Burgers and why should I care?
+Burger range with add-ons such as cheese and extra patty. Care because small misunderstandings here become
+customer complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q27. How do I verify Chicken Burgers is working correctly?
+Use this drill: Check bun and patty stock together. Then confirm the result on both the customer side and the
+admin or record side. Agreement between two independent views is the practical definition of correct.
+
+[PDF page 51 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 51
+Q14. What exactly is Chicken Wings and why should I care?
+Wings in multiple sauces and portion sizes. Care because small misunderstandings here become customer
+complaints, money differences or rework later. The detailed section earlier in this document gives the full
+sequence.
+Q28. How do I verify Chicken Wings is working correctly?
+Use this drill: Sauce choice must be clear before checkout. Then confirm the result on both the customer side and
+the admin or record side. Agreement between two independent views is the practical definition of correct.
+Appendix D: Glossary
+Term Meaning
+API Application Programming Interface: the contract screens use to talk to backend.
+JWT JSON Web Token: signed session token sent as Bearer header.
+SSE Server-Sent Events: one-way real-time stream from server to browser.
+HMAC Hash-based message authentication code used to verify payment signatures.
+PBKDF2 Password hashing function with salt and many iterations.
+WAL SQLite write-ahead logging for better concurrent reads.
+SPA Single-page application: one shell, views rendered by JavaScript.
+CRUD Create, read, update, delete operations.
+KPI Key performance indicator such as revenue or average order value.
+AOV Average order value: revenue divided by order count.
+COD Cash on delivery payment method.
+UPI Unified Payments Interface for instant bank payments in India.
+GST Goods and Services Tax applied in the bill.
+SOP Standard operating procedure: the agreed way to do a task.
+FIFO First in first out stock rotation.
+Seed data Initial demo data inserted on first database creation.
+Env var Environment variable used for secrets and configuration.
+Persistent disk Host storage that survives restarts and redeploys.
+Webhook Server-to-server callback from a provider such as Razorpay.
+Idempotency Same request repeated safely without duplicate effect.
+API
+Application Programming Interface: the contract screens use to talk to backend. In daily conversation, use the
+term precisely; shared vocabulary prevents half of all operational misunderstandings.
+JWT
+JSON Web Token: signed session token sent as Bearer header. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+SSE
+Server-Sent Events: one-way real-time stream from server to browser. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+HMAC
+
+[PDF page 52 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 52
+Hash-based message authentication code used to verify payment signatures. In daily conversation, use the term
+precisely; shared vocabulary prevents half of all operational misunderstandings.
+PBKDF2
+Password hashing function with salt and many iterations. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+WAL
+SQLite write-ahead logging for better concurrent reads. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+SPA
+Single-page application: one shell, views rendered by JavaScript. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+CRUD
+Create, read, update, delete operations. In daily conversation, use the term precisely; shared vocabulary prevents
+half of all operational misunderstandings.
+KPI
+Key performance indicator such as revenue or average order value. In daily conversation, use the term precisely;
+shared vocabulary prevents half of all operational misunderstandings.
+AOV
+Average order value: revenue divided by order count. In daily conversation, use the term precisely; shared
+vocabulary prevents half of all operational misunderstandings.
+Appendix E: Exercises and audit worksheet
+No. Exercise Evidence of completion
+1 Perform and explain: frontend/index.html (55) Screenshot, record, register entry or supervisor sign
+2 Perform and explain: frontend/css/styles.css (91) Screenshot, record, register entry or supervisor sign
+3 Perform and explain: frontend/js/api.js (42) Screenshot, record, register entry or supervisor sign
+4 Perform and explain: frontend/js/app.js (937) Screenshot, record, register entry or supervisor sign
+5 Perform and explain: frontend/assets/img/ (28 files) Screenshot, record, register entry or supervisor sign
+6 Perform and explain: Home Screenshot, record, register entry or supervisor sign
+7 Perform and explain: About Us Screenshot, record, register entry or supervisor sign
+8 Perform and explain: Our Story Screenshot, record, register entry or supervisor sign
+9 Perform and explain: Our Menu Screenshot, record, register entry or supervisor sign
+10 Perform and explain: Best Sellers Screenshot, record, register entry or supervisor sign
+11 Perform and explain: Fried Chicken Screenshot, record, register entry or supervisor sign
+12 Perform and explain: Grilled Chicken Screenshot, record, register entry or supervisor sign
+13 Perform and explain: Chicken Burgers Screenshot, record, register entry or supervisor sign
+14 Perform and explain: Chicken Wings Screenshot, record, register entry or supervisor sign
+15 Perform and explain: Chicken Popcorn Screenshot, record, register entry or supervisor sign
+16 Perform and explain: Chicken Buckets Screenshot, record, register entry or supervisor sign
+Exercise 1: frontend/index.html (55)
+
+[PDF page 53 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 53
+Task: Open the file and connect each part to a visible screen behaviour. Write three lines after completion: what
+you expected, what actually happened, and what you would do faster next time. This reflection converts activity
+into learning and gives the trainer exact points to correct.
+Exercise 2: frontend/css/styles.css (91)
+Task: Open the file and connect each part to a visible screen behaviour. Write three lines after completion: what
+you expected, what actually happened, and what you would do faster next time. This reflection converts activity
+into learning and gives the trainer exact points to correct.
+Exercise 3: frontend/js/api.js (42)
+Task: Open the file and connect each part to a visible screen behaviour. Write three lines after completion: what
+you expected, what actually happened, and what you would do faster next time. This reflection converts activity
+into learning and gives the trainer exact points to correct.
+Exercise 4: frontend/js/app.js (937)
+Task: Open the file and connect each part to a visible screen behaviour. Write three lines after completion: what
+you expected, what actually happened, and what you would do faster next time. This reflection converts activity
+into learning and gives the trainer exact points to correct.
+Exercise 5: frontend/assets/img/ (28 files)
+Task: Open the file and connect each part to a visible screen behaviour. Write three lines after completion: what
+you expected, what actually happened, and what you would do faster next time. This reflection converts activity
+into learning and gives the trainer exact points to correct.
+Exercise 6: Home
+Task: Check announcement, hero offer and best-seller prices every morning. Write three lines after completion:
+what you expected, what actually happened, and what you would do faster next time. This reflection converts
+activity into learning and gives the trainer exact points to correct.
+Exercise 7: About Us
+Task: Keep outlet count, timings and claims accurate. Write three lines after completion: what you expected, what
+actually happened, and what you would do faster next time. This reflection converts activity into learning and gives
+the trainer exact points to correct.
+Exercise 8: Our Story
+Task: Update when a new outlet or milestone is added. Write three lines after completion: what you expected,
+what actually happened, and what you would do faster next time. This reflection converts activity into learning and
+gives the trainer exact points to correct.
+Exercise 9: Our Menu
+Task: Test search plus filters together after menu changes. Write three lines after completion: what you expected,
+what actually happened, and what you would do faster next time. This reflection converts activity into learning and
+gives the trainer exact points to correct.
+Exercise 10: Best Sellers
+Task: Compare with admin top-products report weekly. Write three lines after completion: what you expected,
+what actually happened, and what you would do faster next time. This reflection converts activity into learning and
+gives the trainer exact points to correct.
+Appendix F: Conclusion and sign-off
+Vanilla JavaScript keeps deployment trivial while still delivering live data, real-time updates and a complete admin
+system.
+
+[PDF page 54 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Detailed Edition | Document 04 of 20
+Frontend Code File Analysis | Crispy Outside. Juicy Inside. Page 54
+Mastery standard: a reader has mastered this document when they can perform the work, explain the reasoning,
+detect the common mistakes in others work kindly, and update this document when reality changes. Knowledge
+that cannot be taught is not yet operational knowledge.
+Related documents: 03 Backend Code Analysis, 07 About the Web App, 17 Customer User Manual
+Reader notes and sign-off
+Date Reader / role Chapters completed Action taken / signature
+Print the checklist and sign-off pages for training files. Keep the full PDF digital for search.
