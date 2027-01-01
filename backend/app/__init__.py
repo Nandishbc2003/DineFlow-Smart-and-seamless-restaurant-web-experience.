@@ -1,1 +1,0 @@
-"""Cluck & Crust backend package."""
