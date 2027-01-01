@@ -1,13 +1,13 @@
 # Cluck & Crust AI Startup Ready
 
-[Streamlit](https://img.shields.io/badge/Streamlit-Ready-FF4B4B?style=for-the-badge)
-[Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge)
-[Pages](https://img.shields.io/badge/Pages-41-FF8A00?style=for-the-badge)
-[AI Features](https://img.shields.io/badge/AI%20Features-50-D92323?style=for-the-badge)
-[Design](https://img.shields.io/badge/Design-Neumorphism-F1E7DA?style=for-the-badge)
-[Backend](https://img.shields.io/badge/Local%20Backend-ON-1A9E4B?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-Ready-FF4B4B?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge)
+![Pages](https://img.shields.io/badge/Pages-41-FF8A00?style=for-the-badge)
+![AI Features](https://img.shields.io/badge/AI%20Features-50-D92323?style=for-the-badge)
+![Design](https://img.shields.io/badge/Design-Neumorphism-F1E7DA?style=for-the-badge)
+![Backend](https://img.shields.io/badge/Local%20Backend-ON-1A9E4B?style=for-the-badge)
 
-[Cluck and Crust animated hero](docs/assets/readme-hero.gif)
+![Cluck and Crust animated hero](docs/assets/readme-hero.gif)
 
 > **Crispy Outside. Juicy Inside. Buttons Fixed. Backend ON.**
 
@@ -44,11 +44,11 @@ Cluck & Crust is a complete chicken restaurant operating system: **41 pages**, *
 
 > **Tagline:** See the crunch before you read the code.
 
-[Order journey animated](docs/assets/order-journey.gif)
+![Order journey animated](docs/assets/order-journey.gif)
 
-[Button backend fix animated](docs/assets/button-backend-fix.gif)
+![Button backend fix animated](docs/assets/button-backend-fix.gif)
 
-[AI lab animated](docs/assets/ai-lab.gif)
+![AI lab animated](docs/assets/ai-lab.gif)
 
 ## 04. What Any Person Can Learn
 
@@ -70,7 +70,7 @@ Any person can learn how a real digital restaurant works end to end: customer br
 
 > **Tagline:** Student, accountant, owner, developer: same kitchen, different apron.
 
-[Learning path animated](docs/assets/learning-path.gif)
+![Learning path animated](docs/assets/learning-path.gif)
 
 | Person | What they can learn | Start here |
 |---|---|---|
@@ -117,7 +117,7 @@ Plus working utility routes: Profile, Admin, Backend Console.
 
 > **Tagline:** Add. Apply. Pay sandbox. Done.
 
-[Order journey animated](docs/assets/order-journey.gif)
+![Order journey animated](docs/assets/order-journey.gif)
 
 - Portion choices: regular, large, family.
 - Add-ons: cheese, dip, fries, drink, sauce.
@@ -230,7 +230,7 @@ Use this mode when deploying a real API server, database and live payment provid
 
 > **Tagline:** Fifty AI ideas. One restaurant brain.
 
-[AI lab animated](docs/assets/ai-lab.gif)
+![AI lab animated](docs/assets/ai-lab.gif)
 
 The AI Lab catalogue covers customer experience, kitchen operations, delivery, marketing, inventory, pricing, churn, sentiment and founder intelligence.
 
@@ -256,7 +256,7 @@ Each feature is written like a startup product card: user, problem, logic, API, 
 
 > **Tagline:** Soft surface. Strong shadow. Crispy action.
 
-[Neumorphism animated](docs/assets/neumorphism.gif)
+![Neumorphism animated](docs/assets/neumorphism.gif)
 
 Standard rules:
 
@@ -273,7 +273,7 @@ Standard rules:
 
 > **Tagline:** Dead button is a bug. Fixed layer is a lesson.
 
-[Button backend fix animated](docs/assets/button-backend-fix.gif)
+![Button backend fix animated](docs/assets/button-backend-fix.gif)
 
 Audit fixes:
 

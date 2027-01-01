@@ -1,0 +1,66 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 12 of 20
+Security Analysis | Crispy Outside. Juicy Inside. Page 1
+Security Analysis
+Authentication, authorisation and launch hardening
+Audience: Owner, developer, reviewer | Version 2.1 | January 2027 | Document 12 of 20
+Overview
+Security is layered: passwords are PBKDF2-hashed with per-user salt, sessions are signed JWTs with expiry, every
+admin and kitchen route checks role on the server, user content is escaped in the browser, and payment signatures are
+HMAC-verified.
+The remaining risks are operational, not architectural: demo passwords, the default secret key, and HTTP instead of
+HTTPS. All three are launch checklist items with exact fixes in this document.
+Key facts
+Item Detail
+Password storage PBKDF2-HMAC-SHA256 + salt
+Session HS256 JWT, 72-hour expiry
+Roles Customer, kitchen, admin
+Payment check HMAC SHA256 signature
+Rate limit Per-IP request throttling
+How to use this document
+• Read the overview and key facts on this page for the summary.
+• Use the main table on page 2 as the reference while working.
+• Complete the checklist on page 3 and note the risks before acting.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 12 of 20
+Security Analysis | Crispy Outside. Juicy Inside. Page 2
+Security controls
+Control Implementation Status
+Password hashing PBKDF2 with random salt per user Implemented
+Token signing HS256 with SECRET_KEY from environment Implemented
+Role authorisation Server guard on admin/kitchen routes Implemented, tested
+Input validation Required fields, phone, quantity bounds Implemented
+Output escaping esc helper on user content Implemented
+Price tampering Server recomputes every total Implemented
+Payment forgery HMAC signature verification Implemented
+Rate limiting Per-IP window in main.py Implemented
+HTTPS Provided by host or Certbot Launch step
+Secret management Environment variables only Launch step
+Demo passwords Seed defaults admin123 etc. Must change
+Audit trail audit_log for key actions Implemented
+Interpretation
+• A customer token calling an admin API receives 403; this is covered by the end-to-end test.
+• The Razorpay secret must never appear in frontend code or Git history.
+• CORS should be narrowed from star to the real domain after deployment.
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 12 of 20
+Security Analysis | Crispy Outside. Juicy Inside. Page 3
+Checklist
+[ ] Generate a strong SECRET_KEY and set it on the host
+[ ] Change admin, kitchen and demo passwords
+[ ] Enable HTTPS and test login again
+[ ] Set CORS_ORIGIN to the real domain
+[ ] Review audit log after first live orders
+Risks and improvements
+Risk Impact Action
+Known demo passwords Full admin access Change before sharing URL
+Default secret Token forgery Set SECRET_KEY env var
+No OTP/2FA Password-only login Add OTP for admins later
+Conclusion
+The code controls are sound; launch security depends on three operator actions: secret, passwords, HTTPS.
+Related documents: 08 Sources & References, 14 Payments & Razorpay, 15 Deployment Guide
