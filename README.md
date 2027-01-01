@@ -9,6 +9,10 @@
 
 ![Cluck and Crust animated hero](docs/assets/readme-hero.gif)
 
+
+https://dineflow-smart-and-seamless-restaurant-web-experience-136545.streamlit.app/
+
+
 > **Crispy Outside. Juicy Inside. Buttons Fixed. Backend ON.**
 
 Cluck & Crust is a complete chicken restaurant operating system: **41 pages**, **48 menu items**, **50 AI features**, Streamlit deploy mode, normal web mode, local backend mode, admin, kitchen board, order tracking, reservations, loyalty, reviews, blog, forms and a founder-ready AI Startup Lab.
