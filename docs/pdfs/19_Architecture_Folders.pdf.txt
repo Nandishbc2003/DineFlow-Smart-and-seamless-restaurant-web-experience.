@@ -1,0 +1,65 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 1
+Architecture & Folder Structure
+How the system fits together and where everything lives
+Audience: Developer, reviewer, student | Version 2.1 | January 2027 | Document 19 of 20
+Overview
+Architecture is a simple three-layer flow: browser screens call JSON APIs, route handlers apply business rules through
+the pricing engine, and SQLite stores the result. Real-time events flow back to browsers over a separate one-way stream.
+Folders mirror that flow. Backend code, frontend code, database, documentation, scripts and tests each have one home,
+so a new reader can predict where any file belongs before opening it.
+Key facts
+Item Detail
+Layers Browser, API, business rules, SQLite
+Backend folder backend/app with routes subfolder
+Frontend folder frontend with css, js, assets
+Docs README, API, deployment, 20 PDFs
+Tests tests/test_api.py
+How to use this document
+• Read the overview and key facts on this page for the summary.
+• Use the main table on page 2 as the reference while working.
+• Complete the checklist on page 3 and note the risks before acting.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 2
+Folder map
+Folder Contains Rule
+backend/ run.py entry point and app package Start command points here
+backend/app/ Core: server, DB, security, pricing Business rules live here
+backend/app/routes/ 7 route modules by business area One module per domain
+frontend/ index.html shell Single page entry
+frontend/css/ styles.css brand and layout One stylesheet
+frontend/js/ api.js client, app.js views No build step
+frontend/assets/img/ 28 food photos Optimised, local files
+database/ schema.sql reference, DB file at runtime Persistent disk in hosting
+docs/ Architecture, folders, PDFs Read before changing code
+scripts/ start.sh, start.bat, PDF generator One-click helpers
+tests/ End-to-end API test Run before deploy
+Root Docker, Render, Railway, env example Deployment contracts
+Interpretation
+• Money rules live in services.py; routes never compute totals alone.
+• Screens never hard-code prices; they render API data.
+• Deployment files at root are contracts with hosting platforms.
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 19 of 20
+Architecture & Folder Structure | Crispy Outside. Juicy Inside. Page 3
+Checklist
+[ ] Draw the request flow for one order
+[ ] Locate pricing, auth and realtime modules
+[ ] Find where a new page would be added
+[ ] Find where a new API route belongs
+[ ] Confirm docs match the real folders
+Risks and improvements
+Risk Impact Action
+Growing app.js Hard navigation Split views into modules
+Schema changes Manual migration Add numbered migrations
+Docs drift Wrong guidance Update PDFs per release
+Conclusion
+Predictable structure is a feature: the next developer starts productive on day one.
+Related documents: 03 Backend Code Analysis, 04 Frontend Code Analysis, 05 Tech Stack

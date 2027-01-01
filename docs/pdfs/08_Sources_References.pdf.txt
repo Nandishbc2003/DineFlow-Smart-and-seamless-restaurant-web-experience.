@@ -1,0 +1,64 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 08 of 20
+Sources & References | Crispy Outside. Juicy Inside. Page 1
+Sources & References
+Official documentation behind every major decision
+Audience: Developer, student, reviewer | Version 2.1 | January 2027 | Document 08 of 20
+Overview
+Nothing in this project depends on a blog post or a copied snippet. Each subsystem follows the official documentation of
+the platform it uses: Python and SQLite for the backend, MDN for browser APIs, Razorpay for payments, and the hosting
+providers for deployment.
+This document lists those sources with what was taken from each, so any reader can verify a decision or learn the
+underlying technology from the primary reference.
+Key facts
+Item Detail
+Primary sources 10 official references
+Code copied None; original implementation
+Images Web-sourced, licence check required
+Prices/menu Original demo data
+Brand Original demo identity
+How to use this document
+• Read the overview and key facts on this page for the summary.
+• Use the main table on page 2 as the reference while working.
+• Complete the checklist on page 3 and note the risks before acting.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 08 of 20
+Sources & References | Crispy Outside. Juicy Inside. Page 2
+Official sources used
+Source Domain Used for
+Python documentation docs.python.org http.server, sqlite3, hashlib, hmac, json standard library.
+SQLite documentation sqlite.org/docs.html WAL mode, transactions, schema design.
+MDN Web Docs developer.mozilla.org Fetch API, EventSource (SSE), CSS grid/flex, forms.
+Razorpay Docs razorpay.com/docs Orders API, checkout, signature verification, webhooks.
+Render Docs render.com/docs Web services, environment variables, persistent disks.
+Railway Docs docs.railway.com Procfile start, variables, volumes, domains.
+Docker Docs docs.docker.com Dockerfile, Compose, volumes, health checks.
+OWASP Cheat Sheets cheatsheetseries.owasp.org Password storage, JWT, input validation guidance.
+JWT introduction jwt.io/introduction Token structure and HS256 signing concepts.
+OpenAPI Specification spec.openapis.org API description format used by /api/openapi.json.
+Interpretation
+• Python and SQLite docs justify the zero-dependency backend design.
+• MDN EventSource documentation is the basis of the real-time design.
+• OWASP guidance shapes password storage and token handling.
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 08 of 20
+Sources & References | Crispy Outside. Juicy Inside. Page 3
+Checklist
+[ ] Bookmark Python, SQLite and MDN docs for daily work
+[ ] Read Razorpay signature verification before going live
+[ ] Check Render disk docs before choosing a plan
+[ ] Review OWASP password storage guidance yearly
+[ ] Keep this list updated when stack changes
+Risks and improvements
+Risk Impact Action
+Docs change APIs evolve Pin versions in deployment notes
+Image rights Unknown licences Replace or license photos
+Provider pricing Plans change Verify before budgeting
+Conclusion
+Primary-source engineering keeps the project maintainable: every choice can be traced to an official reference.
+Related documents: 05 Tech Stack, 12 Security Analysis, 14 Payments & Razorpay

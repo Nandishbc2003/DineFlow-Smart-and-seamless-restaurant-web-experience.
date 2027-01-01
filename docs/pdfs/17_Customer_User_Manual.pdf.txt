@@ -1,0 +1,73 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 17 of 20
+Customer User Manual | Crispy Outside. Juicy Inside. Page 1
+Customer User Manual
+The 40 pages explained for customers and support
+Audience: Customer, support staff | Version 2.1 | January 2027 | Document 17 of 20
+Overview
+Customers can order as guests or create an account for loyalty points, wishlist and order history. Every page is reachable
+from the footer, and the five most used destinations sit in the mobile bottom navigation.
+Support staff can use this manual to guide a customer by page name: menu problems, cart and coupon questions,
+tracking by order code, reservation changes and loyalty balance checks all have a clear home.
+Key facts
+Item Detail
+Pages 40 customer pages
+Guest checkout Yes
+Tracking By order code, no login needed
+Support Contact page and phone
+Languages English
+How to use this document
+• Read the overview and key facts on this page for the summary.
+• Use the main table on page 2 as the reference while working.
+• Complete the checklist on page 3 and note the risks before acting.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 17 of 20
+Customer User Manual | Crispy Outside. Juicy Inside. Page 2
+The 40 pages, part 1
+No. Page No. Page
+1 Home 21 Product Details
+2 About Us 22 Shopping Cart
+3 Our Story 23 Checkout
+4 Our Menu 24 Order Tracking
+5 Best Sellers 25 Order Confirmation
+6 Fried Chicken 26 Online Reservations
+7 Grilled Chicken 27 Find Our Locations
+8 Chicken Burgers 28 Restaurant Gallery
+9 Chicken Wings 29 Offers & Discounts
+10 Chicken Popcorn 30 Loyalty & Rewards
+11 Chicken Buckets 31 Our Ingredients
+12 Chicken Wraps 32 Food Quality & Hygiene
+13 Chicken Sandwiches 33 Careers
+14 Chicken Tenders 34 Franchise Opportunities
+15 Chicken Combos 35 Contact Us
+16 Family Meals 36 FAQ
+17 Kids Menu 37 Customer Reviews
+18 Vegetarian Options 38 Blog & Food Stories
+19 Beverages 39 Privacy Policy
+20 Desserts 40 Terms & Conditions
+Interpretation
+• Page list continues in the table above: pages 21 to 40 are shown in the right columns.
+• Coupons are entered at checkout; CRISPY20 needs a minimum order of Rs.299.
+• Points redeem at checkout at 1 point equals Rs.1 for logged-in customers.
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 17 of 20
+Customer User Manual | Crispy Outside. Juicy Inside. Page 3
+Checklist
+[ ] Browse menu and use search plus filters
+[ ] Add items, open cart, check the bill
+[ ] Apply coupon and place the order
+[ ] Track with the order code from confirmation
+[ ] Reserve a table and note the booking code
+Risks and improvements
+Risk Impact Action
+Wrong phone number Rider cannot call Confirm mobile at checkout
+Coupon rejected Minimum order not met Check offer terms on Offers page
+Lost order code Tracking difficulty Login and open order history
+Conclusion
+If a customer can use a food delivery app, they can use Cluck & Crust without training.
+Related documents: 07 About the Web App, 16 Admin & Kitchen Manual

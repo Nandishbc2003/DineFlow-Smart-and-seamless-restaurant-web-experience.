@@ -1,0 +1,60 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 15 of 20
+Deployment Guide | Crispy Outside. Juicy Inside. Page 1
+Deployment Guide
+Local, Docker, Render, Railway and VPS in one place
+Audience: Owner, developer | Version 2.1 | January 2027 | Document 15 of 20
+Overview
+Deployment needs one command everywhere: python backend/run.py. The app reads PORT from the host, creates its
+database automatically, and exposes /api/health for platform health checks. No build step and no package installation are
+required.
+The only decisions are where the SQLite file lives and which environment variables are set. The database file must be on
+persistent storage, and SECRET_KEY must be a long random value known only to you.
+Key facts
+Item Detail
+Start command python backend/run.py
+Health check GET /api/health
+Database key None; SQLite file path only
+Compulsory env SECRET_KEY, DATABASE_PATH
+Optional env Razorpay keys, CORS_ORIGIN
+How to use this document
+• Read the overview and key facts on this page for the summary.
+• Use the main table on page 2 as the reference while working.
+• Complete the checklist on page 3 and note the risks before acting.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 15 of 20
+Deployment Guide | Crispy Outside. Juicy Inside. Page 2
+Deployment options compared
+Option Best for Database path Notes
+Local computer Demo and development database/cluck_crust.db One command, no keys needed
+Render Blueprint Easiest public hosting /var/data/cluck_crust.db render.yaml included, attach disk
+Railway GitHub-based hosting /data/cluck_crust.db Procfile included, add volume
+Docker Compose Any server or laptop Volume at /data docker compose up --build -d
+Ubuntu VPS Full control, custom domain /opt/cluck/database/... Nginx + systemd + Certbot HTTPS
+Interpretation
+• Do not set PORT manually on Render or Railway; the platform provides it.
+• A .env file alone is not loaded by the current code; set real environment variables.
+• Without a persistent disk, orders reset on redeploy. This is the number one deployment mistake.
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 15 of 20
+Deployment Guide | Crispy Outside. Juicy Inside. Page 3
+Checklist
+[ ] Push the project to GitHub
+[ ] Create the service and set start command
+[ ] Add SECRET_KEY and DATABASE_PATH
+[ ] Attach persistent disk or volume
+[ ] Deploy, open /api/health, login as admin
+[ ] Change demo passwords, place a test order
+Risks and improvements
+Risk Impact Action
+No persistent disk Data loss on restart Attach disk before launch
+Default secret Token forgery Generate strong SECRET_KEY
+Demo passwords Admin takeover Change before sharing URL
+Conclusion
+From unzip to public URL is under fifteen minutes when the disk and secret steps are done in order.
+Related documents: 12 Security Analysis, 14 Payments & Razorpay, 20 Maintenance & Roadmap

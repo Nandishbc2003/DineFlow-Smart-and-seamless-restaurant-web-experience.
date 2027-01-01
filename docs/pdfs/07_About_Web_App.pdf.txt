@@ -1,0 +1,66 @@
+[PDF page 1 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 07 of 20
+About the Web App | Crispy Outside. Juicy Inside. Page 1
+About the Web App
+What customers, kitchen and owner can do
+Audience: Customer, owner, evaluator | Version 2.1 | January 2027 | Document 07 of 20
+Overview
+For customers, Cluck & Crust is a full ordering journey: browse 48 items across 17 categories, filter by veg, spice and
+bestseller, customise portions and add-ons, apply coupons, redeem loyalty points, pay by COD or sandbox UPI/card, and
+track the order live.
+For the business, the same app is an operations system: kitchen board, inventory, reservations with seat capacity,
+coupons, settings, customers, notifications, audit log and payments ledger, plus a backend console that documents and
+tests every API.
+Key facts
+Item Detail
+Outlets 4 in Bengaluru
+Delivery Rs.49, free above Rs.499
+GST 5 percent, server computed
+Loyalty 1 point per Rs.10 delivered
+Coupons CRISPY20, FIRST50, FAMILY15, FREESHIP
+How to use this document
+• Read the overview and key facts on this page for the summary.
+• Use the main table on page 2 as the reference while working.
+• Complete the checklist on page 3 and note the risks before acting.
+
+[PDF page 2 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 07 of 20
+About the Web App | Crispy Outside. Juicy Inside. Page 2
+Capability map
+User Can do Where
+Customer Browse, search, filter, sort menu Menu and 15 category pages
+Customer Cart with portions and add-ons Product page and cart drawer
+Customer Checkout with coupon and points Checkout page, server quote
+Customer Live order tracking and cancel Tracking page by order code
+Customer Reserve table with seat check Reservations page
+Customer Reviews, wishlist, loyalty tiers Reviews, profile, loyalty pages
+Kitchen Advance order stages Admin kitchen board
+Kitchen Stock adjust and sold-out toggle Admin inventory
+Owner Revenue, customers, payments Admin dashboard and ledger
+Owner Settings, coupons, notifications Admin managers
+Developer API catalogue and live tester Backend Console page
+Interpretation
+• Guest checkout works; login adds points, wishlist and order history.
+• Every price and total is confirmed by the server before an order is accepted.
+• The announcement bar, fees and GST are owner-editable without code changes.
+
+[PDF page 3 image attached. Read this image directly to extract content.]
+
+CLUCK & CRUST Documentation Pack | Document 07 of 20
+About the Web App | Crispy Outside. Juicy Inside. Page 3
+Checklist
+[ ] Complete one guest order end to end
+[ ] Register and confirm 50 welcome points
+[ ] Reserve a table and check seats left
+[ ] Write a review and moderate it in Admin
+[ ] Change delivery fee in settings and re-quote a cart
+Risks and improvements
+Risk Impact Action
+Sandbox payments No real money yet Complete Razorpay wiring
+Demo content Sample reviews and blog Replace with real content
+Photo licences Demo images Verify before commercial use
+Conclusion
+One web app serves the dining room, the kitchen and the owner, with the backend keeping every number honest.
+Related documents: 01 Project Overview, 16 Admin & Kitchen Manual, 17 Customer User Manual
