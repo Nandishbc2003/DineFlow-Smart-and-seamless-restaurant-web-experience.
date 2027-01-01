@@ -17,6 +17,8 @@ def health(ctx):
                  "uptime_seconds": int(time.time() - START),
                  "live_connections": hub.online,
                  "products": ctx.db.execute("SELECT COUNT(*) n FROM products").fetchone()["n"],
+                 "outlets": ctx.db.execute("SELECT COUNT(*) n FROM outlets").fetchone()["n"],
+                 "credit_memos": ctx.db.execute("SELECT COUNT(*) n FROM credit_memos").fetchone()["n"],
                  "orders": ctx.db.execute("SELECT COUNT(*) n FROM orders").fetchone()["n"]}
 
 def api_index(ctx):

@@ -84,7 +84,9 @@
     }));
     const outlets = (seed.outlets || [
       ["Koramangala", "80 Feet Road, Koramangala, Bengaluru 560095", "+91 80 4719 1001", "11 AM - 11 PM"]
-    ]).map((o, i) => ({ id: i + 1, name: o[0], address: o[1], phone: o[2], hours: o[3] }));
+    ]).map((o, i) => ({ id: i + 1, name: o[0], address: o[1], phone: o[2], hours: o[3],
+      area: o[4] || "", pincode: o[5] || "", zone: o[6] || "", landmark: o[7] || "",
+      website_url: o[8] || "", maps_url: o[9] || "", status: o[10] || "Open" }));
     const blog = (seed.blog || [
       ["The 12-Hour Brine Secret", "Why our chicken stays juicy inside a shattering crust.", "blog-brine"]
     ]).map((b, i) => ({
@@ -148,7 +150,9 @@
         announcement: "CRISPY20: 20% OFF on Rs.299+ | Free delivery above Rs.499",
         delivery_fee: 49, free_delivery_above: 499, gst_percent: 5,
         restaurant_name: "Cluck & Crust", phone: "+91 80 4719 1000",
-        email: "hello@cluckandcrust.in", city: "Bengaluru"
+        email: "hello@cluckandcrust.in", city: "Bengaluru",
+        gstin: "29AAKCC0000A1Z5 (update in Admin settings)",
+        fssai: "11227000000000 (update in Admin settings)"
       },
       categories, products, coupons, outlets, blog, users, orders,
       reservations: [
@@ -175,6 +179,12 @@
       ],
       messages: [],
       payments: [],
+      credit_memos: [
+        { id: 1, code: "CM-2027-DEMO01", order_code: "CC-2027-DEMO06", user_id: 3,
+          customer_name: "Demo Customer", email: "demo@cluckandcrust.in",
+          phone: "9876543210", amount: 100, reason: "Goodwill adjustment (demo)",
+          status: "issued", issued_by: "admin@cluckandcrust.in", created_at: nowISO() }
+      ],
       wishlist: { "3": [1, 7, 16] },
       loyalty_ledger: [
         { id: 1, user_id: 3, points: 50, reason: "Welcome bonus", order_code: "", created_at: nowISO() },
@@ -191,14 +201,27 @@
         { event: "order.created", at: nowISO(), data: { code: "CC-2027-DEMO08", total: orders[7].total } }
       ],
       counters: { user: 4, order: 9, reservation: 3, review: 7, message: 1,
-                  payment: 1, notification: 3, ledger: 3 }
+                  payment: 1, notification: 3, ledger: 3, credit_memo: 2 }
     };
   }
 
   function loadDB() {
     try {
       const raw = store.get(DB_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const db = JSON.parse(raw);
+        const fresh = seedDB();
+        if (!db.products || db.products.length < fresh.products.length) db.products = fresh.products;
+        if (!db.outlets || db.outlets.length < fresh.outlets.length) db.outlets = fresh.outlets;
+        if (!db.categories || db.categories.length < fresh.categories.length) db.categories = fresh.categories;
+        if (!db.credit_memos) db.credit_memos = fresh.credit_memos;
+        db.counters = Object.assign({}, fresh.counters, db.counters || {});
+        if (!db.counters.credit_memo) db.counters.credit_memo = fresh.counters.credit_memo;
+        if (!db.settings.gstin) db.settings.gstin = fresh.settings.gstin;
+        if (!db.settings.fssai) db.settings.fssai = fresh.settings.fssai;
+        saveDB(db);
+        return db;
+      }
     } catch (e) {}
     const db = seedDB();
     if (DB_VERSION !== "1") {
@@ -451,6 +474,146 @@
       investor_line:"AI layer improves conversion, kitchen prep, stock control and repeat revenue from the same order data."};
   }
 
+  /* ---------- documents: invoice + credit memo ---------- */
+  const moneyRs = n => "Rs." + Number(n || 0).toLocaleString("en-IN",
+    {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  function invoiceData(order) {
+    const gst = Number(order.gst || 0);
+    return {
+      invoice_no: "INV-" + order.code, order_code: order.code,
+      date: order.created_at, customer_name: order.customer_name,
+      phone: order.phone, email: order.email, address: order.address,
+      outlet: order.outlet, fulfilment: order.fulfilment, items: order.items,
+      subtotal: order.subtotal, discount: order.discount,
+      points_redeemed: order.points_redeemed,
+      taxable: round2(order.subtotal - order.discount - order.points_redeemed),
+      cgst: round2(gst / 2), sgst: round2(gst - gst / 2), gst,
+      delivery_fee: order.delivery_fee, total: order.total, coupon: order.coupon,
+      payment_method: order.payment_method, payment_status: order.payment_status,
+      status: order.status, gstin: DB.settings.gstin || "", fssai: DB.settings.fssai || ""
+    };
+  }
+  function invoiceLines(inv) {
+    const lines = ["## TAX INVOICE", "Invoice No: " + inv.invoice_no,
+      "Order Code: " + inv.order_code, "Date: " + inv.date,
+      "Outlet: " + inv.outlet + "  |  Fulfilment: " + inv.fulfilment,
+      "GSTIN: " + inv.gstin, "FSSAI: " + inv.fssai, "--",
+      "## Billed To", inv.customer_name,
+      "Phone: " + inv.phone + "  Email: " + inv.email,
+      "Address: " + (inv.address || "-"), "--", "## Items"];
+    inv.items.forEach(i => {
+      const addons = (i.addons || []).map(a => a.name).join(", ");
+      lines.push(i.qty + " x " + i.name + " (" + (i.portion || "regular") + ")" +
+        (addons ? " + " + addons : "") + "  @ " + moneyRs(i.unit_price) +
+        "  =  " + moneyRs(i.line_total));
+    });
+    lines.push("--", "Subtotal: " + moneyRs(inv.subtotal),
+      "Discount: -" + moneyRs(inv.discount) + (inv.coupon ? "  (Coupon " + inv.coupon + ")" : ""),
+      "Loyalty points redeemed: -" + moneyRs(inv.points_redeemed),
+      "Taxable value: " + moneyRs(inv.taxable),
+      "CGST (2.5%): " + moneyRs(inv.cgst), "SGST (2.5%): " + moneyRs(inv.sgst),
+      "Delivery fee: " + moneyRs(inv.delivery_fee), "--",
+      "## Grand Total: " + moneyRs(inv.total),
+      "Payment: " + inv.payment_method + " / " + inv.payment_status,
+      "Order status: " + inv.status, "",
+      "Thank you for ordering from Cluck & Crust.",
+      "This is a computer-generated invoice.");
+    return lines;
+  }
+  function canAccessMemo(user, memo) {
+    if (!user) return false;
+    if (["admin", "kitchen"].includes(user.role)) return true;
+    return memo.user_id === user.id || (memo.email && memo.email === user.email);
+  }
+  function makePdfBlob(title, lines, subtitle) {
+    const esc = s => String(s).replace(/\\/g, "\\\\").replace(/\(/g, "\\(")
+      .replace(/\)/g, "\\)").replace(/₹/g, "Rs.")
+      .replace(/[^\x00-\x7F]/g, "?");
+    const wrapped = [];
+    lines.forEach(line => {
+      line = String(line);
+      if (line.startsWith("## ")) wrapped.push(["h", line.slice(3)]);
+      else if (/^[-=]{3,}$/.test(line.trim())) wrapped.push(["rule", ""]);
+      else if (!line.trim()) wrapped.push(["blank", ""]);
+      else {
+        let rest = line;
+        while (rest.length > 92) {
+          let cut = rest.lastIndexOf(" ", 92);
+          if (cut < 40) cut = 92;
+          wrapped.push(["t", rest.slice(0, cut)]);
+          rest = rest.slice(cut).trim();
+        }
+        wrapped.push(["t", rest]);
+      }
+    });
+    const perPage = 46;
+    const pages = [];
+    for (let i = 0; i < Math.max(1, wrapped.length); i += perPage)
+      pages.push(wrapped.slice(i, i + perPage));
+    const objects = [];
+    const add = body => { objects.push(body); return objects.length; };
+    const fontRegular = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+    const fontBold = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+    const pageIds = [];
+    pages.forEach((pageLines, idx) => {
+      const stream = ["BT", "/F2 17 Tf", "48 792 Td", "(" + esc(title) + ") Tj", "ET"];
+      if (subtitle) stream.push("BT", "/F1 10 Tf", "48 774 Td",
+        "(" + esc(subtitle) + ") Tj", "ET");
+      let y = 748;
+      pageLines.forEach(([kind, text]) => {
+        if (kind === "blank") { y -= 8; return; }
+        if (kind === "rule") {
+          stream.push("0.85 0.16 0.16 RG 1.4 w 48 " + (y + 4) + " m 547 " + (y + 4) + " l S");
+          y -= 12; return;
+        }
+        if (kind === "h") {
+          stream.push("BT", "/F2 12.5 Tf", "48 " + y + " Td", "(" + esc(text) + ") Tj", "ET");
+          y -= 19;
+        } else {
+          stream.push("BT", "/F1 10.5 Tf", "48 " + y + " Td", "(" + esc(text) + ") Tj", "ET");
+          y -= 15;
+        }
+      });
+      stream.push("BT", "/F1 8.5 Tf", "48 36 Td",
+        "(Cluck & Crust - Crispy Outside. Juicy Inside.   Page " + (idx + 1) +
+        " of " + pages.length + ") Tj", "ET");
+      const content = stream.join("\n");
+      const contentId = add("<< /Length " + content.length + " >>\nstream\n" +
+        content + "\nendstream");
+      pageIds.push(contentId);
+    });
+    const pagesIdPlaceholder = objects.length + pageIds.length + 1;
+    const kids = pageIds.map(contentId => add(
+      "<< /Type /Page /Parent " + pagesIdPlaceholder + " 0 R /MediaBox [0 0 595 842] " +
+      "/Contents " + contentId + " 0 R /Resources << /Font << /F1 " + fontRegular +
+      " 0 R /F2 " + fontBold + " 0 R >> >> >>"));
+    const pagesId = add("<< /Type /Pages /Kids [" +
+      kids.map(k => k + " 0 R").join(" ") + "] /Count " + kids.length + " >>");
+    const catalogId = add("<< /Type /Catalog /Pages " + pagesId + " 0 R >>");
+    let out = "%PDF-1.4\n";
+    const offsets = [];
+    objects.forEach((body, i) => {
+      offsets.push(out.length);
+      out += (i + 1) + " 0 obj\n" + body + "\nendobj\n";
+    });
+    const xref = out.length;
+    out += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+    offsets.forEach(off => {
+      out += String(off).padStart(10, "0") + " 00000 n \n";
+    });
+    out += "trailer\n<< /Size " + (objects.length + 1) + " /Root " + catalogId +
+      " 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+    return new Blob([out], {type: "application/pdf"});
+  }
+  function saveBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return filename;
+  }
+
   const ENDPOINTS = [
     ["GET", "/api/health", "Service health and counts"],
     ["GET", "/api/docs", "API endpoint catalogue"],
@@ -513,6 +676,14 @@
     ["POST", "/api/admin/blog", "Create blog post"],
     ["GET", "/api/menu/featured", "Bestseller products"],
     ["GET", "/api/offers", "Offers and coupons"],
+    ["GET", "/api/orders/{code}/invoice", "Invoice data for an order"],
+    ["GET", "/api/orders/{code}/invoice.pdf", "Download invoice PDF"],
+    ["POST", "/api/admin/credit-memos", "Admin: issue credit memo"],
+    ["GET", "/api/credit-memos", "My credit memos (admin: all)"],
+    ["GET", "/api/credit-memos/{code}.pdf", "Download credit memo PDF"],
+    ["GET", "/api/menu.pdf", "Download full menu PDF (448 dishes)"],
+    ["GET", "/api/locations.pdf", "Download 40 locations PDF"],
+    ["GET", "/api/admin/report.pdf", "Admin: download report PDF"],
     ["GET", "/api/ai/features", "AI 50 startup features catalogue"],
     ["GET", "/api/ai/features/{feature_id}", "One AI feature detail"],
     ["POST", "/api/ai/recommend", "AI dish recommendation"],
@@ -551,7 +722,7 @@
       else if (sort === "rating") items.sort((a, b) => b.rating - a.rating);
       else if (sort === "name") items.sort((a, b) => a.name.localeCompare(b.name));
       else items.sort((a, b) => (b.bestseller - a.bestseller) || (b.rating - a.rating));
-      const pageSize = Math.min(100, Number(q.get("page_size") || 100));
+      const pageSize = Math.min(500, Number(q.get("page_size") || 100));
       const page = Math.max(1, Number(q.get("page") || 1));
       return { items: items.slice((page - 1) * pageSize, page * pageSize),
                total: items.length, page, page_size: pageSize };
@@ -595,7 +766,9 @@
       result = { status: "ok", version: "ai-startup-1.0",
         database: API_BASE ? "remote backend" : "browser localStorage demo",
         uptime_seconds: Math.floor((Date.now() - START) / 1000),
-        products: DB.products.length, orders: DB.orders.length, live_connections: 1 };
+        products: DB.products.length, outlets: DB.outlets.length,
+        credit_memos: (DB.credit_memos || []).length,
+        orders: DB.orders.length, live_connections: 1 };
     } else if (method === "GET" && path === "/api/docs") {
       result = { endpoints: ENDPOINTS, count: ENDPOINTS.length };
     } else if (method === "GET" && path === "/api/openapi.json") {
@@ -732,7 +905,7 @@
         const u = requireUser();
         items = DB.orders.filter(o => o.user_id === u.id || o.email === u.email);
       }
-      const pageSize = Math.min(100, Number(q.get("page_size") || 30));
+      const pageSize = Math.min(500, Number(q.get("page_size") || 30));
       result = { items: items.slice(0, pageSize).map(orderView), total: items.length };
     } else if (method === "GET" && path.startsWith("/api/orders/track/")) {
       const code = decodeURIComponent(path.split("/").pop()).toUpperCase();
@@ -898,7 +1071,8 @@
         avg_order_value: valid.length ? round2(revenue / valid.length) : 0,
         customers: DB.users.filter(u => u.role === "customer").length,
         reservations: DB.reservations.filter(r => r.status === "confirmed").length,
-        live_connections: 1,
+        live_connections: 1, products: DB.products.length,
+        outlets: DB.outlets.length, credit_memos: (DB.credit_memos || []).length,
         revenue_by_day: Object.entries(byDay).map(([day, rev]) => ({ day, revenue: round2(rev) })),
         top_products: Object.entries(top).map(([name, qty]) => ({ name, qty }))
           .sort((a, b) => b.qty - a.qty).slice(0, 6),
@@ -994,6 +1168,45 @@
       }
       saveDB(DB); emit("settings.updated", {});
       result = { ok: true, settings: clone(DB.settings) };
+    } else if (method === "GET" && path.match(/^\/api\/orders\/[^/]+\/invoice$/)) {
+      const code = decodeURIComponent(path.split("/")[3]).toUpperCase();
+      const order = DB.orders.find(o => o.code === code);
+      if (!order) throw new Error("Order not found");
+      result = { invoice: invoiceData(order) };
+    } else if (method === "POST" && path === "/api/admin/credit-memos") {
+      const admin = requireStaff();
+      if (admin.role !== "admin") throw new Error("Admin login required");
+      const order = DB.orders.find(o => o.code === String(body.order_code || "").toUpperCase());
+      if (!order) throw new Error("Order not found");
+      const amount = round2(body.amount);
+      if (!(amount > 0)) throw new Error("Credit memo amount must be above zero");
+      const issued = (DB.credit_memos || [])
+        .filter(m => m.order_code === order.code && m.status === "issued")
+        .reduce((a, m) => a + Number(m.amount || 0), 0);
+      if (amount > order.total - issued + 0.001)
+        throw new Error("Only " + moneyRs(order.total - issued) + " remains creditable on this order");
+      const memo = { id: DB.counters.credit_memo++, code: "CM-" + uid("").slice(0, 8),
+        order_code: order.code, user_id: order.user_id,
+        customer_name: order.customer_name, email: order.email, phone: order.phone,
+        amount, reason: body.reason || "Goodwill / refund adjustment",
+        status: "issued", issued_by: admin.email, created_at: nowISO() };
+      DB.credit_memos.unshift(memo);
+      notify("Credit memo " + memo.code, moneyRs(amount) + " against " + order.code);
+      saveDB(DB); emit("credit_memo.created", { code: memo.code, order_code: order.code });
+      result = { credit_memo: memo };
+    } else if (method === "GET" && (path === "/api/credit-memos" || path === "/api/admin/credit-memos")) {
+      const u = requireUser();
+      const items = ["admin", "kitchen"].includes(u.role)
+        ? (DB.credit_memos || []).slice()
+        : (DB.credit_memos || []).filter(m => canAccessMemo(u, m));
+      result = { items, total: items.length };
+    } else if (method === "GET" && path.match(/^\/api\/credit-memos\/[^/]+$/) && !path.endsWith(".pdf")) {
+      const u = requireUser();
+      const code = decodeURIComponent(path.split("/").pop()).toUpperCase();
+      const memo = (DB.credit_memos || []).find(m => m.code === code);
+      if (!memo) throw new Error("Credit memo not found");
+      if (!canAccessMemo(u, memo)) throw new Error("Not your credit memo");
+      result = { credit_memo: memo };
     } else {
       throw new Error("Endpoint not available in Streamlit local mode: " + method + " " + path);
     }
@@ -1024,6 +1237,91 @@
     post(p, b) { return this.call("POST", p, b); },
     patch(p, b) { return this.call("PATCH", p, b); },
     del(p) { return this.call("DELETE", p); },
+    async download(path, filename) {
+      if (API_BASE) {
+        const res = await fetch(API_BASE + path, {
+          headers: {...(this.token ? {Authorization: "Bearer " + this.token} : {})}
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error((data.error && data.error.message) || ("HTTP " + res.status));
+        }
+        return saveBlob(await res.blob(), filename || "download.pdf");
+      }
+      const subtitle = "Cluck & Crust, Bengaluru";
+      let m;
+      if ((m = path.match(/^\/api\/orders\/([^/]+)\/invoice\.pdf$/))) {
+        const code = decodeURIComponent(m[1]).toUpperCase();
+        const order = DB.orders.find(o => o.code === code);
+        if (!order) throw new Error("Order not found");
+        return saveBlob(makePdfBlob("CLUCK & CRUST", invoiceLines(invoiceData(order)), subtitle),
+          filename || ("invoice-" + code + ".pdf"));
+      }
+      if ((m = path.match(/^\/api\/credit-memos\/([^/]+)\.pdf$/))) {
+        const u = requireUser();
+        const code = decodeURIComponent(m[1]).toUpperCase();
+        const memo = (DB.credit_memos || []).find(x => x.code === code);
+        if (!memo) throw new Error("Credit memo not found");
+        if (!canAccessMemo(u, memo)) throw new Error("Not your credit memo");
+        const lines = ["## CREDIT MEMO", "Credit Memo No: " + memo.code,
+          "Against Invoice: INV-" + memo.order_code, "Order Code: " + memo.order_code,
+          "Date: " + memo.created_at, "GSTIN: " + (DB.settings.gstin || ""), "--",
+          "## Issued To", memo.customer_name,
+          "Phone: " + memo.phone + "  Email: " + memo.email, "--",
+          "Reason: " + memo.reason, "Status: " + memo.status,
+          "Issued by: " + memo.issued_by, "--",
+          "## Credit Amount: " + moneyRs(memo.amount), "",
+          "This amount will be refunded to the original payment method or adjusted against a future order, as applicable.",
+          "This is a computer-generated credit memo."];
+        return saveBlob(makePdfBlob("CLUCK & CRUST", lines, subtitle),
+          filename || ("credit-memo-" + code + ".pdf"));
+      }
+      if (path === "/api/menu.pdf") {
+        const lines = ["## Full Menu (" + DB.products.length + " dishes)",
+          "Prices in INR, GST extra as applicable."];
+        DB.categories.forEach(cat => {
+          const items = DB.products.filter(p => p.category === cat.slug)
+            .sort((a, b) => a.name.localeCompare(b.name));
+          if (!items.length) return;
+          lines.push("", "## " + cat.name + " (" + items.length + ")");
+          items.forEach(p => lines.push(p.name + " - " + moneyRs(p.price) +
+            (p.veg ? " [VEG]" : "") + (p.bestseller ? " [BESTSELLER]" : "")));
+        });
+        return saveBlob(makePdfBlob("CLUCK & CRUST MENU", lines, subtitle),
+          filename || "cluck-and-crust-menu.pdf");
+      }
+      if (path === "/api/locations.pdf") {
+        const lines = ["## " + DB.outlets.length + " Bengaluru Locations", ""];
+        DB.outlets.forEach(o => {
+          lines.push("## " + o.name + " (" + (o.zone || "") + ")", o.address,
+            "Landmark: " + (o.landmark || "") + "  Pincode: " + (o.pincode || ""),
+            "Phone: " + o.phone + "  Hours: " + o.hours + "  Status: " + (o.status || "Open"),
+            "Website: " + (o.website_url || ""), "Directions: " + (o.maps_url || ""), "");
+        });
+        return saveBlob(makePdfBlob("CLUCK & CRUST LOCATIONS", lines, subtitle),
+          filename || "cluck-and-crust-locations.pdf");
+      }
+      if (path === "/api/admin/report.pdf") {
+        requireStaff();
+        const valid = DB.orders.filter(o => o.status !== "cancelled");
+        const revenue = valid.reduce((a, o) => a + Number(o.total || 0), 0);
+        const lines = ["## Admin Report", "Generated: " + nowISO(),
+          "Products: " + DB.products.length, "Outlets: " + DB.outlets.length,
+          "Orders: " + DB.orders.length, "Revenue: " + moneyRs(revenue),
+          "Credit memos: " + (DB.credit_memos || []).length + " (" +
+            moneyRs((DB.credit_memos || []).reduce((a, x) => a + Number(x.amount || 0), 0)) + ")",
+          "", "## Recent Orders"];
+        DB.orders.slice(0, 30).forEach(o => lines.push(o.code + " | " +
+          o.customer_name + " | " + o.outlet + " | " + moneyRs(o.total) + " | " +
+          o.status + " | " + o.payment_status));
+        lines.push("", "## Credit Memos");
+        (DB.credit_memos || []).slice(0, 30).forEach(x => lines.push(x.code +
+          " | Order " + x.order_code + " | " + moneyRs(x.amount) + " | " + x.reason));
+        return saveBlob(makePdfBlob("CLUCK & CRUST REPORT", lines, subtitle),
+          filename || "cluck-and-crust-admin-report.pdf");
+      }
+      throw new Error("Download not available in Streamlit local mode: " + path);
+    },
     setAuth(token, user) {
       this.token = token; this.user = user;
       store.set("cc_token", token);
@@ -1045,7 +1343,8 @@
       src.onerror = () => { if (dot) { dot.textContent = "● RECONNECTING"; dot.classList.add("off"); } };
       ["connected", "order.created", "order.status", "payment.paid", "reservation.created",
        "reservation.status", "review.created", "message.created", "inventory.low",
-       "inventory.updated", "menu.updated", "settings.updated"].forEach(name => {
+       "inventory.updated", "menu.updated", "settings.updated",
+       "credit_memo.created"].forEach(name => {
         src.addEventListener(name, e => {
           try { onEvent(name, JSON.parse(e.data).data); } catch (_) {}
         });

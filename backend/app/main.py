@@ -8,10 +8,10 @@ from .config import FRONTEND_DIR, HOST, PORT, CORS_ORIGIN
 from .database import connect, init_db
 from .realtime import hub
 from .router import Router, Context, ApiError
-from .routes import auth, menu, orders, reservations, content, admin, system, ai
+from .routes import auth, menu, orders, reservations, content, admin, system, ai, documents
 
 router = Router()
-for module in (system, auth, menu, orders, reservations, content, admin, ai):
+for module in (system, auth, menu, orders, reservations, content, admin, ai, documents):
     module.register_routes(router)
 system.ROUTER = router
 
@@ -42,6 +42,18 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
         self.send_header("Access-Control-Allow-Methods", "GET,POST,PATCH,PUT,DELETE,OPTIONS")
         self.send_header("X-Request-Id", secrets.token_hex(6))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def send_binary(self, status, body, filename, content_type="application/pdf"):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+        self.send_header("Access-Control-Allow-Origin", CORS_ORIGIN)
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Allow-Methods", "GET,POST,PATCH,PUT,DELETE,OPTIONS")
+        self.send_header("Access-Control-Expose-Headers", "Content-Disposition")
         self.end_headers()
         self.wfile.write(body)
 
@@ -98,7 +110,12 @@ class Handler(BaseHTTPRequestHandler):
             ctx = Context(self.command, path, query, body, headers, params, db)
             status, payload = handler(ctx)
             db.commit()
-            self.send_json(status, payload)
+            if isinstance(payload, dict) and "_binary" in payload:
+                self.send_binary(status, payload["_binary"],
+                                 payload.get("_filename", "download.pdf"),
+                                 payload.get("_content_type", "application/pdf"))
+            else:
+                self.send_json(status, payload)
         except Exception:
             db.rollback()
             raise

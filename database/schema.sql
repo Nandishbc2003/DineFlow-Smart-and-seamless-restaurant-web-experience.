@@ -2,5 +2,5 @@
 -- (backend/app/database.py). SQLite file: database/cluck_crust.db
 -- Tables: users, categories, products, coupons, orders, payments, reservations,
 -- reviews, wishlist, loyalty_ledger, blog_posts, messages, outlets,
--- notifications, audit_log, settings.
+-- notifications, audit_log, settings, credit_memos.
 -- Inspect with:  sqlite3 database/cluck_crust.db ".tables"

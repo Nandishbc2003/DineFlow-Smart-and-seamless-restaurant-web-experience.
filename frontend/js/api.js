@@ -24,6 +24,25 @@ const API = {
   post(p,b){ return this.call("POST", p, b); },
   patch(p,b){ return this.call("PATCH", p, b); },
   del(p){ return this.call("DELETE", p); },
+  async download(path, filename) {
+    const res = await fetch(path, {
+      headers: {...(this.token ? {Authorization: "Bearer " + this.token} : {})}
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error((data.error && data.error.message) || ("HTTP " + res.status));
+    }
+    const blob = await res.blob();
+    const cd = res.headers.get("Content-Disposition") || "";
+    const match = cd.match(/filename="?([^";]+)"?/);
+    const name = filename || (match && match[1]) || "download.pdf";
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return name;
+  },
   setAuth(token, user){
     this.token = token; this.user = user;
     ccStore.set("cc_token", token);
@@ -44,7 +63,7 @@ function connectRealtime(onEvent){
   src.onerror = () => { if (dot) { dot.textContent = "● RECONNECTING"; dot.classList.add("off"); } };
   ["connected","order.created","order.status","payment.paid","reservation.created",
    "reservation.status","review.created","message.created","inventory.low",
-   "inventory.updated","menu.updated","settings.updated"].forEach(name => {
+   "inventory.updated","menu.updated","settings.updated","credit_memo.created"].forEach(name => {
     src.addEventListener(name, e => { try { onEvent(name, JSON.parse(e.data).data); } catch(_){} });
   });
   return src;

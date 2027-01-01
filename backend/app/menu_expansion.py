@@ -28,7 +28,7 @@ SWEET = ["Chocolate", "Strawberry", "Mango", "Coffee", "Caramel",
          "Pistachio", "Kulfi", "Brownie", "Choco Fudge", "Vanilla Bean",
          "Black Forest", "Tiramisu", "Cheesecake", "Gulab Jamun",
          "Rasmalai", "Biscoff Style"]
-DIPS = ["Garlic Mayo", "Cheese", "Chipotle Mayo", "Mint Mayo", "BBQ",
+DIPS = ["Roasted Garlic Mayo", "Cheese", "Chipotle Mayo", "Mint Mayo", "BBQ",
         "Honey Mustard", "Peri Peri Mayo", "Sriracha Mayo", "Tandoori Mayo",
         "Jalapeno Cheese", "Truffle Mayo", "Sweet Chilli", "Herb Yogurt",
         "Smoky Ranch", "Mango Habanero", "Schezwan", "Lemon Aioli", "Wasabi Mayo"]

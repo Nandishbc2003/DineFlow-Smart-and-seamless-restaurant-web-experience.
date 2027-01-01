@@ -31,6 +31,8 @@ def dashboard(ctx):
         "pending_orders": scalar("SELECT COUNT(*) FROM orders WHERE status IN ('confirmed','preparing')"),
         "customers": scalar("SELECT COUNT(*) FROM users WHERE role='customer'"),
         "products": scalar("SELECT COUNT(*) FROM products"),
+        "outlets": scalar("SELECT COUNT(*) FROM outlets"),
+        "credit_memos": scalar("SELECT COUNT(*) FROM credit_memos"),
         "reservations": scalar("SELECT COUNT(*) FROM reservations WHERE status='confirmed'"),
         "avg_order_value": round(revenue / max(1, scalar(
             "SELECT COUNT(*) FROM orders WHERE status!='cancelled'")), 2),

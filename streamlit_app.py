@@ -20,6 +20,8 @@ import base64
 import importlib.util
 import io
 import json
+import sys
+import types
 from pathlib import Path
 
 import streamlit as st
@@ -46,8 +48,23 @@ def _load_module(name, relative_path):
 
 
 def load_seed():
-    """Read menu and AI seed from backend so Streamlit and backend stay in sync."""
-    module = _load_module("cc_seed_data", "backend/app/seed_data.py")
+    """Read menu and AI seed from backend so Streamlit and backend stay in sync.
+
+    seed_data.py uses relative imports (.locations, .menu_expansion), so load
+    it inside a tiny package shim instead of as a bare file module.
+    """
+    locations = _load_module("cc_locations", "backend/app/locations.py")
+    expansion = _load_module("cc_menu_expansion", "backend/app/menu_expansion.py")
+    pkg = types.ModuleType("cc_backend_pkg")
+    pkg.__path__ = []
+    sys.modules["cc_backend_pkg"] = pkg
+    sys.modules["cc_backend_pkg.locations"] = locations
+    sys.modules["cc_backend_pkg.menu_expansion"] = expansion
+    spec = importlib.util.spec_from_file_location(
+        "cc_backend_pkg.seed_data", ROOT / "backend/app/seed_data.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
     ai_module = _load_module("cc_ai_engine", "backend/app/ai_engine.py")
     return {
         "categories": [list(x) for x in module.CATEGORIES],
@@ -168,7 +185,7 @@ def main():
     )
 
     if "db_version" not in st.session_state:
-        st.session_state.db_version = 2
+        st.session_state.db_version = 3  # 448 dishes + 40 outlets + credit memos
 
     api_base = secret("API_BASE_URL", "").rstrip("/")
     image_base = secret("IMAGE_BASE_URL", "")

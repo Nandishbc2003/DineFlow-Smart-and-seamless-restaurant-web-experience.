@@ -48,7 +48,7 @@ def notify(ctx, title, body, kind="info", user_id=None):
 def paginate(ctx, items):
     try:
         page = max(1, int(ctx.query.get("page", 1)))
-        size = min(100, max(1, int(ctx.query.get("page_size", 50))))
+        size = min(500, max(1, int(ctx.query.get("page_size", 50))))
     except ValueError:
         page, size = 1, 50
     start = (page - 1) * size

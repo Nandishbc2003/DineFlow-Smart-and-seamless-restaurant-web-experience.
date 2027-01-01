@@ -48,7 +48,15 @@ CREATE TABLE IF NOT EXISTS messages(
  subject TEXT DEFAULT '', body TEXT, meta_json TEXT DEFAULT '{}',
  status TEXT DEFAULT 'new', created_at TEXT);
 CREATE TABLE IF NOT EXISTS outlets(
- id INTEGER PRIMARY KEY, name TEXT, address TEXT, phone TEXT, hours TEXT, open_now INTEGER DEFAULT 1);
+ id INTEGER PRIMARY KEY, name TEXT, address TEXT, phone TEXT, hours TEXT,
+ area TEXT DEFAULT '', pincode TEXT DEFAULT '', zone TEXT DEFAULT '',
+ landmark TEXT DEFAULT '', website_url TEXT DEFAULT '', maps_url TEXT DEFAULT '',
+ status TEXT DEFAULT 'Open', open_now INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS credit_memos(
+ id INTEGER PRIMARY KEY, code TEXT UNIQUE, order_code TEXT, user_id INTEGER,
+ customer_name TEXT, email TEXT DEFAULT '', phone TEXT DEFAULT '',
+ amount REAL, reason TEXT, status TEXT DEFAULT 'issued',
+ issued_by TEXT DEFAULT '', created_at TEXT);
 CREATE TABLE IF NOT EXISTS notifications(
  id INTEGER PRIMARY KEY, user_id INTEGER, title TEXT, body TEXT, kind TEXT,
  is_read INTEGER DEFAULT 0, created_at TEXT);
@@ -66,11 +74,57 @@ def connect():
     conn.execute("PRAGMA foreign_keys=ON")
     return conn
 
+OUTLET_COLUMNS = {
+    "area": "TEXT DEFAULT ''", "pincode": "TEXT DEFAULT ''",
+    "zone": "TEXT DEFAULT ''", "landmark": "TEXT DEFAULT ''",
+    "website_url": "TEXT DEFAULT ''", "maps_url": "TEXT DEFAULT ''",
+    "status": "TEXT DEFAULT 'Open'",
+}
+
+def migrate(conn):
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(outlets)")}
+    for name, ddl in OUTLET_COLUMNS.items():
+        if name not in cols:
+            conn.execute(f"ALTER TABLE outlets ADD COLUMN {name} {ddl}")
+
+def sync_catalogue(conn):
+    """Add the 400 expansion dishes + 40 outlets to an existing database
+    without deleting orders, users or admin edits. Safe on every boot."""
+    ts = now()
+    for i, (slug, name) in enumerate(CATEGORIES):
+        conn.execute("INSERT INTO categories VALUES(?,?,?) "
+                     "ON CONFLICT(slug) DO UPDATE SET name=excluded.name, sort=excluded.sort",
+                     (slug, name, i))
+    existing = {r["name"] for r in conn.execute("SELECT name FROM products")}
+    for i, (name, cat, price, mrp, spice, veg, best, img, desc) in enumerate(PRODUCTS):
+        if name not in existing:
+            conn.execute(
+                "INSERT INTO products(name,category,price,mrp,description,image,spice,veg,"
+                "bestseller,rating,stock,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                (name, cat, price, mrp, desc, img, spice, veg, best,
+                 round(4.2 + (i % 8) * 0.1, 1), 40 + (i * 7) % 90, ts))
+    for outlet in OUTLETS:
+        row = conn.execute("SELECT id FROM outlets WHERE name=?", (outlet[0],)).fetchone()
+        if row:
+            conn.execute(
+                "UPDATE outlets SET address=?,phone=?,hours=?,area=?,pincode=?,zone=?,"
+                "landmark=?,website_url=?,maps_url=?,status=? WHERE id=?",
+                (*outlet[1:], row["id"]))
+        else:
+            conn.execute(
+                "INSERT INTO outlets(name,address,phone,hours,area,pincode,zone,landmark,"
+                "website_url,maps_url,status) VALUES(?,?,?,?,?,?,?,?,?,?,?)", outlet)
+    for key, value in {"gstin": "29AAKCC0000A1Z5 (update in Admin settings)",
+                       "fssai": "11227000000000 (update in Admin settings)"}.items():
+        conn.execute("INSERT OR IGNORE INTO settings VALUES(?,?)", (key, value))
+
 def init_db():
     conn = connect()
     conn.executescript(SCHEMA)
+    migrate(conn)
     if conn.execute("SELECT COUNT(*) c FROM products").fetchone()["c"] == 0:
         seed(conn)
+    sync_catalogue(conn)
     conn.commit(); conn.close()
 
 def seed(conn):
@@ -85,7 +139,7 @@ def seed(conn):
              round(4.2 + (i % 8) * 0.1, 1), 40 + (i * 7) % 90, ts))
     conn.executemany("INSERT INTO coupons(code,kind,value,max_discount,min_order,description)"
                      " VALUES(?,?,?,?,?,?)", COUPONS)
-    conn.executemany("INSERT INTO outlets(name,address,phone,hours) VALUES(?,?,?,?)", OUTLETS)
+    conn.executemany("INSERT INTO outlets(name,address,phone,hours,area,pincode,zone,landmark,website_url,maps_url,status) VALUES(?,?,?,?,?,?,?,?,?,?,?)", OUTLETS)
     for title, excerpt, slug in BLOG:
         conn.execute("INSERT INTO blog_posts(title,excerpt,body,slug,created_at) VALUES(?,?,?,?,?)",
                      (title, excerpt, excerpt + " Full story from the Cluck & Crust kitchen.", slug, ts))
@@ -100,7 +154,9 @@ def seed(conn):
     settings = {"announcement": "CRISPY20: 20% off Rs.299+ | Free delivery above Rs.499",
                 "delivery_fee": "49", "free_delivery_above": "499", "gst_percent": "5",
                 "restaurant_name": "CLUCK & CRUST", "city": "Bengaluru",
-                "phone": "+91 80 4719 1000", "whatsapp": "918047191000"}
+                "phone": "+91 80 4719 1000", "whatsapp": "918047191000",
+                "gstin": "29AAKCC0000A1Z5 (update in Admin settings)",
+                "fssai": "11227000000000 (update in Admin settings)"}
     conn.executemany("INSERT INTO settings VALUES(?,?)", list(settings.items()))
     conn.execute("INSERT INTO reviews(name,rating,title,body,created_at) VALUES(?,?,?,?,?)",
                  ("Priya S.", 5, "Crunch you can hear", "The volcano drumsticks are dangerously good.", ts))

@@ -97,7 +97,10 @@ def cancel_order(ctx):
         raise ApiError(409, "cannot_cancel", "Order is already out for delivery")
     if user and user["role"] == "customer" and order["user_id"] not in (None, user["id"]):
         raise ApiError(403, "forbidden", "Not your order")
-    ctx.db.execute("UPDATE orders SET status='cancelled', updated_at=? WHERE code=?", (now(), order["code"]))
+    ctx.db.execute(
+        "UPDATE orders SET status='cancelled', updated_at=?, "
+        "payment_status=CASE WHEN payment_status='paid' THEN 'refund_pending' "
+        "ELSE payment_status END WHERE code=?", (now(), order["code"]))
     hub.publish("order.status", {"code": order["code"], "status": "cancelled"})
     return 200, {"message": "Order cancelled", "code": order["code"]}
 

@@ -21,8 +21,17 @@ def call(method, path, body=None, token=""):
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read())
 
+def call_raw(method, path, token=""):
+    req = urllib.request.Request(BASE + path, method=method,
+        headers={**({"Authorization": "Bearer " + token} if token else {})})
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return r.status, r.read(), r.headers.get("Content-Type", "")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read(), e.headers.get("Content-Type", "")
+
 def test_full_flow():
-    s, health = call("GET", "/api/health"); assert s == 200 and health["products"] == 48
+    s, health = call("GET", "/api/health"); assert s == 200 and health["products"] == 448 and health["outlets"] == 40
     s, menu = call("GET", "/api/menu/products?search=peri"); assert s == 200 and menu["total"] >= 3
     s, reg = call("POST", "/api/auth/register",
                   {"name": "Test User", "email": "test@example.com", "password": "secret123"})
@@ -51,6 +60,32 @@ def test_full_flow():
     assert tracked["order"]["payment_status"] == "paid"
     s, dash = call("GET", "/api/admin/dashboard", token=atoken)
     assert s == 200 and dash["orders"] >= 1 and dash["revenue"] > 0
+    assert dash["products"] == 448 and dash["outlets"] == 40
+    s, outlets = call("GET", "/api/outlets")
+    assert s == 200 and len(outlets["items"]) == 40
+    assert outlets["items"][0]["website_url"].startswith("https://")
+    assert outlets["items"][0]["maps_url"].startswith("https://www.google.com/maps")
+    s, menu_all = call("GET", "/api/menu/products?page_size=500")
+    assert s == 200 and menu_all["total"] == 448 and len(menu_all["items"]) == 448
+    s, inv = call("GET", f"/api/orders/{code}/invoice")
+    assert s == 200 and inv["invoice"]["invoice_no"] == "INV-" + code
+    assert inv["invoice"]["cgst"] > 0 and inv["invoice"]["sgst"] > 0
+    s, pdf, ctype = call_raw("GET", f"/api/orders/{code}/invoice.pdf")
+    assert s == 200 and pdf.startswith(b"%PDF") and "pdf" in ctype
+    s, cm = call("POST", "/api/admin/credit-memos",
+                 {"order_code": code, "amount": 50, "reason": "Test goodwill"}, atoken)
+    assert s == 201; cm_code = cm["credit_memo"]["code"]
+    s, cms = call("GET", "/api/credit-memos", token=token)
+    assert s == 200 and any(m["code"] == cm_code for m in cms["items"])
+    s, cmpdf, ctype = call_raw("GET", f"/api/credit-memos/{cm_code}.pdf", token)
+    assert s == 200 and cmpdf.startswith(b"%PDF")
+    s, too_high = call("POST", "/api/admin/credit-memos",
+                       {"order_code": code, "amount": 999999, "reason": "x"}, atoken)
+    assert s == 422
+    for path, tok in [("/api/menu.pdf", ""), ("/api/locations.pdf", ""),
+                      ("/api/admin/report.pdf", atoken)]:
+        s, pdf, ctype = call_raw("GET", path, tok)
+        assert s == 200 and pdf.startswith(b"%PDF"), path
     s, res = call("POST", "/api/reservations",
         {"name": "Test", "phone": "9876543210", "outlet": "Koramangala",
          "date": "2027-01-10", "time": "19:00", "guests": 4}, token)

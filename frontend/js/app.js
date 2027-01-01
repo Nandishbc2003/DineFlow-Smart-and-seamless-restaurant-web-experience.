@@ -40,7 +40,7 @@ if (typeof API === "undefined") {
       if (path.startsWith("/api/settings")) return {settings:{announcement:"CRISPY20: 20% OFF on Rs.299+ | Free delivery above Rs.499",delivery_fee:49,free_delivery_above:499,gst_percent:5}};
       if (path.startsWith("/api/reviews")) return {items:[],average:4.8,count:0};
       if (path.startsWith("/api/blog")) return {items:[]};
-      if (path.startsWith("/api/outlets")) return {items:(seed.outlets||[]).map((o,i)=>({id:i+1,name:o[0],address:o[1],phone:o[2],hours:o[3]})),slots:["11:00","12:00","13:00","18:00","19:00","20:00"]};
+      if (path.startsWith("/api/outlets")) return {items:(seed.outlets||[]).map((o,i)=>({id:i+1,name:o[0],address:o[1],phone:o[2],hours:o[3],area:o[4]||"",pincode:o[5]||"",zone:o[6]||"",landmark:o[7]||"",website_url:o[8]||"",maps_url:o[9]||"",status:o[10]||"Open"})),slots:["11:00","12:00","13:00","18:00","19:00","20:00"]};
       if (path.startsWith("/api/ai/features")) return {items:seed.ai_features||[],all_total:(seed.ai_features||[]).length,total:(seed.ai_features||[]).length};
       if (path.startsWith("/api/health")) return {status:"seed-fallback",version:"audit-fix",database:"embedded seed",uptime_seconds:0,products:seedProducts.length,orders:0,live_connections:1};
       if (path.startsWith("/api/docs")) return {endpoints:[],count:0};
@@ -50,6 +50,7 @@ if (typeof API === "undefined") {
     async post(){ throw new Error("Backend adapter not loaded. Refresh the app."); },
     async patch(){ throw new Error("Backend adapter not loaded. Refresh the app."); },
     async del(){ throw new Error("Backend adapter not loaded. Refresh the app."); },
+    async download(){ throw new Error("Backend adapter not loaded. Refresh the app."); },
     setAuth(){}, logout(){ this.token=""; this.user=null; }
   };
 }
@@ -180,7 +181,7 @@ async function loadCatalogue(){
   try {
     const [cats, prods, coupons, settings] = await Promise.all([
       API.get("/api/menu/categories"),
-      API.get("/api/menu/products?page_size=100"),
+      API.get("/api/menu/products?page_size=500"),
       API.get("/api/coupons"), API.get("/api/settings")]);
     CATEGORIES = cats.items || []; PRODUCTS = prods.items || [];
     COUPONS = coupons.items || []; SETTINGS = settings.settings || {};
@@ -201,12 +202,12 @@ async function viewHome(){
   const reviews = await API.get("/api/reviews").catch(() => ({items: []}));
   $("#app").innerHTML = `
   <section class="hero"><img src="${img("fried-chicken.jpg")}" alt="Signature crispy fried chicken">
-    <div class="hero-copy"><span class="tag red">BENGALURU · 4 OUTLETS</span>
+    <div class="hero-copy"><span class="tag red">BENGALURU · 40 OUTLETS</span>
       <h1>Crispy Outside.<br><span>Juicy Inside.</span></h1>
       <p>12-hour brined, hand-breaded, pressure-fried. Live order tracking from fryer to door.</p>
       <div><a class="btn" href="#/menu">Order Now →</a>
            <a class="btn alt" href="#/offers">Today's Offers</a> <a class="btn alt" href="#/ai-lab">AI Startup Lab</a></div>
-      <p>⭐ 4.8 rated · 🚀 35 min delivery · 🍗 48 items · 50 AI features</p>
+      <p>⭐ 4.8 rated · 🚀 35 min delivery · 🍗 448 items · 40 outlets · 50 AI features</p>
     </div></section>
   <div class="marquee"><div>${"CRISPY20 = 20% OFF ✦ FREE DELIVERY ₹499+ ✦ FAMILY BUCKETS ✦ PERI PERI ✦ ".repeat(4)}</div></div>
   <section class="section"><h2>Shop by <span>Craving</span></h2>
@@ -219,7 +220,7 @@ async function viewHome(){
     <img src="${img("chef.jpg")}" alt="Chef at work" style="border-radius:20px;height:100%;object-fit:cover">
     <div><h2>Our <span>Story</span></h2>
       <p>Started in Koramangala with one pressure fryer and a stubborn belief:
-      chicken should crackle. Today four Bengaluru outlets brine, bread and fry
+      chicken should crackle. Today 40 Bengaluru outlets brine, bread and fry
       in small batches all day.</p>
       <p><b>12 hr</b> brine · <b>11</b> spices · <b>0</b> frozen shortcuts</p>
       <a class="btn" href="#/story">Read the Story</a></div></section>
@@ -232,7 +233,7 @@ async function viewHome(){
 }
 
 async function viewMenu(presetCategory=""){
-  $("#app").innerHTML = `${pageHero("Our Menu", "combo.jpg", "Search, filter and sort — prices come live from the backend.")}
+  $("#app").innerHTML = `${pageHero("Our Menu", "combo.jpg", "448 dishes. Search, filter and sort — prices come live from the backend.")}
   <section class="section">
     <div class="filters">
       <input id="fSearch" placeholder="🔍 Search peri peri, burger, biryani…">
@@ -247,12 +248,16 @@ async function viewMenu(presetCategory=""){
       <button type="button" class="chip" id="fBest">🔥 Bestsellers</button>
       <button type="button" class="chip" id="fSpicy">🌶🌶 Spicy</button>
     </div>
+    <div class="row" style="margin-top:.8rem">
+      <button type="button" class="btn small alt" onclick="downloadDocument('/api/menu.pdf','cluck-and-crust-menu.pdf')">⬇ Download Menu PDF (448 dishes)</button>
+      <span class="muted" id="menuCount"></span>
+    </div>
     <div class="grid" id="menuGrid" style="margin-top:1.2rem"></div>
   </section>`;
   const state = {veg:0, best:0, spicy:0};
   async function refresh(){
     if (!$("#fSearch") || !$("#menuGrid")) return;
-    const q = new URLSearchParams({page_size:100});
+    const q = new URLSearchParams({page_size:500});
     if ($("#fSearch").value) q.set("search", $("#fSearch").value);
     if ($("#fCat").value) q.set("category", $("#fCat").value);
     if ($("#fSort").value) q.set("sort", $("#fSort").value);
@@ -262,6 +267,7 @@ async function viewMenu(presetCategory=""){
     const data = await API.get("/api/menu/products?" + q);
     PRODUCTS = data.items.length ? PRODUCTS : PRODUCTS;
     data.items.forEach(p => { if (!PRODUCTS.find(x => x.id===p.id)) PRODUCTS.push(p); });
+    const mc = $("#menuCount"); if (mc) mc.textContent = data.total + " dishes found";
     $("#menuGrid").innerHTML = data.items.length
       ? data.items.map(productCard).join("")
       : '<div class="empty">No matches. Try another craving 🍗</div>';
@@ -275,7 +281,7 @@ async function viewMenu(presetCategory=""){
 
 async function viewCategory(slug){
   const page = PAGES.find(p => p[0] === slug);
-  const data = await API.get("/api/menu/products?category=" + slug + "&page_size=100");
+  const data = await API.get("/api/menu/products?category=" + slug + "&page_size=500");
   $("#app").innerHTML = `${pageHero(page[1], page[2], data.total + " items, made fresh through the day.")}
     <section class="section"><div class="grid">${data.items.map(productCard).join("")}</div>
     <p><a class="btn alt" href="#/menu">Full Menu →</a></p></section>`;
@@ -499,8 +505,11 @@ async function viewTracking(codeArg){
         ${order.items.map(i => `<p class="row spread"><span>${i.qty} × ${esc(i.name)}</span>
           <b>${inr(i.line_total)}</b></p>`).join("")}
         <p class="row spread"><span>Total</span><b class="price">${inr(order.total)}</b></p>
-        ${["confirmed","preparing"].includes(order.status)
-          ? `<button type="button" class="btn ghost" onclick="cancelOrder('${order.code}')">Cancel Order</button>` : ""}`;
+        <p class="row">
+          <button type="button" class="btn small" onclick="downloadDocument('/api/orders/${order.code}/invoice.pdf','invoice-${order.code}.pdf')">⬇ Invoice PDF</button>
+          ${["confirmed","preparing"].includes(order.status)
+            ? `<button type="button" class="btn small ghost" onclick="cancelOrder('${order.code}')">Cancel Order</button>` : ""}
+        </p>`;
       window._trackingCode = code;
     } catch(e){ $("#trackResult").innerHTML = `<p style="color:var(--red)">${esc(e.message)}</p>`; }
   }
@@ -525,6 +534,7 @@ async function viewConfirmation(codeArg){
       ${order.items.map(i => `<p class="row spread"><span>${i.qty} × ${esc(i.name)}</span>
         <b>${inr(i.line_total)}</b></p>`).join("")}</div>
     <p><a class="btn" href="#/tracking/${order.code}">Track Live →</a>
+       <button type="button" class="btn alt" onclick="downloadDocument('/api/orders/${order.code}/invoice.pdf','invoice-${order.code}.pdf')">⬇ Invoice PDF</button>
        <a class="btn alt" href="#/menu">Order More</a></p></section>`;
 }
 /* ---------- reservations / locations / offers ---------- */
@@ -581,14 +591,36 @@ async function cancelRes(code){
 }
 async function viewLocations(){
   const {items} = await API.get("/api/outlets");
-  $("#app").innerHTML = `${pageHero("Find Our Locations","interior.jpg","Four Bengaluru outlets.")}
-  <section class="section"><div class="grid">${items.map(o => `
-    <div class="card"><img src="${img("interior.jpg")}" alt="${esc(o.name)} outlet">
-    <div class="card-body"><h3>${esc(o.name)}</h3><p class="muted">${esc(o.address)}</p>
-    <p>📞 ${esc(o.phone)}<br>🕚 ${esc(o.hours)}</p>
-    <a class="btn small" target="_blank" rel="noopener"
-      href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}">Directions ↗</a>
-    <a class="btn small alt" href="#/reservations">Reserve</a></div></div>`).join("")}</div></section>`;
+  $("#app").innerHTML = `${pageHero("Find Our Locations","interior.jpg", items.length + " Bengaluru outlets with area, landmark, website and directions links.")}
+  <section class="section">
+    <div class="filters">
+      <input id="locSearch" placeholder="🔍 Search area, zone, pincode, landmark…" oninput="filterLocations(this.value)">
+      <button type="button" class="btn alt" onclick="downloadDocument('/api/locations.pdf','cluck-and-crust-locations.pdf')">⬇ Locations PDF</button>
+    </div>
+    <p class="muted" id="locCount">${items.length} outlets</p>
+    <div class="grid" id="locGrid">${items.map(o => `
+    <div class="card loc-card" data-search="${esc((o.name+" "+o.address+" "+(o.area||"")+" "+(o.zone||"")+" "+(o.pincode||"")+" "+(o.landmark||"")).toLowerCase())}">
+    <img src="${img("interior.jpg")}" alt="${esc(o.name)} outlet">
+    <div class="card-body">
+    <span class="tag red">${esc(o.zone || "Bengaluru")}</span>
+    <span class="tag green">${esc(o.status || "Open")}</span>
+    <h3>${esc(o.name)}</h3><p class="muted">${esc(o.address)}</p>
+    <p>📍 ${esc(o.landmark || "")}<br>📞 ${esc(o.phone)}<br>🕚 ${esc(o.hours)}</p>
+    <p class="row">
+    <a class="btn small" target="_blank" rel="noopener" href="${esc(o.maps_url || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(o.address)))}">Directions ↗</a>
+    ${o.website_url ? `<a class="btn small alt" target="_blank" rel="noopener" href="${esc(o.website_url)}">Area Website ↗</a>` : ""}
+    <a class="btn small alt" href="#/reservations">Reserve</a></p>
+    </div></div>`).join("")}</div></section>`;
+}
+function filterLocations(q){
+  q = String(q || "").toLowerCase().trim();
+  let shown = 0;
+  document.querySelectorAll(".loc-card").forEach(card => {
+    const ok = !q || card.dataset.search.includes(q);
+    card.style.display = ok ? "" : "none";
+    if (ok) shown++;
+  });
+  const el = $("#locCount"); if (el) el.textContent = shown + " outlets";
 }
 function viewOffers(){
   $("#app").innerHTML = `${pageHero("Offers & Discounts","bucket.jpg")}
@@ -627,11 +659,11 @@ function viewGallery(){
 /* ---------- content pages ---------- */
 const CONTENT = {
  about: ["We are Bengaluru's crunch-obsessed chicken kitchen.",
-   "Four outlets, one promise: small-batch frying, honest prices, live tracking.",
-   [["12 hr","Brine time"],["4","Outlets"],["48","Menu items"],["4.8★","Avg rating"]]],
- story: ["2019: one fryer in Koramangala. 2027: four outlets and a loyal queue.",
-   "2019 Koramangala opens · 2021 Indiranagar · 2023 MG Road + loyalty launch · 2025 Whitefield · 2027 live kitchen tracking.",
-   [["2019","Founded"],["2021","2nd outlet"],["2025","4 outlets"],["2027","Live tracking"]]],
+   "40 outlets, one promise: small-batch frying, honest prices, live tracking.",
+   [["12 hr","Brine time"],["40","Outlets"],["448","Menu items"],["4.8★","Avg rating"]]],
+ story: ["2019: one fryer in Koramangala. 2027: 40 outlets and a loyal queue.",
+   "2019 Koramangala opens · 2021 Indiranagar · 2023 MG Road + loyalty launch · 2025 Whitefield · 2027: 40 Bengaluru outlets + live kitchen tracking.",
+   [["2019","Founded"],["2021","2nd outlet"],["2027","40 outlets"],["448","Menu items"]]],
  ingredients: ["Fresh chicken daily, 11-spice house blend, cold-pressed oil.",
    "No frozen shortcuts. Marinades made every morning; buns baked by a Bengaluru bakery.",
    [["Daily","Fresh chicken"],["11","Spices"],["0","Frozen stock"],["100%","Traceable farms"]]],
@@ -855,8 +887,9 @@ async function viewProfile(){
       <button type="button" class="btn" onclick="openAuth()">Login / Register</button></div></section>`;
     return;
   }
-  const [{user}, orders, loyalty] = await Promise.all([
-    API.get("/api/auth/me"), API.get("/api/orders"), API.get("/api/loyalty")]);
+  const [{user}, orders, loyalty, memos] = await Promise.all([
+    API.get("/api/auth/me"), API.get("/api/orders"), API.get("/api/loyalty"),
+    API.get("/api/credit-memos").catch(() => ({items: []}))]);
   API.user = user;
   const wish = PRODUCTS.filter(p => wishlist.has(p.id));
   $("#app").innerHTML = `${pageHero("My Profile","customers.jpg", user.email)}
@@ -870,9 +903,17 @@ async function viewProfile(){
     <h2>Order History</h2>
     ${orders.items.length ? orders.items.map(o => `<div class="panel" style="margin:.6rem 0">
       <div class="row spread"><b>${o.code}</b><span class="tag red">${esc(o.status)}</span>
-      <span>${inr(o.total)}</span><a class="btn small alt" href="#/tracking/${o.code}">Track</a></div>
+      <span>${inr(o.total)}</span><a class="btn small alt" href="#/tracking/${o.code}">Track</a>
+      <button type="button" class="btn small" onclick="downloadDocument('/api/orders/${o.code}/invoice.pdf','invoice-${o.code}.pdf')">⬇ Invoice</button></div>
       <p class="muted">${o.items.map(i => i.qty + " × " + esc(i.name)).join(", ")}</p></div>`).join("")
       : '<p class="muted">No orders yet.</p>'}
+    <h2>Credit Memos</h2>
+    ${memos.items.length ? memos.items.map(m => `<div class="panel" style="margin:.6rem 0">
+      <div class="row spread"><b>${esc(m.code)}</b><span class="tag green">${esc(m.status)}</span>
+      <span>${inr(m.amount)}</span>
+      <button type="button" class="btn small" onclick="downloadDocument('/api/credit-memos/${m.code}.pdf','credit-memo-${m.code}.pdf')">⬇ Credit Memo PDF</button></div>
+      <p class="muted">Against order ${esc(m.order_code)} · ${esc(m.reason)}</p></div>`).join("")
+      : '<p class="muted">No credit memos yet. Refunds and goodwill adjustments will appear here.</p>'}
     <h2>Wishlist</h2>
     <div class="grid">${wish.map(productCard).join("") || '<p class="muted">Tap 🤍 on any product.</p>'}</div>
    </section>`;
@@ -887,10 +928,11 @@ async function viewAdmin(){
       <button type="button" class="btn" onclick="openAuth()">Login</button></div></section>`;
     return;
   }
-  const [d, orders, inventory, customers, notif] = await Promise.all([
+  const [d, orders, inventory, customers, notif, memos] = await Promise.all([
     API.get("/api/admin/dashboard"), API.get("/api/orders?page_size=30"),
     API.get("/api/admin/inventory"), API.get("/api/admin/customers"),
-    API.get("/api/admin/notifications")]);
+    API.get("/api/admin/notifications"),
+    API.get("/api/credit-memos").catch(() => ({items: []}))]);
   const maxRev = Math.max(1, ...d.revenue_by_day.map(x => x.revenue || 0));
   const nextStage = {confirmed:"preparing", preparing:"ready",
                      ready:"picked_up", picked_up:"delivered"};
@@ -906,7 +948,15 @@ async function viewAdmin(){
       <div class="kpi">Customers<b>${d.customers}</b></div>
       <div class="kpi">Reservations<b>${d.reservations}</b></div>
       <div class="kpi">Live Screens<b>${d.live_connections}</b></div>
+      <div class="kpi">Products<b>${d.products ?? PRODUCTS.length}</b></div>
+      <div class="kpi">Outlets<b>${d.outlets ?? 40}</b></div>
+      <div class="kpi">Credit Memos<b>${d.credit_memos ?? memos.items.length}</b></div>
     </div>
+    <p class="row">
+      <button type="button" class="btn small" onclick="downloadDocument('/api/admin/report.pdf','cluck-and-crust-admin-report.pdf')">⬇ Admin Report PDF</button>
+      <button type="button" class="btn small alt" onclick="downloadDocument('/api/menu.pdf','cluck-and-crust-menu.pdf')">⬇ Menu PDF</button>
+      <button type="button" class="btn small alt" onclick="downloadDocument('/api/locations.pdf','cluck-and-crust-locations.pdf')">⬇ Locations PDF</button>
+    </p>
     <div class="two" style="margin-top:1.4rem">
       <div class="panel"><h3>Revenue (7 days)</h3>
         <div class="bars">${d.revenue_by_day.map(x =>
@@ -934,7 +984,19 @@ async function viewAdmin(){
         <td><span class="tag red">${esc(o.status)}</span></td>
         <td>${nextStage[o.status]
           ? `<button type="button" class="btn small" onclick="advanceOrder('${o.code}','${nextStage[o.status]}')">
-               → ${nextStage[o.status].replace("_"," ")}</button>` : "—"}</td></tr>`).join("")}
+               → ${nextStage[o.status].replace("_"," ")}</button>` : "—"}
+          <button type="button" class="btn small alt" onclick="downloadDocument('/api/orders/${o.code}/invoice.pdf','invoice-${o.code}.pdf')">Invoice</button>
+          <button type="button" class="btn small ghost" onclick="issueCreditMemo('${o.code}',${o.total})">Credit Memo</button>
+        </td></tr>`).join("")}
+    </table></div>
+    <h2>🧾 Credit Memos</h2>
+    <div style="overflow:auto"><table><tr><th>Code</th><th>Order</th><th>Customer</th>
+      <th>Amount</th><th>Reason</th><th>Status</th><th>Download</th></tr>
+      ${memos.items.map(m => `<tr><td><b>${esc(m.code)}</b></td><td>${esc(m.order_code)}</td>
+        <td>${esc(m.customer_name)}</td><td>${inr(m.amount)}</td><td>${esc(m.reason)}</td>
+        <td><span class="tag green">${esc(m.status)}</span></td>
+        <td><button type="button" class="btn small" onclick="downloadDocument('/api/credit-memos/${m.code}.pdf','credit-memo-${m.code}.pdf')">⬇ PDF</button></td></tr>`).join("")
+        || '<tr><td colspan="7">No credit memos yet. Use Credit Memo button on any order.</td></tr>'}
     </table></div>
     <h2>📦 Inventory (lowest first)</h2>
     <div style="overflow:auto"><table><tr><th>Product</th><th>Category</th><th>Price</th>
@@ -961,6 +1023,25 @@ async function viewAdmin(){
       <p><button type="button" class="btn" onclick="saveSettings()">Save Settings</button></p>
     </div>
    </section>`;
+}
+async function downloadDocument(path, filename){
+  try {
+    if (!API.download) throw new Error("Download adapter not loaded. Refresh the app.");
+    await API.download(path, filename);
+    toast("⬇ Downloaded " + (filename || "PDF"));
+  } catch(e){ toast("⚠️ " + e.message); }
+}
+async function issueCreditMemo(code, total){
+  const amount = window.prompt("Credit memo amount for " + code + " (order total " + inr(total) + ")", total);
+  if (amount === null) return;
+  const reason = window.prompt("Reason (refund / cancelled item / goodwill)", "Refund adjustment");
+  if (reason === null) return;
+  try {
+    const r = await API.post("/api/admin/credit-memos",
+      {order_code: code, amount: Number(amount), reason});
+    toast("🧾 Credit memo " + r.credit_memo.code + " issued");
+    route();
+  } catch(e){ toast("⚠️ " + e.message); }
 }
 async function advanceOrder(code, status){
   try { await API.patch("/api/orders/" + code + "/status", {status});
@@ -1039,7 +1120,7 @@ async function route(){
     if (slug === "home") return viewHome();
     if (slug === "menu") return viewMenu();
     if (slug === "best-sellers") {
-      const data = await API.get("/api/menu/products?bestseller=1&page_size=100");
+      const data = await API.get("/api/menu/products?bestseller=1&page_size=500");
       $("#app").innerHTML = `${pageHero("Best Sellers","burger.jpg")}
         <section class="section"><div class="grid">${data.items.map(productCard).join("")}</div></section>`;
       return;
@@ -1135,7 +1216,8 @@ Object.assign(window, {
   toast, addToCart, toggleWish, quickAdd, qtyStep, addDetailed,
   cartQty, cartRemove, openCartDrawer, closeDrawer, cancelOrder,
   cancelRes, openAuth, closeModal, advanceOrder, adjustStock,
-  toggleAvail, saveSettings, testApi, route, copyCoupon, safeConfirm
+  toggleAvail, saveSettings, testApi, route, copyCoupon, safeConfirm,
+  downloadDocument, issueCreditMemo, filterLocations
 });
 bindHeader();
 
@@ -1162,7 +1244,7 @@ bindHeader();
       if (name === "menu.updated" || name === "settings.updated") loadCatalogue().catch(()=>{});
       if (["admin","backend"].includes(slug) &&
           ["order.created","order.status","reservation.created","payment.paid",
-           "review.created","message.created"].includes(name)) route();
+           "review.created","message.created","credit_memo.created"].includes(name)) route();
     });
   } catch(e){ console.error(e); }
 })();

@@ -6,7 +6,7 @@ SLOTS = ["12:00","12:30","13:00","13:30","19:00","19:30","20:00","20:30","21:00"
 CAPACITY_PER_SLOT = 40  # seats per outlet per slot
 
 def outlets(ctx):
-    return 200, {"items": rows(ctx.db.execute("SELECT * FROM outlets")), "slots": SLOTS}
+    return 200, {"items": rows(ctx.db.execute("SELECT * FROM outlets ORDER BY id")), "slots": SLOTS}
 
 def availability(ctx):
     outlet, date = ctx.query.get("outlet", "Koramangala"), ctx.query.get("date", "")
